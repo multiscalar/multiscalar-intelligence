@@ -1,0 +1,57 @@
+/* Ribbon art: one pre-rendered shader image per variant (public/art/*.webp),
+   drifting very slowly. Hovering a parent .has-flow pulls it into focus. */
+
+.flow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ground);
+  pointer-events: none;
+}
+.flow.flip .flow-art {
+  scale: -1 1;
+}
+.flow-art {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transition: filter 1.2s var(--ease-out);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .flow-art {
+    animation: flow-drift 32s ease-in-out infinite alternate;
+  }
+}
+@keyframes flow-drift {
+  0% {
+    transform: translate(-2%, 1%) scale(1);
+  }
+  50% {
+    transform: translate(2%, -2%) scale(1.05);
+  }
+  100% {
+    transform: translate(-1%, 2%) scale(1.02);
+  }
+}
+
+/* Text sits on a light fade at the bottom of every card and panel, so it
+   stays readable whatever the art does above it. */
+.pcard::after,
+.panel::after,
+.join::after,
+.close::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(246, 246, 244, 0.94) 0%, rgba(246, 246, 244, 0.78) 30%, rgba(246, 246, 244, 0) 62%);
+}
+.has-flow .flow-art {
+  filter: blur(2px);
+}
+.has-flow:hover .flow-art {
+  filter: blur(0);
+}

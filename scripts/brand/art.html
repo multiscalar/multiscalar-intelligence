@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Shipped rasters: public/art/<v>.webp = art.html?v=<v>&pal=charcoal&w=1600&h=1200,
+     v in ribbon, threads, bloom, fields, vertical, macro; PNG -> cwebp -q 82.
+     Art for cards, page heads and panels, drawn with the same grainy ribbon
+     material as the home hero, in distinct compositions.
+     art.html?v=<preset>&w=1600&h=1200 -->
+<style>html,body{margin:0;overflow:hidden;background:#f6f6f4}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// mode: 0 band, 1 threads, 2 bloom, 3 pixels, 4 vertical band, 5 macro
+const P = {
+  ribbon:   { mode: 0, a: .26, b: .42, c: .12, f: 4.2, ph: .3, w: .16, k0: .35 },
+  threads:  { mode: 1, a: .5,  b: -.1, c: .16, f: 5.5, ph: 1.0, w: .035, k0: .3 },
+  bloom:    { mode: 2, a: .62, b: .38, c: .3,  f: .7,  ph: .45, w: .5, k0: 0 },
+  vertical: { mode: 4, a: .58, b: -.2, c: .12, f: 4.0, ph: .9, w: .15, k0: .3 },
+  fields:   { mode: 6, a: .3, b: .42, c: .5, f: 0, ph: 0, w: .4, k0: 0 },
+  macro:    { mode: 5, a: 1.02, b: -.55, c: .06, f: 2.0, ph: 0, w: .34, k0: .2 },
+};
+const q = new URLSearchParams(location.search);
+const v = P[q.get("v")] || P.ribbon, W = +q.get("w") || 1600, H = +q.get("h") || 1200;
+// Palettes: the second colour next to orange. warm = ember red + peach; charcoal = warm black.
+const PAL = { charcoal: [[.17,.15,.14],[1,.70,.54]], warm: [[.72,.15,.04],[1,.70,.54]] };
+const pal = PAL[q.get("pal")] || PAL.charcoal;
+const cv = document.getElementById("c"); cv.width = W; cv.height = H;
+const gl = cv.getContext("webgl", { preserveDrawingBuffer: true });
+const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
+const fs = `precision highp float;
+uniform vec2 uRes;uniform vec4 uL;uniform vec4 uB;uniform int uMode;uniform vec3 uC0;uniform vec3 uC2;
+const vec3 GROUND=vec3(0.965,0.965,0.957);const vec3 ORANGE=vec3(1.0,0.357,0.102);
+#define CHARCOAL uC0
+
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float sdBox(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+// One ribbon: coverage and colour at q (0..1).
+vec4 band(vec2 q,float a,float b,float c,float f,float ph,float w,float k0){
+  float y0=a+b*q.x+c*sin(f*q.x+ph);float ww=w*(0.85+0.3*sin(q.x*4.3+1.0));
+  float d=(q.y-y0)/ww;float A=exp(-d*d*1.4);
+  float k=smoothstep(k0,k0+0.4,q.x+0.05*sin(q.y*3.0));
+  return vec4(mix(CHARCOAL,ORANGE,k),A);
+}
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);vec2 q=p/uRes;
+  float a=uL.x,b=uL.y,c=uL.z,f=uL.w,ph=uB.x,w=uB.y,k0=uB.z;
+  vec4 r=vec4(0.);
+  if(uMode==0||uMode==5){ r=band(q,a,b,c,f,ph,w,k0); }
+  else if(uMode==4){ r=band(vec2(q.y,q.x),a,b,c,f,ph,w,k0); }
+  else if(uMode==1){
+    // Four thin threads, phase-shifted, each its own colour run.
+    for(int i=0;i<4;i++){float fi=float(i);
+      vec4 t=band(q,a+(fi-1.5)*0.07,b,c*(1.0-0.15*fi),f+fi*0.4,ph+fi*0.55,w*(1.0+0.35*fi),k0+fi*0.08);
+      r.rgb=mix(r.rgb,t.rgb,t.a/(r.a+t.a+1e-4));r.a=max(r.a,t.a);}
+  } else if(uMode==2){
+    // Bloom: the ribbon seen end-on, two soft fields.
+    vec2 c1=vec2(a,b);vec2 c2=vec2(a-0.25,b+0.12);
+    float A1=exp(-dot((q-c1)*vec2(1.0,1.3),(q-c1)*vec2(1.0,1.3))/(c*c));
+    float A2=exp(-dot(q-c2,q-c2)/(w*w*0.35))*0.9;
+    r=vec4(mix(ORANGE,CHARCOAL,A2/(A1+A2+1e-4)),clamp(A1+A2,0.,1.));
+    r.rgb=mix(ORANGE,CHARCOAL,smoothstep(0.3,0.7,A2/(A1+A2+1e-4)));
+  } else if(uMode==6){
+    // Card fields: two large soft fields filling the frame, fading to the ground at the bottom.
+    float A1=exp(-dot((q-vec2(a,b))*vec2(1.0,0.8),(q-vec2(a,b))*vec2(1.0,0.8))/(c*c*0.32));
+    float A2=exp(-dot((q-vec2(0.74,0.3))*vec2(0.9,1.0),(q-vec2(0.74,0.3))*vec2(0.9,1.0))/(c*c*0.36));
+    float A3=exp(-dot(q-vec2(0.95,0.02),q-vec2(0.95,0.02))/0.05)*0.7;
+    vec3 col=mix(CHARCOAL,ORANGE,smoothstep(0.25,0.75,A2/(A1+A2+1e-4)));col=mix(col,uC2,A3/(A1+A2+A3+1e-4));
+    float fade=1.0-smoothstep(0.52,0.92,q.y)*0.85;
+    r=vec4(col,clamp((A1+A2+A3)*fade,0.,1.));
+  } else if(uMode==3){
+    // The ribbon resolving into pixels: tiles halve in size from left to right.
+    float lv=floor(clamp(q.x*4.0,0.,3.));float s=uRes.y*0.11/pow(2.0,lv);
+    vec2 cc=(floor(p/s)+0.5)*s;vec4 t=band(cc/uRes,a,b,c,f,ph,w,k0);
+    float sd=sdBox(p-cc,vec2(s*0.5-max(1.0,s*0.08)),s*0.24);
+    float blur=max(0.8,s*0.12*(1.0-lv/3.0));
+    float m=1.0-smoothstep(-blur,blur,sd);
+    r=vec4(t.r>0.55?ORANGE:CHARCOAL,smoothstep(0.08,0.6,t.a)*m);
+  }
+  float n=hash(floor(p));float A=clamp(r.a,0.,1.);
+  if(uMode!=3) A=clamp(A+(n-0.5)*0.45*A,0.,1.);
+  vec3 col=mix(GROUND,r.rgb,A*0.9);col+=(n-.5)*(uMode==5?0.05:0.018);
+  gl_FragColor=vec4(col,1.);}`;
+const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) document.title = "ERR " + gl.getShaderInfoLog(o); return o; };
+const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+const l = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+const U = (n) => gl.getUniformLocation(pr, n);
+gl.uniform2f(U("uRes"), W, H); gl.uniform4f(U("uL"), v.a, v.b, v.c, v.f); gl.uniform4f(U("uB"), v.ph, v.w, v.k0, 0); gl.uniform1i(U("uMode"), v.mode); gl.uniform3fv(U("uC0"), pal[0]); gl.uniform3fv(U("uC2"), pal[1]);
+gl.drawArrays(gl.TRIANGLES, 0, 3);
+</script></body></html>

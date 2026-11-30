@@ -1,6 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import Nav from "@/components/site/Nav";
+import Footer from "@/components/site/Footer";
+import Reveal from "@/components/fx/Reveal";
+import { SITE } from "@/lib/site";
 import "./globals.css";
+import "@/styles/home.css";
+import "@/styles/flow.css";
+import "@/styles/pages.css";
+import "@/styles/post.css";
 
 // Montserrat (SIL Open Font License), self-hosted: the Latin subset of the
 // variable font covers every weight, and the build needs no network.
@@ -12,43 +20,48 @@ const montserrat = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const SITE_URL = "https://multiscalar.ai";
-const TITLE = "Multiscalar Intelligence | Self-improving AI that runs businesses";
-const DESCRIPTION =
-  "The applied AI lab for economic intelligence. We turn how organizations operate into environments where AI trains itself.";
+const TITLE = "Multiscalar Intelligence | Economic intelligence, in focus";
 
 // Vercel previews stay out of search results.
 const INDEXABLE = process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
-  title: TITLE,
-  description: DESCRIPTION,
+  metadataBase: new URL(SITE.url),
+  title: { default: TITLE, template: "%s | Multiscalar Intelligence" },
+  description: SITE.description,
   alternates: { canonical: "/" },
   openGraph: {
-    siteName: "Multiscalar Intelligence",
-    locale: "en_US",
+    siteName: SITE.name,
+    locale: "en_GB",
     type: "website",
     url: "/",
     title: TITLE,
-    description: DESCRIPTION,
+    description: SITE.description,
     images: [{ url: "/og.jpg", width: 1200, height: 630 }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/og.jpg"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: SITE.description, images: ["/og.jpg"] },
   ...(INDEXABLE ? {} : { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
-  viewportFit: "cover",
+  themeColor: "#f6f6f4",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en-GB" className={montserrat.variable} suppressHydrationWarning>
+      <head>
+        {/* Runs before paint so reveal start states never flash. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       {/* Browser extensions add attributes to <body> before hydration. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <Reveal />
+      </body>
     </html>
   );
 }

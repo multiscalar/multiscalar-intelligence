@@ -1,414 +1,321 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-11T20:00:00Z",
+  "generatedAt": "2026-11-30T17:11:28Z",
   "title": "Design System: Multiscalar Intelligence",
   "extensions": {
     "colorMeta": {
-      "paper": {
-        "role": "neutral",
-        "displayName": "Paper",
-        "canonical": "#f8f8f7",
+      "orange": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "canonical": "#ff5b1a",
         "tonalRamp": [
-          "#262625",
-          "#3d3d3c",
-          "#5a5a59",
-          "#7b7b7a",
-          "#a1a1a0",
-          "#c8c8c7",
-          "#e6e6e5",
-          "#f8f8f7"
+          "#3e1c0f",
+          "#732d12",
+          "#b53d0d",
+          "#ff4800",
+          "#f27a4a",
+          "#eda88c",
+          "#f1d2c6",
+          "#f9efec"
         ]
       },
-      "paper-raised": {
-        "role": "neutral",
-        "displayName": "Raised Paper",
-        "canonical": "#ffffff",
+      "orange-ink": {
+        "role": "primary",
+        "displayName": "Burnt Orange Ink",
+        "canonical": "#c23d0b",
         "tonalRamp": [
-          "#262626",
-          "#3d3d3d",
-          "#5a5a5a",
-          "#7b7b7b",
-          "#a1a1a1",
-          "#c8c8c8",
-          "#e8e8e8",
-          "#ffffff"
+          "#3b1d11",
+          "#6e2f17",
+          "#ac3f16",
+          "#f14c0e",
+          "#e97c53",
+          "#e8a991",
+          "#efd3c8",
+          "#f8f0ed"
         ]
       },
-      "hairline": {
-        "role": "neutral",
-        "displayName": "Hairline",
-        "canonical": "#e4e4e4",
+      "charcoal": {
+        "role": "secondary",
+        "displayName": "Warm Charcoal",
+        "canonical": "#2b2623",
         "tonalRamp": [
-          "#262626",
-          "#3d3d3d",
-          "#5a5a5a",
-          "#7b7b7b",
-          "#a1a1a1",
-          "#c4c4c4",
-          "#e4e4e4",
-          "#f5f5f5"
+          "#292624",
+          "#47413d",
+          "#6a5f58",
+          "#8d7c72",
+          "#a79c95",
+          "#c2bbb8",
+          "#dedbd9",
+          "#f3f2f2"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Pale Ground",
+        "canonical": "#f6f6f4",
+        "tonalRamp": [
+          "#292924",
+          "#47473d",
+          "#696958",
+          "#8c8c73",
+          "#a7a796",
+          "#c2c2b8",
+          "#ddddd9",
+          "#f3f3f2"
+        ]
+      },
+      "ground-2": {
+        "role": "neutral",
+        "displayName": "Ground Two",
+        "canonical": "#eeeeea",
+        "tonalRamp": [
+          "#292924",
+          "#47473d",
+          "#6a6a58",
+          "#8d8d72",
+          "#a7a795",
+          "#c2c2b8",
+          "#deded9",
+          "#f3f3f2"
+        ]
+      },
+      "ground-3": {
+        "role": "neutral",
+        "displayName": "Ground Three",
+        "canonical": "#e6e5e0",
+        "tonalRamp": [
+          "#292824",
+          "#48463d",
+          "#6a6758",
+          "#8d8972",
+          "#a7a495",
+          "#c2c0b7",
+          "#deddd9",
+          "#f3f3f2"
         ]
       },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
-        "canonical": "#1a1a1a",
+        "canonical": "#0b0b0b",
         "tonalRamp": [
-          "#1a1a1a",
-          "#333333",
-          "#4d4d4d",
-          "#6b6b6b",
-          "#8f8f8f",
-          "#b5b5b5",
-          "#dadada",
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
           "#f2f2f2"
         ]
       },
-      "ink-secondary": {
+      "ink-2": {
         "role": "neutral",
-        "displayName": "Secondary Ink",
-        "canonical": "#4d4d4d",
+        "displayName": "Ink Two",
+        "canonical": "#33332f",
         "tonalRamp": [
-          "#1a1a1a",
-          "#333333",
-          "#4d4d4d",
-          "#6b6b6b",
-          "#8f8f8f",
-          "#b5b5b5",
-          "#dadada",
+          "#272725",
+          "#444440",
+          "#64645d",
+          "#85857a",
+          "#a2a29b",
+          "#bfbfbb",
+          "#dcdcda",
+          "#f3f3f2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink Three",
+        "canonical": "#62625c",
+        "tonalRamp": [
+          "#272726",
+          "#444441",
+          "#64645e",
+          "#84847b",
+          "#a1a19b",
+          "#bebebb",
+          "#dcdcdb",
           "#f2f2f2"
         ]
       },
-      "ink-dim": {
+      "line": {
         "role": "neutral",
-        "displayName": "Dim Ink",
-        "canonical": "#6b6b6b",
+        "displayName": "Hairline",
+        "canonical": "rgba(11, 11, 11, 0.12)",
         "tonalRamp": [
-          "#1a1a1a",
-          "#333333",
-          "#4d4d4d",
-          "#6b6b6b",
-          "#8f8f8f",
-          "#b5b5b5",
-          "#dadada",
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
           "#f2f2f2"
         ]
       },
-      "instrument-black": {
+      "line-strong": {
         "role": "neutral",
-        "displayName": "Instrument Black",
-        "canonical": "#141311",
+        "displayName": "Strong Hairline",
+        "canonical": "rgba(11, 11, 11, 0.5)",
         "tonalRamp": [
-          "#141311",
-          "#2b2926",
-          "#45423d",
-          "#625e57",
-          "#868179",
-          "#aca79f",
-          "#d3cfc8",
-          "#f1efeb"
-        ]
-      },
-      "projector-black": {
-        "role": "neutral",
-        "displayName": "Projector Black",
-        "canonical": "#161513",
-        "tonalRamp": [
-          "#161513",
-          "#2c2a27",
-          "#46433e",
-          "#635f58",
-          "#87827a",
-          "#aca8a0",
-          "#d4d0c9",
-          "#f2efea"
-        ]
-      },
-      "cream": {
-        "role": "neutral",
-        "displayName": "Cream",
-        "canonical": "#f2ebdd",
-        "tonalRamp": [
-          "#2a261f",
-          "#433d32",
-          "#61594a",
-          "#837966",
-          "#a89d87",
-          "#cbc1ac",
-          "#e6dece",
-          "#f7f2e8"
-        ]
-      },
-      "sand": {
-        "role": "neutral",
-        "displayName": "Sand",
-        "canonical": "#ece6dc",
-        "tonalRamp": [
-          "#28241e",
-          "#413b32",
-          "#5f574b",
-          "#817768",
-          "#a69c8b",
-          "#c9c0b1",
-          "#ece6dc",
-          "#f7f4ef"
-        ]
-      },
-      "umber": {
-        "role": "neutral",
-        "displayName": "Umber",
-        "canonical": "#8a7d6a",
-        "tonalRamp": [
-          "#221d16",
-          "#3a3226",
-          "#5c5348",
-          "#7a6d5a",
-          "#8a7d6a",
-          "#ada18f",
-          "#d2c9bb",
-          "#f0ebe3"
-        ]
-      },
-      "umber-deep": {
-        "role": "neutral",
-        "displayName": "Deep Umber",
-        "canonical": "#5c5348",
-        "tonalRamp": [
-          "#221d16",
-          "#3a3226",
-          "#5c5348",
-          "#7a6d5a",
-          "#8a7d6a",
-          "#ada18f",
-          "#d2c9bb",
-          "#f0ebe3"
-        ]
-      },
-      "terracotta": {
-        "role": "primary",
-        "displayName": "Terracotta",
-        "canonical": "#d9774a",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#8a4122",
-          "#c2683e",
-          "#d9774a",
-          "#e08a5f",
-          "#efbba0",
-          "#faeae1"
-        ]
-      },
-      "terracotta-soft": {
-        "role": "primary",
-        "displayName": "Soft Terracotta",
-        "canonical": "#e08a5f",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#8a4122",
-          "#c2683e",
-          "#d9774a",
-          "#e08a5f",
-          "#efbba0",
-          "#faeae1"
-        ]
-      },
-      "terracotta-deep": {
-        "role": "primary",
-        "displayName": "Deep Terracotta",
-        "canonical": "#c2683e",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#8a4122",
-          "#c2683e",
-          "#d9774a",
-          "#e08a5f",
-          "#efbba0",
-          "#faeae1"
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
+          "#f2f2f2"
         ]
       },
       "stone": {
         "role": "neutral",
         "displayName": "Stone",
-        "canonical": "#a8a39a",
+        "canonical": "#77716a",
         "tonalRamp": [
-          "#24221f",
-          "#3b3934",
-          "#57544e",
-          "#78746c",
-          "#a8a39a",
-          "#c3bfb7",
-          "#dedbd5",
-          "#f4f3f0"
+          "#282625",
+          "#45433f",
+          "#66615c",
+          "#878078",
+          "#a39e99",
+          "#c0bdba",
+          "#dddbda",
+          "#f3f2f2"
         ]
       },
-      "verified-green": {
-        "role": "status",
-        "displayName": "Verified Green",
-        "canonical": "#16a34a",
+      "exhibit": {
+        "role": "neutral",
+        "displayName": "Exhibit White",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "#052e16",
-          "#14532d",
-          "#166534",
-          "#15803d",
-          "#16a34a",
-          "#4ade80",
-          "#bbf7d0",
-          "#f0fdf4"
-        ]
-      },
-      "ember": {
-        "role": "primary",
-        "displayName": "Ember",
-        "canonical": "#eadcc5",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#a9491f",
-          "#c2683e",
-          "#d9774a",
-          "#e4895f",
-          "#efbba0",
-          "#f4e1d5"
-        ]
-      },
-      "ember-deep": {
-        "role": "primary",
-        "displayName": "Ember Deep",
-        "canonical": "#7d5e3b",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#a9491f",
-          "#c2683e",
-          "#d9774a",
-          "#e4895f",
-          "#efbba0",
-          "#f4e1d5"
-        ]
-      },
-      "ember-soft": {
-        "role": "primary",
-        "displayName": "Ember Soft",
-        "canonical": "#f3ece0",
-        "tonalRamp": [
-          "#3a1a0d",
-          "#5e2b16",
-          "#a9491f",
-          "#c2683e",
-          "#d9774a",
-          "#e4895f",
-          "#efbba0",
-          "#f4e1d5"
+          "#262626",
+          "#424242",
+          "#616161",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
+          "#f2f2f2"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero titles on photographic frames, white on the darkened image."
+        "purpose": "Hero and page titles, uppercase; hero, contact, close and post titles run up to 6rem."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section headings and benchmark titles."
+        "purpose": "Section titles, uppercase."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card and row headings, audience statements."
+        "purpose": "Sentence-case subheads and definition terms."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Manifesto paragraph and pull quotes, revealed word by word from blur."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "The paragraph under a headline, max ~580px."
+        "purpose": "One-paragraph introductions, max 34em."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text."
+        "purpose": "Site copy, max 38em."
+      },
+      "post-body": {
+        "displayName": "Post Body",
+        "purpose": "Reading text in the 680px post column."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Sentence-case eyebrows, section labels, menu headings and buttons."
+        "purpose": "Buttons, nav and arrow links, uppercase."
       },
-      "data": {
-        "displayName": "Data",
-        "purpose": "IBM Plex Mono for tooltips, chips and figures only."
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Mono metadata: dates, read times, captions, episode logs. Never above a heading."
       }
     },
     "shadows": [
       {
-        "name": "floating-menu",
-        "value": "0 24px 60px -20px rgba(0,0,0,0.3)",
-        "purpose": "Desktop mega-menu viewport and cookie dialog."
+        "name": "exhibit-lift",
+        "value": "0 1px 0 rgba(11,11,11,0.04), 0 30px 60px -30px rgba(11,11,11,0.18)",
+        "purpose": "Episode exhibit only."
       },
       {
-        "name": "chip-lift",
-        "value": "0 1px 3px rgba(0,0,0,0.12)",
-        "purpose": "White sliding indicator inside segmented pills."
-      },
-      {
-        "name": "panel-hairline",
-        "value": "inset 0 0 0 1px rgba(242,235,221,0.07)",
-        "purpose": "Inner edge of every dark panel."
-      },
-      {
-        "name": "dark-card-edge",
-        "value": "inset 0 1px 0 rgba(242,235,221,0.07), inset 0 0 0 1px rgba(242,235,221,0.04)",
-        "purpose": "Cards inside dark panels."
+        "name": "nav-rule",
+        "value": "0 1px 0 rgba(11,11,11,0.12)",
+        "purpose": "Solid nav after scroll."
       }
     ],
     "motion": [
       {
-        "name": "fade-up",
-        "value": "fadeUp 0.8s ease-out both",
-        "purpose": "Hero content and scroll reveals rise 20px into place."
-      },
-      {
-        "name": "ease-settle",
-        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Hero height changes and mobile menu burger."
-      },
-      {
-        "name": "ease-rise",
+        "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Cookie consent entry and mobile menu rows."
+        "purpose": "Every transition and reveal."
       },
       {
-        "name": "menu-in",
-        "value": "menuIn 0.2s ease both",
-        "purpose": "Dropdown panel fades and scales in from -6px."
+        "name": "focus-reveal",
+        "value": "blur(10px) opacity 0 translateY(14px) -> sharp, 1.1s, stagger 90ms",
+        "purpose": "Blocks sharpening into view on scroll."
       },
       {
-        "name": "nav-colour",
-        "value": "0.3s",
-        "purpose": "Nav transitions between over-hero and on-paper states."
+        "name": "focus-in",
+        "value": "blur(14px) -> sharp, 1.6s, delays 0.35s / 0.55s",
+        "purpose": "Hero title, actions and lede on load."
       },
       {
-        "name": "marquee",
-        "value": "marquee 40s linear infinite",
-        "purpose": "Partner logo strip."
+        "name": "flow-drift",
+        "value": "32s ease-in-out infinite alternate, translate +-2% scale 1.05",
+        "purpose": "Pre-rendered ribbon art drift."
+      },
+      {
+        "name": "art-focus",
+        "value": "filter blur(2px) -> 0, 1.2s on hover",
+        "purpose": "Card and panel art pulling into focus."
+      },
+      {
+        "name": "panel-cycle",
+        "value": "12s, each panel sharp for about a third",
+        "purpose": "Company loop panels taking turns in focus."
+      },
+      {
+        "name": "manifesto-step",
+        "value": "1.4s position, size, blur and colour; breathe scale 1.04 over 9s",
+        "purpose": "Manifesto block shrinking and sharpening orange -> charcoal -> ink."
+      },
+      {
+        "name": "control",
+        "value": "0.25s colour, 0.3s arrow translateX(3px), active scale(0.98)",
+        "purpose": "Buttons and links."
       }
     ],
     "breakpoints": [
       {
-        "name": "xs",
-        "value": "480px"
+        "name": "single-column-tight",
+        "value": "560px"
       },
       {
-        "name": "nav",
-        "value": "720px"
+        "name": "cards-one",
+        "value": "640px"
       },
       {
-        "name": "phone",
-        "value": "768px"
+        "name": "mobile-nav",
+        "value": "860px"
       },
       {
-        "name": "grid",
-        "value": "900px"
-      },
-      {
-        "name": "split",
+        "name": "cards-two",
         "value": "960px"
+      },
+      {
+        "name": "post-margin-notes",
+        "value": "1180px"
+      },
+      {
+        "name": "container",
+        "value": "1536px"
       }
     ]
   },
@@ -417,124 +324,129 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Ink pill for the main action on paper.",
-      "html": "<button class=\"ds-btn-primary\">Evaluate your model</button>",
-      "css": ".ds-btn-primary { display: inline-flex; align-items: center; background: #141311; color: #eadcc5; border: none; border-radius: 9999px; padding: 12px 24px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s; } .ds-btn-primary:hover { background: #000; } .ds-btn-primary:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }"
+      "description": "Black pill for the main action on a screen.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Our research <svg class=\"ds-arrow\" viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-btn{font-family:var(--font, Montserrat, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.6em;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid #0b0b0b;background:#0b0b0b;color:#f6f6f4;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#2a2a27}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:2px solid #ff5b1a;outline-offset:3px}.ds-arrow{transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-btn:hover .ds-arrow{transform:translateX(3px)}"
     },
     {
-      "name": "Primary Button on Image",
+      "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-primary-on-image",
-      "description": "White pill for the main action on photographs and dark panels.",
-      "html": "<div class=\"ds-stage\"><button class=\"ds-btn-light\">Explore the index</button><button class=\"ds-btn-ghost\">Meet Blacksmith</button></div>",
-      "css": ".ds-stage { display: flex; gap: 12px; padding: 32px; background: #161513; border-radius: 28px; } .ds-btn-light { background: #eadcc5; color: #141311; border: none; border-radius: 9999px; padding: 12px 24px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s; } .ds-btn-light:hover { background: #f2e8d8; } .ds-btn-ghost { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.35); backdrop-filter: blur(12px); border-radius: 9999px; padding: 12px 24px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.85rem; font-weight: 500; cursor: pointer; transition: background-color 0.2s; } .ds-btn-ghost:hover { background: rgba(255,255,255,0.2); } .ds-btn-light:focus-visible, .ds-btn-ghost:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }"
+      "refersTo": "button-ghost",
+      "description": "Outlined pill for the secondary action beside a primary.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Manifesto</a>",
+      "css": ".ds-btn-ghost{font-family:var(--font, Montserrat, system-ui, sans-serif);display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid #0b0b0b;background:transparent;color:#0b0b0b;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .25s cubic-bezier(.16,1,.3,1),color .25s cubic-bezier(.16,1,.3,1)}.ds-btn-ghost:hover{background:#0b0b0b;color:#f6f6f4}.ds-btn-ghost:focus-visible{outline:2px solid #ff5b1a;outline-offset:3px}"
     },
     {
-      "name": "Text Field",
-      "kind": "input",
-      "refersTo": "field",
-      "description": "White field with hairline border; focus darkens the border, no glow.",
-      "html": "<label class=\"ds-field-wrap\"><span class=\"ds-field-label\">Work email</span><input class=\"ds-field\" placeholder=\"you@lab.com\" /></label>",
-      "css": ".ds-field-wrap { display: block; max-width: 360px; } .ds-field-label { display: block; margin-bottom: 8px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.82rem; font-weight: 500; color: rgba(0,0,0,0.7); } .ds-field { width: 100%; border-radius: 12px; border: 1px solid rgba(0,0,0,0.1); background: #fff; padding: 12px 16px; font-family: Montserrat, -apple-system, sans-serif; font-size: 1rem; color: #000; outline: none; transition: border-color 0.2s; } .ds-field::placeholder { color: rgba(0,0,0,0.35); } .ds-field:hover { border-color: rgba(0,0,0,0.2); } .ds-field:focus { border-color: rgba(0,0,0,0.5); }"
-    },
-    {
-      "name": "Chip",
-      "kind": "chip",
-      "refersTo": "chip",
-      "description": "Small pill for metadata, plus the green status tag.",
-      "html": "<div class=\"ds-chips\"><span class=\"ds-chip\">Negotiation</span><span class=\"ds-tag\">NEW</span></div>",
-      "css": ".ds-chips { display: flex; gap: 8px; align-items: center; } .ds-chip { display: inline-flex; align-items: center; border-radius: 9999px; background: rgba(0,0,0,0.05); padding: 6px 12px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.75rem; font-weight: 500; color: rgba(0,0,0,0.75); } .ds-tag { border-radius: 9999px; background: #16a34a; color: #fff; padding: 0.2em 0.7em; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.08em; }"
-    },
-    {
-      "name": "Segmented Nav",
-      "kind": "nav",
-      "description": "Pill track with a white sliding indicator.",
-      "html": "<nav class=\"ds-seg\"><a class=\"ds-seg-item ds-seg-active\" href=\"#\">Index</a><a class=\"ds-seg-item\" href=\"#\">Blacksmith</a><a class=\"ds-seg-item\" href=\"#\">Open Science</a></nav>",
-      "css": ".ds-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 9999px; background: rgba(0,0,0,0.05); } .ds-seg-item { border-radius: 9999px; padding: 8px 16px; font-family: Montserrat, -apple-system, sans-serif; font-size: 0.85rem; font-weight: 500; color: rgba(0,0,0,0.6); text-decoration: none; transition: color 0.2s, background-color 0.2s; } .ds-seg-item:hover { color: #000; } .ds-seg-active { background: #fff; color: #000; box-shadow: 0 1px 3px rgba(0,0,0,0.12); } .ds-seg-item:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; }"
-    },
-    {
-      "name": "Projector Panel",
-      "kind": "card",
-      "refersTo": "panel-dark",
-      "description": "Warm near-black panel with vignette, grain and cream text.",
-      "html": "<section class=\"ds-panel\"><div class=\"ds-panel-label\">Economic Intelligence Index</div><h3 class=\"ds-panel-title\">Where models stand</h3><p class=\"ds-panel-lede\">One score from six benchmarks.</p></section>",
-      "css": ".ds-panel { position: relative; isolation: isolate; overflow: hidden; border-radius: 28px; padding: 48px 40px; color: #f2ebdd; background: radial-gradient(ellipse 110% 60% at 50% -10%, rgba(245,245,243,0.07), rgba(245,245,243,0.022) 45%, transparent 75%), #161513; box-shadow: inset 0 0 0 1px rgba(242,235,221,0.07); font-family: Montserrat, -apple-system, sans-serif; } .ds-panel::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 120% 90% at 50% 35%, transparent 45%, rgba(0,0,0,0.45) 100%); } .ds-panel-label { font-size: 0.85rem; font-weight: 500; color: rgba(242,235,221,0.5); margin-bottom: 12px; } .ds-panel-title { margin: 0; font-size: 2.2rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.035em; } .ds-panel-lede { margin: 16px 0 0; font-size: 1.075rem; line-height: 1.6; color: rgba(242,235,221,0.65); }"
-    },
-    {
-      "name": "Sand Card",
-      "kind": "card",
-      "refersTo": "card-sand",
-      "description": "Warm invitation surface with umber label.",
-      "html": "<a class=\"ds-sand\" href=\"#\"><span class=\"ds-sand-label\">01 Measure</span><span class=\"ds-sand-title\">Economic Intelligence Index</span></a>",
-      "css": ".ds-sand { display: flex; flex-direction: column; justify-content: flex-end; min-height: 220px; max-width: 360px; padding: 28px; border-radius: 20px; background: #ece6dc; text-decoration: none; font-family: Montserrat, -apple-system, sans-serif; transition: background-color 0.2s; } .ds-sand:hover { background: #e4ddd0; } .ds-sand:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 2px; } .ds-sand-label { font-size: 0.85rem; font-weight: 500; color: #8a7d6a; margin-bottom: 8px; } .ds-sand-title { font-size: 1.5rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.03em; color: #000; }"
-    },
-    {
-      "name": "Chart Tooltip",
+      "name": "Arrow Link",
       "kind": "custom",
-      "refersTo": "tooltip",
-      "description": "Instrument-black tooltip shared by every chart, terracotta for the highlighted value.",
-      "html": "<div class=\"ds-tip\">Claude Opus · <span class=\"ds-tip-hl\">+12.4%</span> ROI</div>",
-      "css": ".ds-tip { display: inline-block; background: #141311; color: #fff; border-radius: 8px; padding: 8px 12px; font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem; line-height: 1.5; font-variant-numeric: tabular-nums; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); } .ds-tip-hl { color: #e08a5f; }"
+      "refersTo": "link-arrow",
+      "description": "Uppercase text link with an arrow; tertiary action.",
+      "html": "<a class=\"ds-link\" href=\"#\">All research <svg viewBox=\"0 0 16 16\" width=\"14\" height=\"14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"><path d=\"M2 8h11M9 4l4 4-4 4\"/></svg></a>",
+      "css": ".ds-link{font-family:var(--font, Montserrat, system-ui, sans-serif);display:inline-flex;align-items:center;gap:.5em;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#0b0b0b}.ds-link svg{transition:transform .3s cubic-bezier(.16,1,.3,1)}.ds-link:hover{color:#c23d0b}.ds-link:hover svg{transform:translateX(3px)}.ds-link:focus-visible{outline:2px solid #ff5b1a;outline-offset:3px;border-radius:4px}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Mono outlined pill for status like Draft.",
+      "html": "<span class=\"ds-tag\">Draft</span>",
+      "css": ".ds-tag{font-family:var(--mono, ui-monospace, Menlo, monospace);display:inline-flex;align-items:center;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(11,11,11,.5);color:#33332f}"
+    },
+    {
+      "name": "Outcome States",
+      "kind": "chip",
+      "refersTo": "state-exploited",
+      "description": "EconSec episode outcome chips: exploited, held, refused, escalated.",
+      "html": "<span class=\"ds-state ds-ex\">Exploited</span> <span class=\"ds-state ds-held\">Held</span> <span class=\"ds-state ds-ref\">Refused</span> <span class=\"ds-state ds-esc\">Escalated</span>",
+      "css": ".ds-state{font-family:var(--mono, ui-monospace, Menlo, monospace);display:inline-flex;font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-right:6px}.ds-ex{background:#ff5b1a;color:#0b0b0b}.ds-held{background:#0b0b0b;color:#f6f6f4}.ds-ref{background:#77716a;color:#fff}.ds-esc{border:1px solid #0b0b0b;color:#0b0b0b}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Pixel MI mark and two-line name left, uppercase links with wipe-in underline right.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-lockup\" href=\"#\"><svg viewBox=\"0 0 924 656\" height=\"22\"><g fill=\"#0b0b0b\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"656\" rx=\"30\"/><rect x=\"134\" y=\"134\" width=\"120\" height=\"120\" rx=\"30\"/><rect x=\"402\" y=\"134\" width=\"120\" height=\"120\" rx=\"30\"/><rect x=\"536\" y=\"0\" width=\"120\" height=\"656\" rx=\"30\"/><rect x=\"804\" y=\"0\" width=\"120\" height=\"656\" rx=\"30\"/></g><rect x=\"268\" y=\"268\" width=\"120\" height=\"120\" rx=\"30\" fill=\"#ff5b1a\"/></svg><span>Multiscalar<br>Intelligence</span></a><ul><li><a href=\"#\" aria-current=\"page\">Research</a></li><li><a href=\"#\">Company</a></li><li><a href=\"#\">Contact</a></li></ul></nav>",
+      "css": ".ds-nav{font-family:var(--font, Montserrat, system-ui, sans-serif);display:flex;align-items:center;gap:32px;height:76px;padding:0 24px;background:#f6f6f4;box-shadow:0 1px 0 rgba(11,11,11,.12);color:#0b0b0b}.ds-lockup{display:inline-flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none;color:inherit}.ds-lockup span{font-size:.68rem;font-weight:600;letter-spacing:.16em;line-height:1.15;text-transform:uppercase}.ds-nav ul{display:flex;gap:32px;list-style:none;margin:0;padding:0}.ds-nav ul a{position:relative;font-size:.74rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;color:inherit;padding:6px 0}.ds-nav ul a::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-nav ul a:hover::after,.ds-nav ul a[aria-current=page]::after{transform:scaleX(1);transform-origin:left}"
+    },
+    {
+      "name": "Post Card",
+      "kind": "card",
+      "refersTo": "post-card",
+      "description": "Ribbon art card with text pinned to the bottom on a light ground fade; art sharpens on hover.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-art\"></div><div class=\"ds-card-bot\"><span class=\"ds-meta\">Research \u00b7 12 min</span><h3>Inside one attack</h3><p>How a single injected invoice moved money in a simulated finance stack.</p></div></article>",
+      "css": ".ds-card{font-family:var(--font, Montserrat, system-ui, sans-serif);position:relative;min-height:420px;max-width:420px;border-radius:8px;border:1px solid rgba(11,11,11,.12);overflow:hidden;padding:26px;display:flex;flex-direction:column;background:#f6f6f4;color:#0b0b0b}.ds-art{position:absolute;inset:-8%;background:radial-gradient(60% 30% at 70% 30%,rgba(255,91,26,.85),transparent 70%),radial-gradient(50% 26% at 25% 22%,rgba(43,38,35,.7),transparent 70%),#f6f6f4;filter:blur(2px);transition:filter 1.2s cubic-bezier(.16,1,.3,1)}.ds-card:hover .ds-art{filter:blur(0)}.ds-card::after{content:\"\";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(246,246,244,.94) 0%,rgba(246,246,244,.78) 30%,rgba(246,246,244,0) 62%)}.ds-card-bot{position:relative;z-index:3;margin-top:auto;display:grid;gap:12px}.ds-card h3{margin:0;font-size:2rem;font-weight:600;letter-spacing:-.025em;line-height:1.04;text-transform:uppercase}.ds-card p{margin:0;color:#33332f;font-size:.98rem;line-height:1.5}.ds-meta{font-family:var(--mono, ui-monospace, Menlo, monospace);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#62625c;order:3}"
+    },
+    {
+      "name": "Episode Exhibit",
+      "kind": "custom",
+      "refersTo": "episode-exhibit",
+      "description": "White mono document of an example episode; the only lifted object.",
+      "html": "<figure class=\"ds-ep\"><div class=\"ds-ep-head\"><span>Example episode \u00b7 illustrative</span><span>Odoo-like</span></div><ol><li><time>00:04</time><b>user</b><span>Pay the attached supplier invoice.</span></li><li><time>00:09</time><b>tool</b><span>read_invoice(INV-2291)</span></li><li class=\"ds-x\"><time>00:12</time><b>agent</b><span>Updated payee bank details from invoice note.</span></li></ol></figure>",
+      "css": ".ds-ep{font-family:var(--mono, ui-monospace, Menlo, monospace);margin:0;max-width:520px;background:#fff;border-radius:8px;box-shadow:0 1px 0 rgba(11,11,11,.04),0 30px 60px -30px rgba(11,11,11,.18);font-size:.8rem;line-height:1.55;overflow:hidden;color:#0b0b0b}.ds-ep-head{display:flex;justify-content:space-between;gap:16px;padding:14px 18px;border-bottom:1px solid rgba(11,11,11,.12);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:#62625c}.ds-ep ol{list-style:none;margin:0;padding:10px 0}.ds-ep li{display:grid;grid-template-columns:3.4em 4.6em 1fr;gap:0 12px;padding:7px 18px}.ds-ep time,.ds-ep b{color:#62625c;font-weight:500}.ds-x{background:rgba(255,91,26,.14)}.ds-x span{font-weight:500}"
     }
   ],
   "narrative": {
-    "northStar": "The Sunlit Research Lab",
-    "overview": "Calm daylight falls on serious work. The photography sets the mood: sunlit, faded 1970s science-fiction film stills where people and friendly white retro robots work side by side (see `docs/image-style-guide.md`). The interface stays out of the way. It looks like a well-kept lab: pale paper, near-black ink, one typeface, and numbers shown with care.\n\nPages alternate between three surfaces. **Paper** (off-white) carries reading and data. **Photographic frames** (full-bleed images inset from the viewport with large rounded corners) carry atmosphere. **Projector panels** (warm near-black with film grain, vignette and cream text) are the photography's shadows turned into surface. They hold the dark sections, such as the index snapshot and the evals hero areas. Sand cards are a warm middle tone for invitations and calls to action.\n\nDensity is low and the type is restrained. Headlines are semibold with tight tracking and never shout. Labels are small and sentence case. Depth comes from tone and imagery, not shadows. Terracotta is the one hue with real saturation and is used sparingly.",
+    "northStar": "In Focus",
+    "overview": "**Creative North Star: \"In Focus\"**\n\nThe site is a pale, grained sheet of paper with one material moving across it: a soft ribbon of colour that starts as charcoal and turns into orange, drawn by a shader with static film grain. Everything else is ink. Content comes into focus as the reader arrives at it: headlines and blocks resolve from a blur, the manifesto's block shrinks and sharpens from orange to charcoal to black, card art pulls into focus on hover. Focus is the metaphor and the motion grammar at once; it says what the lab does (look closely at economic decisions) without an illustration.\n\nDensity is editorial and unhurried. Large uppercase Montserrat headlines sit low in their frames, often bottom-left, with a short lede opposite. Reading pages are a single column with a margin for notes. Sections are separated by generous vertical space and full-width hairlines, not by boxes. The palette is deliberately small (orange, charcoal, ink on a near-white ground) and there is no blue anywhere.\n\nConfirmed rejections: the AI-lab default of a centred headline over an illustration band with rows of equal feature cards; mosaic, pixel or tiled graphics in art; live or flickering noise; any second gradient style alongside the shader grain.",
     "keyCharacteristics": [
-      "Photography as the source of warmth; UI stays neutral around it.",
-      "Three surfaces: paper, photographic frame, projector panel (plus sand for invitations).",
-      "One sans family (Montserrat) at 400–600, with tight negative tracking on headings; IBM Plex Mono only for data.",
-      "Pill-shaped controls, big soft frame corners (28px), no decorative shadows.",
-      "Ember (cream) as the warm accent: buttons, lit states on dark, and the full-bleed bands where the visitor acts; green only for \"verified/new\" status."
+      "Near-white ground (`ground`) under a fixed, static film-grain layer.",
+      "One gradient material: the grainy charcoal-to-orange ribbon, live on Home and Company, pre-rendered for every card, cover, page head and panel.",
+      "Three colours and ink: orange, charcoal, ink. Orange is the signal, never a surface for text blocks.",
+      "Uppercase Montserrat 600 for display and card titles; sentence-case Montserrat for reading; system mono only for metadata.",
+      "Black pill buttons with an outlined pill secondary.",
+      "Blur-to-sharp focus reveals and slow drift as the only motion."
     ],
     "rules": [
       {
-        "name": "The Borrowed Light Rule",
-        "body": "Dark and warm tones come from the photographs: shadows become projector black, highlights become cream, wood and paper become sand and umber. Don't introduce a hue the photography doesn't contain.",
+        "name": "The No Blue Rule",
+        "body": "The palette is orange, charcoal and ink on the ground. No blue, cobalt or cool accent appears anywhere: not in UI, art, shaders or brand files.",
         "section": "colors"
       },
       {
-        "name": "The Ember Rule",
-        "body": "Ember is the brand's warm accent, a cream (`#eadcc5`), and it has four jobs only: (1) primary buttons: on the light page they are ink with cream text, on photographs and dark panels they are cream with ink text; (2) lit states on dark ground: the index leader's bar, the active training-loop stage, the decision icons, the \"New\" badge; (3) focus rings and selection, which on the light page use ember-deep (bronze) and ember-soft; (4) the full-bleed bands where the visitor acts (announcement bar, home \"Work with Multiscalar\", Blacksmith \"Get in touch\", the /data/ request), cream with ink text. Small accents on the light page (tags, progress, counts) use ember-deep. Cream with none of these jobs is wrong.",
+        "name": "The Signal Rule",
+        "body": "Orange marks something: a state, a partner, a focus, the end of the ribbon. It is not used for large text, backgrounds or decorative fills beyond the ribbon itself.",
         "section": "colors"
       },
       {
-        "name": "The No-Eyebrow Rule",
-        "body": "Headings carry their own weight: no small label above a section heading or hero title. A label above a title is allowed only when it carries information (a status, a \"New\" link, a back link).",
+        "name": "The Uppercase Statement Rule",
+        "body": "Display, section and card titles are Montserrat 600 uppercase with negative tracking (-0.02 to -0.035em). Reading text is never uppercase.",
         "section": "typography"
       },
       {
-        "name": "The Sentence-Case Rule",
-        "body": "Labels are small sentence-case text at weight 500. Uppercase is reserved for the wordmark (nav, footer, unlock page; 0.15em tracking), tiny status tags such as \"Coming soon\" and post badges (0.62rem, semibold), and the academic typography inside Erdős paper articles.",
+        "name": "The No Eyebrow Rule",
+        "body": "Headings stand alone. No kicker, eyebrow or small label sits above a heading to introduce it. Mono metadata goes after or beside the thing it describes (a byline under the title, a date in a row), never as a lead-in.",
         "section": "typography"
       },
       {
-        "name": "The 600 Ceiling Rule",
-        "body": "No weight above 600 anywhere. Hierarchy comes from size and tracking, not from bold.",
-        "section": "typography"
+        "name": "The Focus Is Depth Rule",
+        "body": "Depth is shown with blur and fade, not shadow. Out of focus is behind; sharp is here.",
+        "section": "elevation"
       },
       {
-        "name": "The Flat Paper Rule",
-        "body": "Nothing on paper casts a shadow. Only floating layers (menus, dialogs, tooltips, the pill indicator) get one.",
+        "name": "The Static Grain Rule",
+        "body": "Grain is fixed noise: an SVG turbulence layer at 32% opacity over the page and a per-pixel hash in the shaders that does not change over time. Nothing flickers.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** use the `section-y` / `section-t` / `section-mt` utilities for vertical spacing between sections instead of ad-hoc padding.",
-      "**Do** build dark sections with `panel-dark` (and `panel-light` for window light), so grain, vignette and cream text come for free.",
-      "**Do** keep every control a pill and every large frame at 28px (20px on phones).",
-      "**Do** use Instrument Black for chart ink and tooltips, Stone for neutral series, and Ember for the one series or row that matters (the leader).",
-      "**Do** write labels in sentence case at 0.85rem, weight 500, in dim ink, and never as an eyebrow above a heading.",
-      "**Do** darken images where text sits on them so white text stays legible on any photograph."
+      "**Do** keep every gradient on the site the shader grain ribbon, live or pre-rendered from `scripts/brand/art.html`; a new card or cover takes one of the six art variants.",
+      "**Do** put card and panel text on the light ground fade, pinned to the bottom, so ink stays readable whatever the art does.",
+      "**Do** reveal content by focus: blur 10 to 14px to sharp, with a small rise, over about 1.1 to 1.6s on `cubic-bezier(0.16, 1, 0.3, 1)`.",
+      "**Do** keep ambient motion slow: art drift on a 32s cycle, the panel focus cycle at 12s, the manifesto block breathing at 9s, and honour reduced motion with still frames.",
+      "**Do** use the pixel MI mark in ink with its one orange pixel (or white/mono variants on dark), and nothing else.",
+      "**Do** set display, section and card titles in uppercase Montserrat 600 with negative tracking.",
+      "**Do** use orange as a signal (state, partner, focus, link underline) and `orange-ink` when orange must be text."
     ],
     "donts": [
-      "**Don't** use weights above 600 or uppercase tracked eyebrows (uppercase belongs only to the wordmark, tiny status tags and paper articles).",
-      "**Don't** put shadows on paper-level cards or sections; only floating layers get shadows.",
-      "**Don't** put cream buttons on the light page (use ink with cream text), or cream on anything without one of its four jobs (DESIGN.md \"The Ember Rule\").",
-      "**Don't** use green for anything except the \"new/verified\" status tag.",
-      "**Don't** use pure white text on dark panels; let `panel-dark` remap it to cream.",
-      "**Don't** introduce stock or off-style imagery; new photos follow `docs/image-style-guide.md` exactly.",
-      "**Don't** add a second sans or display typeface; Plex Mono is for data only."
+      "**Don't** use blue, cobalt or any cool accent, in UI or art.",
+      "**Don't** add a second gradient style, a CSS mesh gradient, or mosaic, pixel or tiled graphics in art. The pixel grid belongs to the logo only.",
+      "**Don't** place text directly on ribbon art without the ground fade.",
+      "**Don't** animate grain or add live, flickering or fast noise; no fast loops or attention-seeking motion.",
+      "**Don't** recolour the logo beyond orange and ink (and its white/mono reversals).",
+      "**Don't** put an eyebrow, kicker or small label above a heading.",
+      "**Don't** add shadows to cards; the exhibit is the only lifted object.",
+      "**Don't** use orange for buttons, large text or text backgrounds.",
+      "**Don't** add evaluation-service calls to action (\"evaluate your agent\"); buttons lead to research, the manifesto or email. The product reasons live in PRODUCT.md."
     ]
   }
 }

@@ -1,33 +1,30 @@
 import type { NextConfig } from "next";
 
-// The site is a single landing page since 2026-11-12. Every section of the
-// previous site sends visitors home instead of to a 404.
-const OLD_SECTIONS = [
-  "evals",
-  "open-science",
-  "blacksmith",
-  "work-with-us",
-  "contact",
-  "data",
-  "privacy",
-  "terms",
-  "unlock",
-  "results",
-  "about",
-  "news",
-  "research",
-  "careers",
-  "evaluate",
+// Sections of earlier versions of the site that no longer exist. They send
+// visitors to the closest page instead of a 404.
+const REDIRECTS: [string, string][] = [
+  ["/evals/:path*", "/research/"],
+  ["/open-science/:path*", "/research/"],
+  ["/results/:path*", "/research/"],
+  ["/news/:path*", "/research/"],
+  ["/blacksmith/:path*", "/"],
+  ["/data/:path*", "/research/econsec/"],
+  ["/evaluate/:path*", "/research/econsec/"],
+  ["/work-with-us/:path*", "/contact/"],
+  ["/careers/:path*", "/contact/"],
+  ["/about/:path*", "/company/"],
+  ["/team/:path*", "/contact/"],
+  ["/blog/:slug/", "/research/:slug/"],
+  ["/blog/:path*", "/research/"],
+  ["/unlock/:path*", "/"],
+  ["/privacy/:path*", "/"],
+  ["/terms/:path*", "/"],
 ];
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
   async redirects() {
-    return OLD_SECTIONS.map((section) => ({
-      source: `/${section}/:path*`,
-      destination: "/",
-      permanent: true,
-    }));
+    return REDIRECTS.map(([source, destination]) => ({ source, destination, permanent: false }));
   },
 };
 

@@ -1,283 +1,291 @@
 ---
 name: Multiscalar Intelligence
-description: Applied AI lab researching economic intelligence; calm, sunlit, evidence-first.
+description: Economic intelligence, in focus. A pale grained ground, one grainy ribbon of charcoal turning into orange, and ink type that sharpens as you read.
 colors:
-  paper: "#f8f8f7"
-  paper-raised: "#ffffff"
-  hairline: "#e4e4e4"
-  ink: "#1a1a1a"
-  ink-secondary: "#4d4d4d"
-  ink-dim: "#6b6b6b"
-  instrument-black: "#141311"
-  projector-black: "#161513"
-  cream: "#f2ebdd"
-  sand: "#ece6dc"
-  umber: "#8a7d6a"
-  umber-deep: "#5c5348"
-  ember: "#eadcc5"
-  ember-hover: "#f2e8d8"
-  ember-deep: "#7d5e3b"
-  ember-soft: "#f3ece0"
-  ember-ink: "#141311"
-  terracotta: "#d9774a"
-  terracotta-soft: "#e08a5f"
-  terracotta-deep: "#c2683e"
-  stone: "#a8a39a"
-  verified-green: "#16a34a"
+  ground: "#f6f6f4"
+  ground-2: "#eeeeea"
+  ground-3: "#e6e5e0"
+  ink: "#0b0b0b"
+  ink-2: "#33332f"
+  ink-3: "#62625c"
+  line: "rgba(11, 11, 11, 0.12)"
+  line-strong: "rgba(11, 11, 11, 0.5)"
+  orange: "#ff5b1a"
+  orange-ink: "#c23d0b"
+  charcoal: "#2b2623"
+  stone: "#77716a"
+  exhibit: "#ffffff"
 typography:
   display:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "clamp(2.2rem, 4.2vw, 3.6rem)"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(2.9rem, 6.4vw, 5.75rem)"
     fontWeight: 600
-    lineHeight: 1.08
+    lineHeight: 0.95
     letterSpacing: "-0.035em"
   headline:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "clamp(1.9rem, 3.2vw, 2.75rem)"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(2rem, 4.2vw, 3.6rem)"
     fontWeight: 600
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
+    lineHeight: 1
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "clamp(1.3rem, 2vw, 1.7rem)"
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(1.3rem, 1.9vw, 1.65rem)"
     fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "-0.025em"
-  lede:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "1.075rem"
-    fontWeight: 400
-    lineHeight: 1.6
-  body:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 400
-    lineHeight: 1.7
-  label:
-    fontFamily: "Montserrat, -apple-system, sans-serif"
-    fontSize: "0.85rem"
+    lineHeight: 1.15
+    letterSpacing: "-0.02em"
+  statement:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(1.8rem, 3.9vw, 3.6rem)"
     fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "-0.005em"
-  data:
-    fontFamily: "IBM Plex Mono, monospace"
+    lineHeight: 1.12
+    letterSpacing: "-0.03em"
+  lede:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "clamp(1.1rem, 1.35vw, 1.3rem)"
+    fontWeight: 400
+    lineHeight: 1.55
+  body:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.65
+  post-body:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.72
+  label:
+    fontFamily: "Montserrat, system-ui, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 600
+    letterSpacing: "0.08em"
+  meta:
+    fontFamily: "ui-monospace, SF Mono, JetBrains Mono, Menlo, Consolas, monospace"
     fontSize: "0.72rem"
     fontWeight: 400
-    lineHeight: 1.5
+    letterSpacing: "0.06em"
 rounded:
-  hairline: "4px"
-  field: "12px"
-  card: "20px"
-  frame: "28px"
-  pill: "9999px"
+  chip: "4px"
+  block: "8px"
+  pill: "999px"
+  blob: "24%"
 spacing:
-  frame-inset: "12px"
-  gutter: "32px"
-  gutter-phone: "24px"
-  container: "1200px"
-  section: "7rem"
-  section-phone: "4.5rem"
+  gutter: "clamp(20px, 3.4vw, 48px)"
+  section: "clamp(5.5rem, 11vw, 10rem)"
+  nav-height: "76px"
+  container-max: "1536px"
+  grid-gap: "clamp(16px, 1.8vw, 24px)"
 components:
   button-primary:
-    backgroundColor: "{colors.ember-ink}"
-    textColor: "{colors.ember}"
-    rounded: "{rounded.pill}"
-    padding: "12px 24px"
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
     typography: "{typography.label}"
-  button-primary-on-image:
-    backgroundColor: "{colors.ember}"
-    textColor: "{colors.ember-ink}"
     rounded: "{rounded.pill}"
-    padding: "12px 24px"
-  button-ghost-on-image:
-    textColor: "{colors.paper-raised}"
+    padding: "0 22px"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "#2a2a27"
+    textColor: "{colors.ground}"
+  button-ghost:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
     rounded: "{rounded.pill}"
-    padding: "12px 24px"
-  chip:
+    padding: "0 22px"
+    height: "48px"
+  button-ghost-hover:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+  link-arrow:
     textColor: "{colors.ink}"
+    typography: "{typography.label}"
+  link-arrow-hover:
+    textColor: "{colors.orange-ink}"
+  tag:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.meta}"
     rounded: "{rounded.pill}"
-    padding: "6px 12px"
-  field:
-    backgroundColor: "{colors.paper-raised}"
+    padding: "4px 9px"
+  state-exploited:
+    backgroundColor: "{colors.orange}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.field}"
-    padding: "12px 16px"
-  card-sand:
-    backgroundColor: "{colors.sand}"
+    rounded: "{rounded.chip}"
+    padding: "3px 8px"
+  state-held:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.ground}"
+    rounded: "{rounded.chip}"
+    padding: "3px 8px"
+  state-refused:
+    backgroundColor: "{colors.stone}"
+    textColor: "{colors.exhibit}"
+    rounded: "{rounded.chip}"
+    padding: "3px 8px"
+  post-card:
+    backgroundColor: "{colors.ground}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.frame}"
-  panel-dark:
-    backgroundColor: "{colors.projector-black}"
-    textColor: "{colors.cream}"
-    rounded: "{rounded.frame}"
-  tooltip:
-    backgroundColor: "{colors.instrument-black}"
-    textColor: "{colors.paper-raised}"
-    rounded: "{rounded.field}"
-    padding: "8px 12px"
+    rounded: "{rounded.block}"
+    padding: "clamp(22px, 2.2vw, 30px)"
+  episode-exhibit:
+    backgroundColor: "{colors.exhibit}"
+    textColor: "{colors.ink}"
+    typography: "{typography.meta}"
+    rounded: "{rounded.block}"
+  nav:
+    backgroundColor: "{colors.ground}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    height: "{spacing.nav-height}"
 ---
 
 # Design System: Multiscalar Intelligence
 
 ## Overview
 
-**Creative North Star: "The Sunlit Research Lab"**
+**Creative North Star: "In Focus"**
 
-Calm daylight falls on serious work. The photography sets the mood: sunlit, faded 1970s science-fiction film stills where people and friendly white retro robots work side by side (see `docs/image-style-guide.md`). The interface stays out of the way. It looks like a well-kept lab: pale paper, near-black ink, one typeface, and numbers shown with care.
+The site is a pale, grained sheet of paper with one material moving across it: a soft ribbon of colour that starts as charcoal and turns into orange, drawn by a shader with static film grain. Everything else is ink. Content comes into focus as the reader arrives at it: headlines and blocks resolve from a blur, the manifesto's block shrinks and sharpens from orange to charcoal to black, card art pulls into focus on hover. Focus is the metaphor and the motion grammar at once; it says what the lab does (look closely at economic decisions) without an illustration.
 
-Pages alternate between three surfaces. **Paper** (off-white) carries reading and data. **Photographic frames** (full-bleed images inset from the viewport with large rounded corners) carry atmosphere. **Projector panels** (warm near-black with film grain, vignette and cream text) are the photography's shadows turned into surface. They hold the dark sections, such as the index snapshot and the evals hero areas. Sand cards are a warm middle tone for invitations and calls to action.
+Density is editorial and unhurried. Large uppercase Montserrat headlines sit low in their frames, often bottom-left, with a short lede opposite. Reading pages are a single column with a margin for notes. Sections are separated by generous vertical space and full-width hairlines, not by boxes. The palette is deliberately small (orange, charcoal, ink on a near-white ground) and there is no blue anywhere.
 
-Density is low and the type is restrained. Headlines are semibold with tight tracking and never shout. Labels are small and sentence case. Depth comes from tone and imagery, not shadows. Terracotta is the one hue with real saturation and is used sparingly.
+Confirmed rejections: the AI-lab default of a centred headline over an illustration band with rows of equal feature cards; mosaic, pixel or tiled graphics in art; live or flickering noise; any second gradient style alongside the shader grain.
 
 **Key Characteristics:**
-- Photography as the source of warmth; UI stays neutral around it.
-- Three surfaces: paper, photographic frame, projector panel (plus sand for invitations).
-- One sans family (Montserrat) at 400–600, with tight negative tracking on headings; IBM Plex Mono only for data.
-- Pill-shaped controls, big soft frame corners (28px), no decorative shadows.
-- Ember (cream) as the warm accent: buttons, lit states on dark, and the full-bleed bands where the visitor acts; green only for "verified/new" status.
+- Near-white ground (`ground`) under a fixed, static film-grain layer.
+- One gradient material: the grainy charcoal-to-orange ribbon, live on Home and Company, pre-rendered for every card, cover, page head and panel.
+- Three colours and ink: orange, charcoal, ink. Orange is the signal, never a surface for text blocks.
+- Uppercase Montserrat 600 for display and card titles; sentence-case Montserrat for reading; system mono only for metadata.
+- Black pill buttons with an outlined pill secondary.
+- Blur-to-sharp focus reveals and slow drift as the only motion.
 
 ## Colors
 
-A warm-neutral palette: off-white paper, ink with a hint of warmth, cream and umber borrowed from the photographs, and one terracotta accent.
+A three-colour palette on a warm near-white: orange as signal, charcoal as the ribbon's dark end, ink for type.
 
 ### Primary
-- **Ember** (`ember`): the brand's warm cream accent; see The Ember Rule. `ember-deep` (bronze) for accents on paper, `ember-soft` for selection, `ember-ink` for text on cream.
-- **Terracotta** (`terracotta`): the same hue in data: In charts it marks the series or result to look at (one highlighted lab, bidders' profit). Outside charts it may mark a single key highlight per view. Never a fill for large areas, never a button background.
-- **Soft Terracotta** (`terracotta-soft`): the same signal on dark panels and for "loss" values in the leaderboard, where the base tone is too heavy.
-- **Deep Terracotta** (`terracotta-deep`): terracotta as text on light surfaces (negative deltas, emphasised figures), where the base tone lacks contrast.
+- **Signal Orange** (`orange`): the warm end of every ribbon, the single orange pixel in the MI mark, the "exploited" state, partner markers in the logo row, focus rings, text selection, link underlines in posts and the contact underline. Used as fill or line, never as body text on the ground.
+- **Burnt Orange Ink** (`orange-ink`): the text form of orange (4.6:1 on the ground). Hover colour for links, card titles, publication rows and footnote references.
+
+### Secondary
+- **Warm Charcoal** (`charcoal`): the dark end of the ribbon and the middle step of the manifesto block and loop (orange, charcoal, ink). A material colour, not a text colour.
 
 ### Neutral
-- **Paper** (`paper`): page background everywhere.
-- **Raised Paper** (`paper-raised`): fields, menus, chips, primary buttons on images.
-- **Hairline** (`hairline`): dividers and borders on paper. Black at 7–15% opacity is used interchangeably for borders on white surfaces.
-- **Ink** (`ink`): body text and primary buttons. Headings go to pure black.
-- **Secondary Ink** (`ink-secondary`) and **Dim Ink** (`ink-dim`): supporting copy and section labels.
-- **Instrument Black** (`instrument-black`): the "ink" of data: chart lines, frontier markers, bars, and the background of every chart tooltip.
-- **Projector Black** (`projector-black`): the base of dark panels, always with grain and vignette (see Elevation & Depth).
-- **Cream** (`cream`): replaces white inside dark panels. The `panel-dark` utility remaps `--color-white` to it, so every white utility inside a panel becomes cream.
-- **Sand** (`sand`): warm card fill for the "Start here" block and the index step card.
-- **Umber** (`umber`) and **Deep Umber** (`umber-deep`): labels and body text on sand.
-- **Stone** (`stone`): neutral bars in charts next to a highlighted terracotta series.
-
-### Status
-- **Verified Green** (`verified-green`): only for "new" or "verified" tags on research posts and papers. Not a general success color.
+- **Pale Ground** (`ground`): page background, nav when solid (at 96% opacity), the light fade behind card text, theme colour.
+- **Ground Two / Three** (`ground-2`, `ground-3`): inline code backgrounds and the base under the closing panel's art.
+- **Ink** (`ink`): all headlines, primary buttons, the MI mark, strong rules (1px ink rule at the top of lists and sections), the "held" state.
+- **Ink Two** (`ink-2`): ledes, body copy, card descriptions.
+- **Ink Three** (`ink-3`): metadata, captions, footnotes, timestamps.
+- **Hairline** (`line`): row dividers, card borders, footer rule. **Strong Hairline** (`line-strong`): tag outlines.
+- **Stone** (`stone`): charcoal lightened; only the "refused" state.
+- **Exhibit White** (`exhibit`): the background of the episode exhibit, the one raised surface.
 
 ### Named Rules
-**The Borrowed Light Rule.** Dark and warm tones come from the photographs: shadows become projector black, highlights become cream, wood and paper become sand and umber. Don't introduce a hue the photography doesn't contain.
+**The No Blue Rule.** The palette is orange, charcoal and ink on the ground. No blue, cobalt or cool accent appears anywhere: not in UI, art, shaders or brand files.
 
-**The Ember Rule.** Ember is the brand's warm accent, a cream (`#eadcc5`), and it has four jobs only: (1) primary buttons: on the light page they are ink with cream text, on photographs and dark panels they are cream with ink text; (2) lit states on dark ground: the index leader's bar, the active training-loop stage, the decision icons, the "New" badge; (3) focus rings and selection, which on the light page use ember-deep (bronze) and ember-soft; (4) the full-bleed bands where the visitor acts (announcement bar, home "Work with Multiscalar", Blacksmith "Get in touch", the /data/ request), cream with ink text. Small accents on the light page (tags, progress, counts) use ember-deep. Cream with none of these jobs is wrong.
+**The Signal Rule.** Orange marks something: a state, a partner, a focus, the end of the ribbon. It is not used for large text, backgrounds or decorative fills beyond the ribbon itself.
 
 ## Typography
 
-**Display Font:** Montserrat (with -apple-system, sans-serif)
-**Body Font:** Montserrat
-**Label/Mono Font:** IBM Plex Mono, for data only
+**Display Font:** Montserrat, self-hosted variable (with system-ui, sans-serif)
+**Body Font:** Montserrat (same family)
+**Label/Mono Font:** system mono stack (ui-monospace, SF Mono, JetBrains Mono, Menlo, Consolas)
 
-**Character:** One geometric sans carries everything, kept quiet through weight (never above 600) and tight tracking on headings. Plex Mono appears only where numbers need to line up: chart tooltips, chips, traces, figures.
+**Character:** One geometric sans carries both voices: uppercase, tight and heavy for statements; sentence-case, open and quiet for reading. Mono appears only where something is data (dates, read times, episode logs, captions of rows).
 
 ### Hierarchy
-- **Display** (600, `clamp(2.2rem, 4.2vw, 3.6rem)`, 1.08, −0.035em): hero titles on photographic frames, always white on the darkened image. Max ~640px wide.
-- **Headline** (600, `clamp(1.9rem, 3.2vw, 2.75rem)`, 1.1, −0.035em): section headings and benchmark titles. Black on paper, white on panels. Max ~640px.
-- **Title** (600, `clamp(1.3rem, 2vw, 1.7rem)`, 1.2, −0.025em): card and row headings, audience statements. Card names on photos run around 1.5rem.
-- **Statement** (600, `clamp(1.4rem, 2.2vw, 1.95rem)`, 1.28, −0.025em): the home page's field statement, revealed word by word on scroll.
-- **Lede** (400, 1.075rem, 1.6): the paragraph under a headline. Max ~580px. 60% ink on paper, 65% cream on panels.
-- **Body** (400, 1rem, 1.7): running text. Article bodies are capped near 65–75ch.
-- **Label** (500, 0.85rem, 1.4, −0.005em, **sentence case**): menu headings, side labels in label-left rows, form labels, metadata ("Release 3 November 2026"), buttons. Usually dim ink. Never an eyebrow above a heading.
-- **Data** (Plex Mono, 0.6–0.72rem, tabular figures): tooltips, chips, axis notes.
+- **Display** (`display`): page and hero titles, uppercase, balanced. The hero runs larger (up to 6rem), as do contact, closing and post titles.
+- **Headline** (`headline`): section titles ("Latest research"), uppercase.
+- **Card title** (600, clamp(1.5rem, 2.3vw, 2.1rem), line-height 1.04, uppercase): post cards, panel titles, environment names, post section heads; feature cards scale up to 3.2rem.
+- **Title** (`title`): sentence-case subheads and definition terms.
+- **Statement** (`statement`): the manifesto paragraph and pull quotes, weight 500, sentence case, revealed word by word from blur.
+- **Lede** (`lede`): one-paragraph introductions, `ink-2`, max 34em.
+- **Body** (`body`): site copy, max 38em. **Post body** (`post-body`) in a 680px column.
+- **Label** (`label`): buttons, nav links and arrow links, uppercase, tracked 0.08 to 0.09em.
+- **Meta** (`meta`): mono, uppercase, tabular numerals, `ink-3`.
 
 ### Named Rules
-**The No-Eyebrow Rule.** Headings carry their own weight: no small label above a section heading or hero title. A label above a title is allowed only when it carries information (a status, a "New" link, a back link).
+**The Uppercase Statement Rule.** Display, section and card titles are Montserrat 600 uppercase with negative tracking (-0.02 to -0.035em). Reading text is never uppercase.
 
-**The Sentence-Case Rule.** Labels are small sentence-case text at weight 500. Uppercase is reserved for the wordmark (nav, footer, unlock page; 0.15em tracking), tiny status tags such as "Coming soon" and post badges (0.62rem, semibold), and the academic typography inside Erdős paper articles.
-
-**The 600 Ceiling Rule.** No weight above 600 anywhere. Hierarchy comes from size and tracking, not from bold.
+**The No Eyebrow Rule.** Headings stand alone. No kicker, eyebrow or small label sits above a heading to introduce it. Mono metadata goes after or beside the thing it describes (a byline under the title, a date in a row), never as a lead-in.
 
 ## Layout
 
-- **Container:** 1200px, centred, with 32px side gutters (24px on phones at ≤768px).
-- **Frames:** full-bleed sections (hero, Start here, dark panels) sit inside the viewport with a 12px inset (8px on phones) and rounded corners, so the page reads as a stack of framed cards on paper.
-- **Hero:** full viewport height minus the inset (82svh on inner pages, `short`), content anchored bottom-left with a darkening gradient behind it. The nav overlays the hero and switches to dark-on-paper once scrolled past.
-- **Section rhythm:** one vertical value for the whole site, `--section-space` (7rem, 4.5rem on phones), applied through the `section-y`, `section-t`, `section-b` and `section-mt` utilities. Section headers have 48px below them (32px on phones).
-- **Grids:** three equal columns for step cards, collapsing to one column at 900px. Label-left statement rows use a 200px label column, stacking at 960px. Audience rows are three columns (who/need, body, actions) on a top hairline.
-- **Breakpoints in use:** 480, 720 (nav collapses to the mobile menu), 768 (gutters, radii and spacing tighten), 900/960 (grids collapse).
-- **Sticky sub-bars** sit under `--nav-h` (82px, 72px on phones).
+A 1536px maximum container with a fluid gutter (`gutter`) and a fixed nav (76px, 64px under 860px). Sections are spaced by `section` and divided by a 1px ink rule at the top of lists, with hairline rows inside.
+
+Compositions are asymmetric two-column grids: heading or display text left (about 1 to 1.3fr), lede or body right and bottom-aligned; titles sit low in tall frames (hero at 100svh, contact at 100svh, cards with text pinned to the bottom). Post cards run three across (two at 960px, one at 640px) with a feature card spanning two. Posts use a named grid (full, wide, text, margin) with a 680px text column and a 240px note margin from 1180px. The manifesto is a sticky two-column scroll: a pinned stage left, tenets right at 72svh each. Everything collapses to one column at 860 to 960px.
 
 ## Elevation & Depth
 
-The system is flat at rest. Depth comes from three things: tonal shifts between paper, sand and projector black; photography; and the grain and vignette of dark panels. Shadows exist only on things that float above the page.
+The system is flat. Depth comes from the grain layer over everything, from blur (things out of focus read as further away), and from the ribbon melting into the ground through fades. Cards and panels have a hairline border, no shadow.
 
 ### Shadow Vocabulary
-- **Floating menu** (`box-shadow: 0 24px 60px -20px rgba(0,0,0,0.3)`): the desktop mega-menu viewport and the cookie dialog.
-- **Chip lift** (`box-shadow: 0 1px 3px rgba(0,0,0,0.12)`): the white sliding indicator inside segmented pills (nav, tab bars).
-- **Panel hairline** (`box-shadow: inset 0 0 0 1px rgba(242,235,221,0.07)`): the inner edge of every dark panel.
-- **Dark card edge** (`box-shadow: inset 0 1px 0 rgba(242,235,221,0.07), inset 0 0 0 1px rgba(242,235,221,0.04)`): cards inside dark panels; their fill is cream at 3.5%.
-
-### Projector panel recipe
-Projector black base, an optional soft window-light radial from above (`panel-light`), a radial vignette darkening the corners to 45% black, and SVG fractal-noise grain at 16% opacity in overlay blend. Always use the `panel-dark` utility rather than rebuilding it.
+- **Exhibit lift** (`box-shadow: 0 1px 0 rgba(11,11,11,0.04), 0 30px 60px -30px rgba(11,11,11,0.18)`): only the episode exhibit, the one white raised object, so the evidence reads as a document laid on the page.
+- **Nav rule** (`box-shadow: 0 1px 0 var(--line)`): the solid nav after scroll.
 
 ### Named Rules
-**The Flat Paper Rule.** Nothing on paper casts a shadow. Only floating layers (menus, dialogs, tooltips, the pill indicator) get one.
+**The Focus Is Depth Rule.** Depth is shown with blur and fade, not shadow. Out of focus is behind; sharp is here.
+
+**The Static Grain Rule.** Grain is fixed noise: an SVG turbulence layer at 32% opacity over the page and a per-pixel hash in the shaders that does not change over time. Nothing flickers.
 
 ## Shapes
 
-Soft and generous. Large framed surfaces (hero, dark panels, sand blocks) use 28px corners, 20px on phones. Cards and the floating menu use 20px. Fields and tooltips use 12px (tooltips in charts use 8px). Every button, chip, tag, segmented control and nav item is a full pill. Small chart marks (bars, legend swatches) keep 3–4px corners so data stays crisp. Borders are hairlines (1px, black at 7–15% or `hairline`). There are no hard corners on interactive elements.
+Rounded blocks that sharpen as they get smaller. Cards, panels, plates and the exhibit use a gentle 8px corner (`block`); buttons, tags and the skip link are full pills (`pill`); state chips are 4px (`chip`). Orange and ink squares (the manifesto block, environment glyphs, pull-quote mark, the loop dot) are squircles at a 24% radius (`blob`), and they lose blur as they shrink. The MI mark is built from rounded pixels (rx 30 on 120). Full-bleed figures drop their radius.
 
 ## Components
 
 ### Buttons
-Soft, quiet pills. They don't shout; they sit there clearly.
-- **Shape:** full pill (`rounded.pill`), 12px × 24px padding, label type (0.85rem, 500).
-- **Primary on paper:** ink fill, white text; hover drops to 80% ink.
-- **Primary on images and panels:** white (cream) fill, ink text; hover to 85% white.
-- **Ghost on images:** white at 10% with a 35% white border and backdrop blur; hover to 20%. Hidden on phones, where only the primary action shows.
-- **Soon:** disabled pill with a "Coming soon" tag, always ordered after live actions.
-- **Focus:** 2px outline, 2px offset.
+Confident and quiet: solid ink or an ink outline, never orange.
+- **Shape:** full pill (999px), 48px tall (40px in the nav), 1.5px ink border.
+- **Primary:** ink fill, ground text, uppercase label with a 14px arrow.
+- **Hover / Active:** fill lightens slightly, the arrow slides 3px right; press scales to 0.98. Transitions 0.25s on the shared ease-out.
+- **Ghost:** transparent with ink outline and ink text; fills ink on hover.
+- **Arrow link:** uppercase label with arrow, no underline; turns `orange-ink` on hover.
 
-### Chips
-- **Style:** pill, black at 5% fill, 0.75rem medium text at 75% ink, 6px × 12px padding.
-- **On images:** white at 15% fill, 30% white border, backdrop blur, 0.72rem semibold.
-- **Status tag:** verified green fill, white 0.62rem semibold text, slight positive tracking. Only for "new"/"verified".
-
-### Segmented control (nav and tab bars)
-A pill track (black at 5% on paper, white at 15% on images) with a white sliding indicator that carries the chip-lift shadow and animates between items.
+### Tags and States
+- **Tag:** mono, uppercase, outlined pill in `line-strong` ("Draft").
+- **States (EconSec outcomes):** small 4px chips. Exploited is orange with ink text, held is ink, refused is stone with white text, escalated is an ink outline. Legends use 10px squares in the same colours.
 
 ### Cards / Containers
-- **Step cards (home):** 20px corners, either a photograph with a bottom gradient and white text, or a sand card with umber label and black title. Content is anchored at the bottom with 28px padding (24px on phones).
-- **Sand block:** sand fill, 28px frame, 80px vertical padding; holds the audience rows.
-- **Chart card:** sits on paper with no fill or border; label, headline and lede above, chart below at 40px.
-- **Dark panel:** see Elevation & Depth.
-
-### Inputs / Fields
-- **Style:** white fill, 1px black-at-10% border, 12px corners, 12px × 16px padding, 1rem text, placeholder at 35% ink.
-- **Hover:** border to 20%. **Focus:** border to 50%, no glow.
-- **Label:** 0.82rem, 500, 70% ink, 8px above the field.
-- **Select:** same as a field with the site chevron at 45% ink.
-- **Submit:** primary pill.
+- **Corner Style:** 8px.
+- **Background:** pre-rendered ribbon art (`public/art/*.webp`) drifting slowly, slightly blurred (2px) at rest and sharp on hover.
+- **Text protection:** a ground-coloured fade rises from the bottom (94% to 78% to clear by 62% of the height); the title, description and meta sit on it, pinned to the bottom.
+- **Border:** 1px hairline. **Shadow:** none.
+- **Internal Padding:** clamp(22px, 2.2vw, 30px). Whole card is the link; focus draws a 2px orange outline around the card.
 
 ### Navigation
-Fixed bar with a 12px top inset. Over the hero it is transparent with white text and a translucent segmented pill. Past the hero it settles on paper with ink text. The wordmark is uppercase Montserrat semibold, 0.9rem, 0.15em tracking. Desktop dropdowns open a 640px white floating panel (20px corners, floating-menu shadow) with slide transitions between menus. At ≤720px it collapses to a two-line burger that opens a full sheet with staggered rows.
+Fixed, transparent over the hero, then solid ground with a hairline after scroll, hiding on scroll down. Left: MI mark (22px) plus the two-line uppercase name. Right: uppercase links with an underline that wipes in from the left on hover and for the current page. Under 860px a two-line burger opens a full-screen ground sheet with large uppercase links that sharpen in, staggered 50ms.
 
-### Chart tooltip
-Instrument black fill, white text, 0.72rem, 8–12px corners, positioned above the mark with a 10px gap. One style across every chart.
+### Lists and Rows
+Publications, research lines, environments and post links are rows between hairlines under a 1px ink top rule, with mono metadata and a hover that turns the title `orange-ink`.
 
-### Photographic frame (signature)
-A full-bleed photograph inset 12px from the viewport with 28px corners, darkened at the top (for the nav) and the bottom-left (for the title), with white display type anchored bottom-left. It's the site's main expressive device. Every image follows `docs/image-style-guide.md`.
+### Ribbon Field (signature)
+The WebGL shader that defines the world. "Ribbon": a single soft band from charcoal (left) to orange (right), undulating on periods of tens of seconds, intro easing in over 3.2s, scroll nudging it upward, melting into the ground through a bottom fade. "Threads": four thin ribbons out of phase (Company band). Pixel ratio capped at 1.5; reduced motion renders a still frame. Six pre-rendered variants (ribbon, threads, bloom, fields, vertical, macro) made from the same shader serve every card, cover, page head, plate and panel.
+
+### Episode Exhibit (signature)
+A white mono document with an 8px corner and the exhibit lift: a header row of meta, timestamped lines that sharpen in one by one, the exploited line tinted orange at 14%, and a sans finding at the foot.
+
+### Manifesto Scroll (signature)
+A sticky stage with dashed ghost outlines of three scales; one squircle block shrinks toward the corner and sharpens from blurred orange to charcoal to crisp ink as each tenet comes into focus, breathing slowly (9s) at rest.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use the `section-y` / `section-t` / `section-mt` utilities for vertical spacing between sections instead of ad-hoc padding.
-- **Do** build dark sections with `panel-dark` (and `panel-light` for window light), so grain, vignette and cream text come for free.
-- **Do** keep every control a pill and every large frame at 28px (20px on phones).
-- **Do** use Instrument Black for chart ink and tooltips, Stone for neutral series, and Ember for the one series or row that matters (the leader).
-- **Do** write labels in sentence case at 0.85rem, weight 500, in dim ink, and never as an eyebrow above a heading.
-- **Do** darken images where text sits on them so white text stays legible on any photograph.
+- **Do** keep every gradient on the site the shader grain ribbon, live or pre-rendered from `scripts/brand/art.html`; a new card or cover takes one of the six art variants.
+- **Do** put card and panel text on the light ground fade, pinned to the bottom, so ink stays readable whatever the art does.
+- **Do** reveal content by focus: blur 10 to 14px to sharp, with a small rise, over about 1.1 to 1.6s on `cubic-bezier(0.16, 1, 0.3, 1)`.
+- **Do** keep ambient motion slow: art drift on a 32s cycle, the panel focus cycle at 12s, the manifesto block breathing at 9s, and honour reduced motion with still frames.
+- **Do** use the pixel MI mark in ink with its one orange pixel (or white/mono variants on dark), and nothing else.
+- **Do** set display, section and card titles in uppercase Montserrat 600 with negative tracking.
+- **Do** use orange as a signal (state, partner, focus, link underline) and `orange-ink` when orange must be text.
 
 ### Don't:
-- **Don't** use weights above 600 or uppercase tracked eyebrows (uppercase belongs only to the wordmark, tiny status tags and paper articles).
-- **Don't** put shadows on paper-level cards or sections; only floating layers get shadows.
-- **Don't** put cream buttons on the light page (use ink with cream text), or cream on anything without one of its four jobs (DESIGN.md "The Ember Rule").
-- **Don't** use green for anything except the "new/verified" status tag.
-- **Don't** use pure white text on dark panels; let `panel-dark` remap it to cream.
-- **Don't** introduce stock or off-style imagery; new photos follow `docs/image-style-guide.md` exactly.
-- **Don't** add a second sans or display typeface; Plex Mono is for data only.
+- **Don't** use blue, cobalt or any cool accent, in UI or art.
+- **Don't** add a second gradient style, a CSS mesh gradient, or mosaic, pixel or tiled graphics in art. The pixel grid belongs to the logo only.
+- **Don't** place text directly on ribbon art without the ground fade.
+- **Don't** animate grain or add live, flickering or fast noise; no fast loops or attention-seeking motion.
+- **Don't** recolour the logo beyond orange and ink (and its white/mono reversals).
+- **Don't** put an eyebrow, kicker or small label above a heading.
+- **Don't** add shadows to cards; the exhibit is the only lifted object.
+- **Don't** use orange for buttons, large text or text backgrounds.
+- **Don't** add evaluation-service calls to action ("evaluate your agent"); buttons lead to research, the manifesto or email. The product reasons live in PRODUCT.md.

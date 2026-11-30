@@ -1,0 +1,344 @@
+/* Post template: a reading column with a margin for notes, figures that
+   break out to wide or full width, and gradient plates as chapter pauses. */
+
+.post-head {
+  position: relative;
+  padding-top: calc(var(--nav-h) + clamp(3rem, 8vw, 7rem));
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+  overflow: hidden;
+}
+.post-cover {
+  position: absolute;
+  inset: 0;
+}
+.post-cover .flow {
+  background: var(--ground);
+  /* Clear at the top, where the nav and labels sit; fades out below. */
+  /* Art sits to the right and fades out under the title, which stays on the light ground. */
+  mask-image:
+    linear-gradient(90deg, transparent 18%, #000 62%),
+    linear-gradient(180deg, transparent 4%, #000 30%, #000 55%, transparent 92%);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
+}
+.post-head-inner {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+.post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  align-items: center;
+}
+.post-meta .back {
+  rotate: 180deg;
+}
+.post-title {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  max-width: 12em;
+  margin-top: clamp(8rem, 18vw, 14rem);
+}
+.post-dek {
+  font-size: var(--lede);
+  line-height: 1.5;
+  color: var(--ink-2);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+
+/* The body grid: [full | wide | text | margin | wide | full]. */
+.post-body {
+  --text: min(680px, 100%);
+  --margin: 240px;
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [wide-start] minmax(0, 120px)
+    [text-start] var(--text)
+    [text-end] minmax(0, 40px) var(--margin)
+    [wide-end] minmax(var(--gutter), 1fr)
+    [full-end];
+  row-gap: 0;
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--ink-2);
+  padding-top: clamp(1rem, 3vw, 2rem);
+}
+.post-body > * {
+  grid-column: text;
+}
+.post-body > p,
+.post-body > ul,
+.post-body > ol {
+  margin-bottom: 1.4em;
+  text-wrap: pretty;
+}
+.post-body > ul,
+.post-body > ol {
+  padding-left: 1.2em;
+}
+.post-body li + li {
+  margin-top: 0.4em;
+}
+.post-body a {
+  color: var(--ink);
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+}
+.post-body a:hover {
+  color: var(--orange-ink);
+}
+.post-body strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: var(--ground-2);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.p-lede {
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin-bottom: 1.4em;
+}
+.p-h2 {
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 2.4em 0 0.8em;
+  text-wrap: balance;
+}
+.p-h2 a {
+  text-decoration: none;
+  color: inherit;
+}
+.p-h2 a:hover::after {
+  content: " #";
+  color: var(--orange-ink);
+}
+.p-h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 1.8em 0 0.6em;
+}
+
+.p-note {
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink-3);
+  margin-bottom: 1.4em;
+}
+.p-note-in {
+  display: grid;
+  gap: 6px;
+}
+@media (min-width: 1180px) {
+  /* In the margin, level with the end of the paragraph before it, taking
+     no height in the reading column. */
+  .p-note {
+    grid-column: 5 / 6;
+    height: 0;
+    margin: 0;
+    overflow: visible;
+  }
+  .p-note-in {
+    position: relative;
+    top: -5.4em;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.p-text {
+  grid-column: text;
+}
+.p-wide {
+  grid-column: wide;
+}
+.p-full {
+  grid-column: full;
+}
+.p-fig {
+  margin: 2.4em 0;
+}
+.p-fig-body > img,
+.p-fig-body > video {
+  width: 100%;
+  border-radius: var(--radius);
+}
+.p-full .p-fig-body > img,
+.p-full .p-fig-body > video {
+  border-radius: 0;
+}
+.p-fig figcaption {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 44em;
+}
+.p-full figcaption {
+  padding-inline: var(--gutter);
+}
+.p-fig figcaption b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.p-plate {
+  position: relative;
+  min-height: clamp(320px, 50vw, 620px);
+  margin: 3em 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+.p-plate.p-wide {
+  border-radius: var(--radius);
+}
+.p-plate-text {
+  position: relative;
+  z-index: 3;
+  max-width: 22em;
+  padding: clamp(24px, 4vw, 56px);
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.p-pull {
+  grid-column: wide;
+  margin: 2em 0;
+  padding: 0 clamp(0px, 8vw, 120px);
+}
+.p-pull p {
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.p-pull p::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 24%;
+  background: var(--orange);
+  margin-bottom: 20px;
+}
+.p-pull cite {
+  display: block;
+  margin-top: 16px;
+  font-style: normal;
+}
+
+.p-facts {
+  margin: 2.4em 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+  padding-top: 20px;
+}
+.p-facts dt {
+  font-size: 0.85rem;
+  color: var(--ink-3);
+}
+.p-facts dd {
+  margin: 4px 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.p-ref a {
+  font-family: var(--mono);
+  font-size: 0.72em;
+  text-decoration: none;
+  color: var(--orange-ink);
+  padding: 0 2px;
+}
+.p-footnotes {
+  margin-top: 3em;
+  padding: 20px 0 0 1.2em;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  color: var(--ink-3);
+}
+.p-footnotes li + li {
+  margin-top: 8px;
+}
+
+.post-nav {
+  margin-top: var(--space);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  border-top: 1px solid var(--ink);
+  padding-top: 28px;
+}
+.post-nav a {
+  display: grid;
+  gap: 8px;
+  text-decoration: none;
+}
+.post-nav .next {
+  text-align: right;
+  justify-items: end;
+}
+.post-nav-title {
+  font-size: clamp(1.2rem, 2vw, 1.7rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.post-nav a:hover .post-nav-title {
+  color: var(--orange-ink);
+}
+
+@media (max-width: 860px) {
+  .post-body {
+    --margin: 0px;
+    grid-template-columns:
+      [full-start] var(--gutter)
+      [wide-start text-start] minmax(0, 1fr)
+      [text-end wide-end] var(--gutter)
+      [full-end];
+    font-size: 1.0625rem;
+  }
+  .p-pull {
+    padding: 0;
+  }
+}
+
+.post-meta .meta {
+  color: var(--ink);
+}
