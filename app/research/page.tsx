@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PageHead from "@/components/site/PageHead";
+import ShaderField from "@/components/fx/ShaderField";
 import PostCard from "@/components/site/PostCard";
 import Arrow from "@/components/site/Arrow";
 import { LINES } from "@/data/research";
@@ -18,11 +18,18 @@ export default function Research() {
   const [first, second, ...rest] = posts;
   return (
     <>
-      <PageHead
-        art="threads"
-        title="Research"
-        lede="Economic intelligence: an AI agent's ability to make good decisions about money and resources when the other side wants something different, and to keep making them when someone attacks it."
-      />
+      <section className="ihero" aria-labelledby="research-title">
+        <ShaderField variant="threads" />
+        <div className="wrap ihero-inner">
+          <h1 id="research-title" className="display">
+            Research
+          </h1>
+          <p className="lede">
+            Economic intelligence: an AI agent&rsquo;s ability to make good decisions about money and resources when the
+            other side wants something different, and to keep making them when someone attacks it.
+          </p>
+        </div>
+      </section>
 
       <section className="wrap" aria-label="Latest">
         <div className="pgrid">
