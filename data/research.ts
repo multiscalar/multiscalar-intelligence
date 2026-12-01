@@ -19,10 +19,22 @@ export type Line = {
 
 export const LINES: Line[] = [
   {
-    name: "Security of economic agents",
-    question: "What does it take to turn an AI agent against the business it works for?",
+    name: "Economic security",
+    question: "Can an AI agent be trusted with money when someone is trying to take it?",
     body: "EconSec Bench puts agents inside simulated businesses with an adversary: forged invoices, impersonated suppliers, instructions hidden in documents. We measure how often agents hold, refuse, escalate or get exploited.",
     href: "/research/econsec/",
     topic: "EconSec Bench",
+  },
+  {
+    name: "Mechanisms for AI coordination",
+    question: "What rules keep markets, auctions and contracts working when the participants are AI agents?",
+    body: "These mechanisms were designed for people. We study how they behave, and how they should change, when the bidders, buyers and negotiators are agents acting for someone else.",
+    topic: "AI coordination",
+  },
+  {
+    name: "Adversarial robustness",
+    question: "Can post-training keep a model capable, and on its owner's side, when the other side is trying to manipulate it?",
+    body: "We train and evaluate models in the same adversarial economic environments we use to measure them, so robustness is learned where it is tested.",
+    topic: "Adversarial robustness",
   },
 ];

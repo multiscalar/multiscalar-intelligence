@@ -25,8 +25,8 @@ export default function Research() {
             Research
           </h1>
           <p className="lede">
-            Economic intelligence: an AI agent&rsquo;s ability to make good decisions about money and resources when the
-            other side wants something different, and to keep making them when someone attacks it.
+            How AI agents behave when money is on the line. Three lines of work: economic security, mechanisms for AI
+            coordination, and adversarial robustness.
           </p>
         </div>
       </section>

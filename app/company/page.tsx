@@ -38,12 +38,14 @@ export default function Company() {
         art="bloom"
         title={
           <>
-            An applied
+            Economic
             <br />
-            AI lab
+            intelligence
+            <br />
+            you own
           </>
         }
-        lede={`Multiscalar Intelligence is a research lab in ${SITE.city}. We build economic environments, use them to measure how AI agents decide about money, and publish what we find.`}
+        lede={`Whoever owns the model owns the judgement. Multiscalar builds sovereign economic intelligence that companies and institutions own, inspect and run on their own terms.`}
       />
 
       <section className="band" aria-labelledby="band-title">

@@ -38,8 +38,8 @@ export default function Home() {
             </Link>
           </div>
           <p className="hero-lede">
-            Multiscalar is an applied AI lab in {SITE.city}. We study how AI agents make economic decisions, and how
-            those decisions break when someone attacks them.
+            The applied AI lab for economic intelligence, in {SITE.city}. We work on economic security, mechanisms for
+            AI coordination and adversarial robustness, and build economic intelligence you own.
           </p>
         </div>
       </section>

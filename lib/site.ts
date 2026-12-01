@@ -5,7 +5,7 @@ export const SITE = {
   email: "info@multiscalar.ai",
   city: "London",
   description:
-    "Multiscalar is an applied AI lab in London. We study how AI agents make economic decisions, and how those decisions break when someone attacks them.",
+    "Multiscalar is an applied AI lab for economic intelligence, in London: economic security, mechanisms for AI coordination, adversarial robustness and sovereign AI.",
 };
 
 export const NAV = [

@@ -26,7 +26,7 @@ The first public research is **EconSec Bench**, a benchmark for the security of 
 
 ## Positioning
 
-Home headline: **"Economic intelligence, in focus."** The lab is research-led. The manifesto ("The case for economic intelligence") is a published post and the home page's second section.
+Home headline: **"Economic intelligence, in focus."** Descriptor (page title, as on the live event site since 1 Dec 2026): **"Applied AI Lab for Economic Intelligence."** Research lines: economic security, mechanisms for AI coordination, adversarial robustness (post-training). Company strength: sovereign economic intelligence ("whoever owns the model owns the judgement"). The lab is research-led. The manifesto ("The case for economic intelligence") is a published post and the home page's second section.
 
 The claim: AI is moving from completing tasks to making economic decisions, and security is the bottleneck for deploying it. Multiscalar measures that, in environments close to real software, and publishes what it finds.
 

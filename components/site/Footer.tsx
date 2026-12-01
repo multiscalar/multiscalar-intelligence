@@ -17,7 +17,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="body" style={{ marginTop: 20, maxWidth: "24em", fontSize: "0.95rem" }}>
-              An applied AI lab in {SITE.city}, studying economic intelligence and the security of AI agents.
+              The applied AI lab for economic intelligence, in {SITE.city}.
             </p>
           </div>
           <div>

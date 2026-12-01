@@ -20,7 +20,7 @@ const montserrat = localFont({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const TITLE = "Multiscalar Intelligence | Economic intelligence, in focus";
+const TITLE = "Multiscalar Intelligence | Applied AI Lab for Economic Intelligence";
 
 // Vercel previews stay out of search results.
 const INDEXABLE = process.env.VERCEL_ENV === "production";
