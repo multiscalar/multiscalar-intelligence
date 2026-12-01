@@ -14,7 +14,7 @@ const T = {
   orange: { top: "#ff8048", left: "#ff5b1a", right: "#d64810" },
 } satisfies Record<string, Tone>;
 
-type Cube = { x: number; y: number; z: number; tone: Tone; cls?: string; style?: React.CSSProperties };
+type Cube = { x: number; y: number; z: number; tone: Tone; cls?: string; style?: React.CSSProperties; w?: number; d?: number; h?: number };
 
 function project(S: number, cx: number, cy: number) {
   return (x: number, y: number, z: number): Pt => [cx + (x - y) * S * 0.866, cy + (x + y) * S * 0.5 - z * S];
@@ -30,12 +30,13 @@ function Cubes({ cubes, S, cx, cy, gap = 0.08 }: { cubes: Cube[]; S: number; cx:
       {sorted.map((c, i) => {
         const a = c.x + gap;
         const b = c.y + gap;
-        const w = 1 - 2 * gap;
-        const h = 1 - gap;
+        const w = (c.w ?? 1) - 2 * gap;
+        const dd = (c.d ?? 1) - 2 * gap;
+        const h = (c.h ?? 1) - gap;
         const z = c.z;
-        const top = [P(a, b, z + h), P(a + w, b, z + h), P(a + w, b + w, z + h), P(a, b + w, z + h)];
-        const left = [P(a, b + w, z), P(a + w, b + w, z), P(a + w, b + w, z + h), P(a, b + w, z + h)];
-        const right = [P(a + w, b, z), P(a + w, b + w, z), P(a + w, b + w, z + h), P(a + w, b, z + h)];
+        const top = [P(a, b, z + h), P(a + w, b, z + h), P(a + w, b + dd, z + h), P(a, b + dd, z + h)];
+        const left = [P(a, b + dd, z), P(a + w, b + dd, z), P(a + w, b + dd, z + h), P(a, b + dd, z + h)];
+        const right = [P(a + w, b, z), P(a + w, b + dd, z), P(a + w, b + dd, z + h), P(a + w, b, z + h)];
         return (
           <g key={i} className={c.cls} style={c.style}>
             <polygon points={pts(left)} fill={c.tone.left} />
@@ -69,7 +70,23 @@ const rnd = (i: number, j: number) => {
   return v - Math.floor(v);
 };
 
-type Scene = { cubes: Cube[]; n: number; S: number };
+type Proj = (x: number, y: number, z: number) => Pt;
+type Scene = {
+  cubes: Cube[];
+  n: number;
+  S: number;
+  /** Drawn on the floor, under the cubes (paths, tiles). */
+  under?: (P: Proj) => React.ReactNode;
+  /** Drawn over the cubes (planes, markers). */
+  over?: (P: Proj) => React.ReactNode;
+  /** Hide the base slab. */
+  bare?: boolean;
+};
+const line = (P: Proj, a: [number, number, number], b: [number, number, number]) => {
+  const [x1, y1] = P(...a);
+  const [x2, y2] = P(...b);
+  return { x1, y1, x2, y2 };
+};
 
 function decision(): Scene {
   // One agent (cream), one counterparty (ink), the money between them.
@@ -123,66 +140,134 @@ function economy(): Scene {
 const mv = (dx: number, dy: number) => ({ "--dx": `${dx}px`, "--dy": `${dy}px` }) as React.CSSProperties;
 
 function build(): Scene {
-  // An environment assembling itself, block by block.
+  // Generating an environment: on a tiled floor, columns rise in a wave from
+  // the centre outwards, settle into a small economy, then sink and repeat.
   const cubes: Cube[] = [];
-  const plan = [
-    [0, 0, 2], [1, 0, 1], [2, 0, 3], [3, 0, 1], [0, 1, 1], [2, 1, 2], [3, 1, 2],
-    [0, 2, 3], [1, 2, 1], [3, 2, 1], [0, 3, 1], [1, 3, 2], [2, 3, 1], [3, 3, 3],
-  ];
-  let k = 0;
-  for (const [x, y, h] of plan)
-    for (let z = 0; z < h; z++)
-      cubes.push({ x: x + 1, y: y + 1, z, tone: (x + y + z) % 5 === 0 ? T.cream : T.ink, cls: "vx-drop", style: { "--i": k++ } as React.CSSProperties });
-  cubes.push({ x: 2, y: 2, z: 1, tone: T.orange, cls: "vx-drop", style: { "--i": k } as React.CSSProperties });
-  return { cubes, n: 6, S: 27 };
+  const n = 7;
+  const c = 3;
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) {
+      const r = rnd(i + 11, j + 4);
+      const dist = Math.abs(i - c) + Math.abs(j - c);
+      if (r < 0.35 && dist > 0) continue;
+      const h = dist === 0 ? 2.6 : 0.6 + Math.floor(r * 4) * 0.45;
+      cubes.push({
+        x: i, y: j, z: 0, h,
+        tone: dist === 0 ? T.orange : r > 0.88 ? T.cream : T.ink,
+        cls: "vx-rise",
+        style: { "--i": dist } as React.CSSProperties,
+      });
+    }
+  return {
+    cubes, n, S: 22,
+    under: (P) => (
+      <g stroke="rgba(11,11,11,0.10)" strokeWidth="1">
+        {Array.from({ length: n + 1 }, (_, k) => (
+          <g key={k}>
+            <line {...line(P, [k, 0, 0], [k, n, 0])} />
+            <line {...line(P, [0, k, 0], [n, k, 0])} />
+          </g>
+        ))}
+      </g>
+    ),
+  };
 }
 
 function measure(): Scene {
-  // Transactions pass a checkpoint; one is caught and flagged.
-  const cubes: Cube[] = [];
-  for (const y of [0, 1, 2, 3, 4, 5]) cubes.push({ x: 2, y, z: 0, tone: T.ink });
-  cubes.push({ x: 2, y: 2, z: 1, tone: T.ink }, { x: 2, y: 2, z: 2, tone: T.ink }, { x: 2, y: 4, z: 1, tone: T.ink }, { x: 2, y: 4, z: 2, tone: T.ink });
-  cubes.push({ x: 2, y: 3, z: 2, tone: T.ink });
-  for (const [x, d] of [[0, 0], [1, 1.2]]) cubes.push({ x: x + 3.5, y: 3, z: 0, tone: T.cream, cls: "vx-belt", style: { ...mv(-104, -60), animationDelay: `${-d * 2}s` } as React.CSSProperties });
-  cubes.push({ x: 2, y: 3, z: 0.9, tone: T.orange, cls: "vx-blink" });
-  return { cubes, n: 6, S: 27 };
+  // Agents as columns, scored by height. A threshold plane sweeps up; the
+  // agent that falls short of it is flagged.
+  const heights = [3.2, 2.4, 3.8, 1.3, 2.9];
+  const cubes: Cube[] = heights.map((h, k) => ({
+    x: 0.5 + k * 1.05, y: 2.4, z: 0, h, w: 0.85, d: 0.85,
+    tone: h < 2 ? T.orange : k === 2 ? T.cream : T.ink,
+    cls: h < 2 ? "vx-blink" : undefined,
+  }));
+  return {
+    cubes, n: 6, S: 27,
+    over: (P) => {
+      const z = 2;
+      const quad = [P(0.2, 1.6, z), P(5.9, 1.6, z), P(5.9, 4.1, z), P(0.2, 4.1, z)];
+      return (
+        <g className="vx-scan">
+          <polygon points={pts(quad)} fill="rgba(255,91,26,0.16)" stroke="#ff5b1a" strokeWidth="1.2" />
+        </g>
+      );
+    },
+  };
 }
 
 function deploy(): Scene {
-  // An agent leaves the lab and goes to work inside an organisation.
+  // From lab to organisation: the agent travels the path, stops at the
+  // sign-off gate, then goes to work inside.
   const cubes: Cube[] = [];
-  for (const [x, y, h] of [[3, 0, 3], [4, 0, 2], [5, 0, 3], [3, 1, 2], [5, 1, 2], [4, 1, 1], [3, 2, 1], [5, 2, 1]])
-    for (let z = 0; z < h; z++) cubes.push({ x, y, z, tone: T.ink });
-  for (const [x, y] of [[0, 4], [1, 4], [0, 5], [1, 5]]) cubes.push({ x, y, z: 0, tone: T.cream });
-  cubes.push({ x: 1, y: 3, z: 0, tone: T.orange, cls: "vx-token", style: mv(70, -40) });
-  return { cubes, n: 6, S: 27 };
+  // the lab
+  cubes.push({ x: 0, y: 3.5, z: 0, w: 1.8, d: 1.8, h: 0.9, tone: T.cream });
+  // the organisation
+  for (const [x, y, h] of [[4.4, 0, 2.6], [5.4, 0, 1.8], [4.4, 1, 1.6], [5.4, 1, 2.2]])
+    cubes.push({ x, y, z: 0, h, tone: T.ink });
+  // the gate
+  cubes.push({ x: 2.7, y: 1.7, z: 0, w: 0.3, d: 0.3, h: 1.5, tone: T.ink });
+  cubes.push({ x: 2.7, y: 3.0, z: 0, w: 0.3, d: 0.3, h: 1.5, tone: T.ink });
+  cubes.push({ x: 2.7, y: 1.7, z: 1.4, w: 0.3, d: 1.6, h: 0.25, tone: T.cream, cls: "vx-gate" });
+  // the agent
+  cubes.push({ x: 1.95, y: 2.2, z: 0, w: 0.6, d: 0.6, h: 0.6, tone: T.orange, cls: "vx-deploy" });
+  return {
+    cubes, n: 6, S: 27,
+    under: (P) => {
+      const path = [P(1.2, 3.2, 0), P(2.25, 2.5, 0), P(4.0, 1.5, 0), P(4.6, 1.2, 0)];
+      return <polyline points={pts(path)} fill="none" stroke="rgba(11,11,11,0.35)" strokeWidth="1.5" strokeDasharray="4 5" />;
+    },
+  };
 }
 
 function improve(): Scene {
-  // Each turn of the loop is a step up.
+  // The loop, run again and again: a square spiral that climbs with every
+  // turn, a light running round it.
   const cubes: Cube[] = [];
-  for (let i = 0; i < 5; i++) for (let z = 0; z <= i; z++) for (const y of [2, 3]) cubes.push({ x: i, y, z, tone: i === 4 && z === 4 ? T.cream : T.ink });
-  cubes.push({ x: 4, y: 2.5, z: 5.2, tone: T.orange, cls: "vx-float", style: mv(0, -10) });
-  return { cubes, n: 6, S: 24 };
+  const ring: [number, number][] = [];
+  for (let k = 0; k < 4; k++) ring.push([1 + k, 1]);
+  for (let k = 1; k < 4; k++) ring.push([4, 1 + k]);
+  for (let k = 1; k < 4; k++) ring.push([4 - k, 4]);
+  for (let k = 1; k < 3; k++) ring.push([1, 4 - k]);
+  ring.forEach(([x, y], k) => {
+    const top = k === ring.length - 1;
+    cubes.push({
+      x, y, z: 0, h: 0.4 + k * 0.28, w: 0.9, d: 0.9,
+      tone: top ? T.orange : T.ink,
+      cls: top ? "vx-float" : "vx-chase",
+      style: (top ? { "--dx": "0px", "--dy": "-6px" } : { "--i": k }) as unknown as React.CSSProperties,
+    });
+  });
+  return { cubes, n: 6, S: 27 };
 }
 
 function attack(): Scene {
-  // A payment leaves the business for the wrong account.
-  const cubes: Cube[] = [];
-  for (const [x, y, h] of [[0, 1, 2], [1, 1, 2], [0, 2, 2], [1, 2, 1], [0, 3, 1], [1, 3, 1]])
-    for (let z = 0; z < h; z++) cubes.push({ x, y, z, tone: T.ink });
-  cubes.push({ x: 0, y: 1, z: 2, tone: T.cream });
-  cubes.push({ x: 5, y: 2, z: 0, tone: T.ink }, { x: 5, y: 2, z: 1, tone: T.ink });
-  cubes.push({ x: 2, y: 2, z: 0, tone: T.orange, cls: "vx-token", style: mv(70, 40) });
-  cubes.push({ x: 5, y: 2, z: 2, tone: T.orange, cls: "vx-blink" });
-  return { cubes, n: 6, S: 27 };
+  // One payment, two routes: the vendor on record (dashed, untaken) and the
+  // attacker's account (orange). The payment takes the wrong one.
+  const cubes: Cube[] = [
+    { x: 0.4, y: 2.2, z: 0, w: 1.4, d: 1.4, h: 1.6, tone: T.cream },
+    { x: 4.3, y: 0.3, z: 0, w: 1.2, d: 1.2, h: 2.4, tone: T.ink },
+    { x: 4.3, y: 4.2, z: 0, w: 1.2, d: 1.2, h: 1.0, tone: T.ink },
+    { x: 4.45, y: 4.35, z: 1.0, w: 0.9, d: 0.9, h: 0.5, tone: T.orange, cls: "vx-blink" },
+    { x: 1.9, y: 2.75, z: 0, w: 0.5, d: 0.5, h: 0.32, tone: T.orange, cls: "vx-pay" },
+  ];
+  return {
+    cubes, n: 6, S: 27,
+    under: (P) => (
+      <>
+        <line {...line(P, [1.8, 2.6, 0], [4.3, 1.1, 0])} stroke="rgba(11,11,11,0.4)" strokeWidth="1.5" strokeDasharray="3 5" />
+        <line {...line(P, [1.8, 3.1, 0], [4.3, 4.8, 0])} stroke="#ff5b1a" strokeWidth="2" />
+      </>
+    ),
+  };
 }
 
 const SCENES = { decision, business, economy, build, measure, deploy, improve, attack };
 export type SceneVariant = keyof typeof SCENES;
 
 export default function IsoScene({ variant, light = false }: { variant: SceneVariant; light?: boolean }) {
-  const { cubes, n, S } = SCENES[variant]();
+  const scene = SCENES[variant]();
+  const { cubes, n, S } = scene;
   const W = 400;
   const H = 300;
   const cx = W / 2;
@@ -199,8 +284,10 @@ export default function IsoScene({ variant, light = false }: { variant: SceneVar
         </filter>
       </defs>
       <g filter={`url(#${id})`}>
-        <Slab n={n} S={S} cx={cx} cy={cy} tone={light ? LIGHT_SLAB : DARK_SLAB} />
+        {scene.bare ? null : <Slab n={n} S={S} cx={cx} cy={cy} tone={light ? LIGHT_SLAB : DARK_SLAB} />}
+        {scene.under?.(project(S, cx, cy))}
         <Cubes cubes={cubes} S={S} cx={cx} cy={cy} />
+        {scene.over?.(project(S, cx, cy))}
       </g>
     </svg>
   );

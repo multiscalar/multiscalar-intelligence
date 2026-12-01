@@ -824,3 +824,123 @@
     opacity: 0;
   }
 }
+
+/* ---------- Scene motion (each scene acts out its message) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Build: columns rise in a wave from the centre. */
+  .vx-rise {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: vx-rise 7s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation-delay: calc(var(--i) * 0.14s);
+  }
+  /* Measure: the threshold plane sweeps up and holds. */
+  .vx-scan {
+    animation: vx-scan 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  /* Deploy: path, stop at the gate, enter. */
+  .vx-deploy {
+    animation: vx-deploy 8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  .vx-gate {
+    animation: vx-gate 8s steps(1) infinite;
+  }
+  /* Improve: a light runs round the spiral. */
+  .vx-chase {
+    animation: vx-chase 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 0.3s);
+  }
+  /* Attack: the payment takes the wrong route. */
+  .vx-pay {
+    animation: vx-pay 4.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+@keyframes vx-rise {
+  0% {
+    transform: scaleY(0.06);
+  }
+  22%,
+  78% {
+    transform: scaleY(1);
+  }
+  96%,
+  100% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes vx-scan {
+  0% {
+    transform: translateY(54px);
+  }
+  45%,
+  75% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(54px);
+  }
+}
+@keyframes vx-deploy {
+  0%,
+  8% {
+    transform: none;
+    opacity: 1;
+  }
+  32%,
+  55% {
+    transform: translate(18.7px, 6.7px);
+  }
+  84%,
+  92% {
+    transform: translate(66.6px, 16.9px);
+    opacity: 1;
+  }
+  97% {
+    transform: translate(66.6px, 16.9px);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+@keyframes vx-gate {
+  0%,
+  31% {
+    filter: none;
+  }
+  32%,
+  55% {
+    filter: sepia(1) saturate(9) hue-rotate(-20deg);
+  }
+  56%,
+  100% {
+    filter: none;
+  }
+}
+@keyframes vx-chase {
+  0%,
+  20%,
+  100% {
+    filter: none;
+  }
+  8% {
+    filter: brightness(3.2);
+  }
+}
+@keyframes vx-pay {
+  0%,
+  10% {
+    transform: none;
+    opacity: 1;
+  }
+  80% {
+    transform: translate(15.2px, 56px);
+    opacity: 1;
+  }
+  92%,
+  100% {
+    transform: translate(15.2px, 56px);
+    opacity: 0;
+  }
+}
