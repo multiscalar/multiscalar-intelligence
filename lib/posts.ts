@@ -1,13 +1,11 @@
 // Research blog posts, newest first. Each post is a static route under
-// app/research/<slug>/. `focus` picks the part of the port photo its card
-// zooms into.
+// app/research/<slug>/.
 export type Post = {
   slug: string;
   title: string;
   dek: string;
   date: string; // ISO
   kind: string;
-  focus: string; // CSS position: the card image zooms in around it
 };
 
 export const POSTS: Post[] = [
@@ -17,7 +15,6 @@ export const POSTS: Post[] = [
     dek: "A benchmark for the security of AI agents in economic systems. Agents run real workflows inside simulated businesses while an adversary tries to turn them against their owner.",
     date: "2026-12-01",
     kind: "Benchmark",
-    focus: "8% 12%",
   },
   {
     slug: "manifesto",
@@ -25,7 +22,6 @@ export const POSTS: Post[] = [
     dek: "Why Multiscalar exists: AI is starting to make economic decisions, and nobody can yet say how good, or how safe, those decisions are.",
     date: "2026-11-30",
     kind: "Manifesto",
-    focus: "30% 88%",
   },
 ];
 

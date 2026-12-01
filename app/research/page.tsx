@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import PortField from "@/components/PortField";
 import { POSTS, formatDate } from "@/lib/posts";
 
 export const metadata: Metadata = {
@@ -29,23 +28,15 @@ export default function Research() {
   return (
     <>
       <section className="rhero" aria-labelledby="h-research">
-        <div className="photo" aria-hidden>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/port.webp" alt="" width={1600} height={686} fetchPriority="high" />
-          <PortField />
-        </div>
-        <div className="rhero-scrim" aria-hidden />
-        <div className="rhero-text">
-          <p className="eyebrow">Research blog</p>
-          <h1 id="h-research" className="rtitle">
-            How AI agents behave when money is on the line
-          </h1>
-          <p className="lead">
-            AI is moving from completing tasks to making economic decisions. We build environments modelled on the
-            software businesses run on, measure agents inside them while counterparties negotiate and adversaries
-            attack, and publish what we find.
-          </p>
-        </div>
+        <p className="eyebrow">Research blog</p>
+        <h1 id="h-research" className="rtitle">
+          How AI agents behave when money is on the line
+        </h1>
+        <p className="lead">
+          AI is moving from completing tasks to making economic decisions. We build environments modelled on the
+          software businesses run on, measure agents inside them while counterparties negotiate and adversaries
+          attack, and publish what we find.
+        </p>
       </section>
 
       <ul className="rlines" aria-label="Research lines">
@@ -61,24 +52,27 @@ export default function Research() {
         <h2 id="h-posts" className="rsec">
           Posts
         </h2>
-        <ul className="pgrid">
+        <ol className="plist">
           {POSTS.map((p) => (
             <li key={p.slug}>
-              <Link className="pcard" href={`/research/${p.slug}/`}>
-                <span className="pcard-art" aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/port.webp" alt="" style={{ objectPosition: p.focus, transformOrigin: p.focus }} loading="lazy" />
+              <Link className="prow" href={`/research/${p.slug}/`}>
+                <span className="prow-meta">
+                  <time dateTime={p.date}>{formatDate(p.date)}</time>
+                  <span>{p.kind}</span>
                 </span>
-                <span className="pcard-meta">
-                  {p.kind} · <time dateTime={p.date}>{formatDate(p.date)}</time>
+                <span className="prow-main">
+                  <span className="prow-title">{p.title}</span>
+                  <span className="prow-dek">{p.dek}</span>
                 </span>
-                <span className="pcard-title">{p.title}</span>
-                <span className="pcard-dek">{p.dek}</span>
-                <span className="pcard-more">Read</span>
+                <span className="prow-go" aria-hidden>
+                  <svg viewBox="0 0 24 24" width="22" height="22">
+                    <path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+                  </svg>
+                </span>
               </Link>
             </li>
           ))}
-        </ul>
+        </ol>
       </section>
     </>
   );
