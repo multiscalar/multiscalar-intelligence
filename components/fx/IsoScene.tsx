@@ -5,6 +5,7 @@
 type Pt = [number, number];
 type Tone = { top: string; left: string; right: string };
 
+const MID = { top: "#8a8079", left: "#6e655f", right: "#5d554f" };
 const DARK_SLAB = { top: "#2f2925", left: "#231e1b", right: "#1c1816" };
 const LIGHT_SLAB = { top: "#e4e2dc", left: "#d3d0c8", right: "#c6c2b9" };
 const T = {
@@ -14,7 +15,7 @@ const T = {
   orange: { top: "#ff8048", left: "#ff5b1a", right: "#d64810" },
 } satisfies Record<string, Tone>;
 
-type Cube = { x: number; y: number; z: number; tone: Tone; cls?: string; style?: React.CSSProperties; w?: number; d?: number; h?: number };
+type Cube = { x: number; y: number; z: number; tone: Tone; cls?: string; style?: React.CSSProperties; w?: number; d?: number; h?: number; front?: boolean };
 
 function project(S: number, cx: number, cy: number) {
   return (x: number, y: number, z: number): Pt => [cx + (x - y) * S * 0.866, cy + (x + y) * S * 0.5 - z * S];
@@ -24,7 +25,7 @@ const pts = (a: Pt[]) => a.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).j
 function Cubes({ cubes, S, cx, cy, gap = 0.08 }: { cubes: Cube[]; S: number; cx: number; cy: number; gap?: number }) {
   const P = project(S, cx, cy);
   // Back to front: larger x + y is nearer, then lower z first.
-  const sorted = [...cubes].sort((a, b) => a.x + a.y - (b.x + b.y) || a.z - b.z);
+  const sorted = [...cubes].sort((a, b) => Number(!!a.front) - Number(!!b.front) || a.x + a.y - (b.x + b.y) || a.z - b.z);
   return (
     <>
       {sorted.map((c, i) => {
@@ -89,29 +90,55 @@ const line = (P: Proj, a: [number, number, number], b: [number, number, number])
 };
 
 function decision(): Scene {
-  // One agent (cream), one counterparty (ink), the money between them.
-  const cubes: Cube[] = [];
-  for (let z = 0; z < 3; z++)
-    for (const [x, y] of [[0, 2], [1, 2], [0, 3], [1, 3]]) if (z < 2 || (x === 0 && y === 2)) cubes.push({ x, y, z, tone: T.cream });
-  for (let z = 0; z < 2; z++) for (const [x, y] of [[4, 2], [5, 2], [4, 3], [5, 3]]) cubes.push({ x, y, z, tone: T.ink });
-  cubes.push({ x: 2, y: 2.5, z: 0, tone: T.orange, cls: "vx-token", style: { "--dx": "52px", "--dy": "30px" } as React.CSSProperties });
+  // A negotiation: agent and counterparty face each other across a price
+  // scale; the offer slides back and forth, then settles.
+  const cubes: Cube[] = [
+    { x: 0.2, y: 2.3, z: 0, w: 1.3, d: 1.3, h: 2.2, tone: T.cream },
+    { x: 4.6, y: 2.3, z: 0, w: 1.3, d: 1.3, h: 1.7, tone: T.ink },
+  ];
+  for (let k = 0; k < 5; k++)
+    cubes.push({ x: 1.75 + k * 0.55, y: 2.7, z: 0, w: 0.45, d: 0.5, h: 0.12 + k * 0.08, tone: k === 2 ? T.cream : MID });
+  cubes.push({ x: 2.3, y: 2.65, z: 0.55, w: 0.6, d: 0.6, h: 0.45, tone: T.orange, cls: "vx-offer" });
   return { cubes, n: 6, S: 30 };
 }
 
 function business(): Scene {
-  // A small firm: departments of different sizes, one under attack.
+  // A business as its systems (storefront, payments, ledger) with an
+  // adversary circling them; payments flashes when it is probed.
+  const cubes: Cube[] = [
+    // storefront: wide and low
+    { x: 0.8, y: 0.8, z: 0, w: 2.2, d: 1.2, h: 0.8, tone: T.ink },
+    { x: 0.8, y: 0.8, z: 0.8, w: 2.2, d: 0.3, h: 0.5, tone: T.cream },
+    // payments: a tall tower
+    { x: 3.6, y: 1.0, z: 0, w: 1.1, d: 1.1, h: 2.6, tone: T.ink, cls: "vx-hit" },
+    // ledger: a stack of thin sheets
+    ...Array.from({ length: 7 }, (_, k) => ({ x: 1.2, y: 3.4, z: k * 0.22, w: 1.6, d: 1.4, h: 0.2, tone: k % 3 === 2 ? T.cream : T.ink }) as Cube),
+    // the adversary
+    { x: 0.1, y: 0.1, z: 0, w: 0.55, d: 0.55, h: 0.55, tone: T.orange, cls: "vx-orbit", front: true },
+  ];
+  return {
+    cubes, n: 6, S: 30,
+    under: (P) => {
+      const loop = [P(0.35, 0.35, 0), P(5.5, 0.35, 0), P(5.5, 5.4, 0), P(0.35, 5.4, 0), P(0.35, 0.35, 0)];
+      return <polyline points={pts(loop)} fill="none" stroke="rgba(255,91,26,0.45)" strokeWidth="1.2" strokeDasharray="3 6" />;
+    },
+  };
+}
+
+function evidence(): Scene {
+  // Published in the open: pages land on a growing stack, one of them the
+  // result that went against us. Beside it, a sealed block: what stays closed.
   const cubes: Cube[] = [];
-  const n = 10;
-  for (let i = 0; i < n; i++)
-    for (let j = 0; j < n; j++) {
-      const r = rnd(i, j);
-      if (r < 0.42) continue;
-      const h = 1 + Math.floor(rnd(j, i) * 3);
-      const hot = i === 6 && j === 3;
-      for (let z = 0; z < h; z++)
-        cubes.push({ x: i, y: j, z, tone: hot ? T.orange : r > 0.86 ? T.cream : T.ink, cls: hot && z === h - 1 ? "vx-blink" : undefined });
-    }
-  return { cubes, n, S: 18 };
+  for (let k = 0; k < 9; k++)
+    cubes.push({
+      x: 0.9, y: 2.0, z: k * 0.2, w: 2.4, d: 1.8, h: 0.17,
+      tone: k === 5 ? T.orange : T.cream,
+      cls: "vx-page",
+      style: { "--i": k } as React.CSSProperties,
+    });
+  cubes.push({ x: 4.1, y: 1.0, z: 0, w: 1.4, d: 1.4, h: 1.4, tone: T.ink });
+  cubes.push({ x: 4.1, y: 1.0, z: 0.62, w: 1.4, d: 1.4, h: 0.14, tone: MID });
+  return { cubes, n: 6, S: 30 };
 }
 
 function economy(): Scene {
@@ -262,7 +289,7 @@ function attack(): Scene {
   };
 }
 
-const SCENES = { decision, business, economy, build, measure, deploy, improve, attack };
+const SCENES = { decision, business, evidence, economy, build, measure, deploy, improve, attack };
 export type SceneVariant = keyof typeof SCENES;
 
 export default function IsoScene({ variant, light = false }: { variant: SceneVariant; light?: boolean }) {

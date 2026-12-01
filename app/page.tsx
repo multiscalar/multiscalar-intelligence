@@ -10,9 +10,9 @@ import { MANIFESTO_LINES } from "@/content/posts/manifesto";
 import { SITE, mailto } from "@/lib/site";
 
 const SCENES = [
-  { v: "decision", scale: "One decision" },
-  { v: "business", scale: "One business" },
-  { v: "economy", scale: "One economy" },
+  { v: "decision", scale: "A negotiation" },
+  { v: "business", scale: "An adversary inside" },
+  { v: "evidence", scale: "In the open" },
 ] as const;
 
 export default function Home() {

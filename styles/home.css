@@ -944,3 +944,88 @@
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Decision: the offer moves along the price scale, then settles. */
+  .vx-offer {
+    animation: vx-offer 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+  /* Business: the adversary circles the systems; payments flashes. */
+  .vx-orbit {
+    animation: vx-orbit 9s linear infinite;
+  }
+  .vx-hit {
+    animation: vx-hit 9s steps(1) infinite;
+  }
+  /* Evidence: pages land on the stack, one by one. */
+  .vx-page {
+    animation: vx-page 10s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation-delay: calc(var(--i) * 0.6s);
+  }
+}
+/* One unit along x on screen is (26px, 15px) at S = 30. */
+@keyframes vx-offer {
+  0% {
+    transform: none;
+  }
+  18% {
+    transform: translate(31px, 18px);
+  }
+  36% {
+    transform: translate(-21px, -12px);
+  }
+  54% {
+    transform: translate(18px, 10px);
+  }
+  70%,
+  100% {
+    transform: translate(5px, 3px);
+  }
+}
+@keyframes vx-orbit {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translate(133px, 77px);
+  }
+  50% {
+    transform: translate(2px, 154px);
+  }
+  75% {
+    transform: translate(-131px, 77px);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes vx-hit {
+  0%,
+  14% {
+    filter: none;
+  }
+  15%,
+  22% {
+    filter: sepia(1) saturate(8) hue-rotate(-20deg) brightness(1.1);
+  }
+  23%,
+  100% {
+    filter: none;
+  }
+}
+@keyframes vx-page {
+  0% {
+    transform: translateY(-40px);
+    opacity: 0;
+  }
+  6%,
+  88% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
