@@ -146,7 +146,7 @@ export default function Landing() {
         <section {...panel("company")} aria-labelledby="h-company">
           <p className="eyebrow">Company</p>
           <h2 id="h-company" ref={heading("company")} tabIndex={-1}>
-            AI is starting to make economic decisions. We make sure they hold up.
+            Economic intelligence you own.
           </h2>
           <p className="lead">
             Pricing risk, negotiating deals, allocating capital: whoever owns the model owns the
@@ -163,7 +163,7 @@ export default function Landing() {
         <section {...panel("research")} aria-labelledby="h-research">
           <p className="eyebrow">Research</p>
           <h2 id="h-research" ref={heading("research")} tabIndex={-1}>
-            Three questions for AI that handles money.
+            How AI agents behave when money is on the line.
           </h2>
           <ol className="agenda">
             {AGENDA.map((a) => (
