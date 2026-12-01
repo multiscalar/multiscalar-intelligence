@@ -7,11 +7,13 @@ export default function PostHead({ post }: { post: Post }) {
       <Link className="crumb" href="/research/">
         Research Blog
       </Link>
-      <p className="pmeta">
-        {post.kind} · <time dateTime={post.date}>{formatDate(post.date)}</time>
-      </p>
       <h1 className="rtitle">{post.title}</h1>
       <p className="pdek">{post.dek}</p>
+      <p className="pmeta">
+        <span>{post.kind}</span>
+        <span>{post.line}</span>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </p>
     </header>
   );
 }

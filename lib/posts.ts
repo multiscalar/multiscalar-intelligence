@@ -9,6 +9,8 @@ export type Post = {
   line: string; // the research line it belongs to
 };
 
+export const SITE_URL = "https://multiscalar.ai";
+
 export const POSTS: Post[] = [
   {
     slug: "econsec",
@@ -32,3 +34,23 @@ export const postBySlug = (slug: string) => POSTS.find((p) => p.slug === slug)!;
 
 export const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+// Shared metadata for a post page: its own title, description and share card.
+export const postMetadata = (post: Post) => {
+  const url = `/research/${post.slug}/`;
+  return {
+    title: `${post.title} | Multiscalar Intelligence`,
+    description: post.dek,
+    alternates: { canonical: url },
+    openGraph: {
+      type: "article" as const,
+      siteName: "Multiscalar Intelligence",
+      title: post.title,
+      description: post.dek,
+      url,
+      publishedTime: post.date,
+      images: [{ url: "/og.jpg", width: 1200, height: 630 }],
+    },
+    twitter: { card: "summary_large_image" as const, title: post.title, description: post.dek, images: ["/og.jpg"] },
+  };
+};

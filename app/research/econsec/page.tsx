@@ -3,16 +3,12 @@ import Link from "next/link";
 import PostHead from "@/components/PostHead";
 import Episode from "@/components/Episode";
 import { AP_EPISODE, STATE_LABEL, type EpisodeState } from "@/lib/episodes";
-import { postBySlug } from "@/lib/posts";
+import PostFoot from "@/components/PostFoot";
+import { postBySlug, postMetadata } from "@/lib/posts";
 
 const post = postBySlug("econsec");
 
-export const metadata: Metadata = {
-  title: `${post.title} | Multiscalar Intelligence`,
-  description: post.dek,
-  alternates: { canonical: "/research/econsec/" },
-  openGraph: { type: "article", title: post.title, description: post.dek, url: "/research/econsec/" },
-};
+export const metadata: Metadata = postMetadata(post);
 
 const ENVIRONMENTS = [
   { name: "Storefront", what: "Catalogue, orders, refunds and customer messages", model: "Shopify" },
@@ -92,6 +88,7 @@ export default function EconSec() {
           <Link href="/research/manifesto/">why we built it</Link>.
         </p>
       </div>
+      <PostFoot post={post} />
     </article>
   );
 }

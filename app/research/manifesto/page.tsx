@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PostHead from "@/components/PostHead";
-import { postBySlug } from "@/lib/posts";
+import PostFoot from "@/components/PostFoot";
+import { postBySlug, postMetadata } from "@/lib/posts";
 
 const post = postBySlug("manifesto");
 
-export const metadata: Metadata = {
-  title: `${post.title} | Multiscalar Intelligence`,
-  description: post.dek,
-  alternates: { canonical: "/research/manifesto/" },
-  openGraph: { type: "article", title: post.title, description: post.dek, url: "/research/manifesto/" },
-};
+export const metadata: Metadata = postMetadata(post);
 
 export default function Manifesto() {
   return (
@@ -68,6 +64,7 @@ export default function Manifesto() {
           researcher, an engineer or a partner, <a href="/#contact">write to us</a>.
         </p>
       </div>
+      <PostFoot post={post} />
     </article>
   );
 }

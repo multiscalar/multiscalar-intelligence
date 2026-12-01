@@ -51,6 +51,44 @@ body {
   text-size-adjust: 100%;
 }
 
+/* Scrolling pages: a scrollbar in the page's own tones. */
+html:not(:has(.stage)) {
+  scrollbar-color: #2e2e2e #000;
+}
+
+/* 404 */
+.nf {
+  max-width: 640px;
+  padding: calc(var(--pad) * 0.75) var(--pad) 0;
+}
+.nf-brand {
+  display: block;
+  margin-bottom: 18vh;
+  line-height: 0;
+}
+.nf-brand img {
+  height: clamp(30px, 2.6vw, 42px);
+  width: auto;
+}
+.nf h1 {
+  margin: 0 0 16px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.nf p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.nf a {
+  color: var(--ink);
+  text-decoration-color: var(--orange);
+  text-underline-offset: 4px;
+}
+
 ::selection {
   background: var(--orange);
   color: #000;
