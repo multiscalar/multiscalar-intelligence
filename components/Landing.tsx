@@ -40,10 +40,6 @@ const AGENDA = [
     title: "Adversarial robustness",
     body: "Post-training that keeps a model capable and on the side of its owner when the other side is trying to manipulate it.",
   },
-  {
-    title: "Sovereign AI",
-    body: "Economic intelligence that institutions can own, inspect and run on their own terms, instead of renting it.",
-  },
 ];
 
 const viewFromHash = (hash: string): View => {
@@ -157,6 +153,12 @@ export default function Landing() {
             contracting across supply chains, allocating capital, negotiating deals. The next
             advantage is not who uses AI, but whose AI makes better decisions.
           </p>
+          <p className="lead sovereign">
+            <strong>Sovereign by design.</strong> When AI makes those decisions, whoever owns the
+            model owns the judgement. We build economic intelligence that companies and
+            institutions can own, inspect and run on their own terms, instead of renting it from
+            someone else.
+          </p>
           <p className="fine">
             Founded by researchers and engineers in AI, economics and security, from Oxford, the
             Ethereum Foundation, ESA and Lyft.
@@ -167,7 +169,7 @@ export default function Landing() {
         <section {...panel("research")} aria-labelledby="h-research">
           <p className="eyebrow">Research</p>
           <h2 id="h-research" ref={heading("research")} tabIndex={-1}>
-            Four questions for AI that handles money.
+            Three questions for AI that handles money.
           </h2>
           <ol className="agenda">
             {AGENDA.map((a) => (
