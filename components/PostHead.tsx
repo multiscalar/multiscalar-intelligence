@@ -5,7 +5,7 @@ export default function PostHead({ post }: { post: Post }) {
   return (
     <header className="phead">
       <Link className="crumb" href="/research/">
-        Research blog
+        Research Blog
       </Link>
       <p className="pmeta">
         {post.kind} · <time dateTime={post.date}>{formatDate(post.date)}</time>

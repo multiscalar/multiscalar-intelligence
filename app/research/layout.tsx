@@ -14,7 +14,7 @@ export default function ResearchLayout({ children }: { children: React.ReactNode
         </Link>
         <nav className="rnav" aria-label="Main">
           <a href="/#company">Company</a>
-          <Link href="/research/">Research blog</Link>
+          <Link href="/research/">Research Blog</Link>
           <a href="/#contact">Contact</a>
         </nav>
         <Socials />

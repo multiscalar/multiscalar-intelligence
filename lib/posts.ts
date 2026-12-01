@@ -6,6 +6,7 @@ export type Post = {
   dek: string;
   date: string; // ISO
   kind: string;
+  line: string; // the research line it belongs to
 };
 
 export const POSTS: Post[] = [
@@ -15,6 +16,7 @@ export const POSTS: Post[] = [
     dek: "A benchmark for the security of AI agents in economic systems. Agents run real workflows inside simulated businesses while an adversary tries to turn them against their owner.",
     date: "2026-12-01",
     kind: "Benchmark",
+    line: "Economic security",
   },
   {
     slug: "manifesto",
@@ -22,6 +24,7 @@ export const POSTS: Post[] = [
     dek: "Why Multiscalar exists: AI is starting to make economic decisions, and nobody can yet say how good, or how safe, those decisions are.",
     date: "2026-11-30",
     kind: "Manifesto",
+    line: "Economic intelligence",
   },
 ];
 

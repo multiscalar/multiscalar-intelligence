@@ -11,7 +11,7 @@ const VIEWS: View[] = ["home", "company", "contact"];
 // Company and Contact open as panels; the research blog is its own page.
 const MENU: { href: string; label: string; view?: Exclude<View, "home"> }[] = [
   { href: "#company", label: "Company", view: "company" },
-  { href: "/research/", label: "Research blog" },
+  { href: "/research/", label: "Research Blog" },
   { href: "#contact", label: "Contact", view: "contact" },
 ];
 
