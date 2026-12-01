@@ -11,7 +11,7 @@ export default function PostFoot({ post }: { post: Post }) {
     description: post.dek,
     datePublished: post.date,
     url: `${SITE_URL}/research/${post.slug}/`,
-    image: `${SITE_URL}/og.jpg`,
+    image: `${SITE_URL}/og/${post.slug}.jpg`,
     author: { "@type": "Organization", name: "Multiscalar Intelligence", url: SITE_URL },
     publisher: { "@type": "Organization", name: "Multiscalar Intelligence", url: SITE_URL },
   };
