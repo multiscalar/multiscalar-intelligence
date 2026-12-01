@@ -16,6 +16,7 @@ export const meta: PostMeta = {
   topic: "EconSec Bench",
   authors: ["Multiscalar Research"],
   cover: "bloom",
+  scene: "attack",
   minutes: 6,
   draft: true,
 };

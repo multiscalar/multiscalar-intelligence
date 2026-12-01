@@ -1,4 +1,5 @@
 import type { FlowVariant } from "@/components/fx/Flow";
+import type { SceneVariant } from "@/components/fx/IsoScene";
 import { SHOW_DRAFTS } from "@/lib/site";
 import * as insideOneAttack from "@/content/posts/inside-one-attack";
 import * as manifesto from "@/content/posts/manifesto";
@@ -12,6 +13,8 @@ export type PostMeta = {
   topic: string;
   authors: string[];
   cover: FlowVariant;
+  /** The animated scene on the post's card. */
+  scene: SceneVariant;
   minutes: number;
   /** Drafts show on local and preview builds only. */
   draft?: boolean;

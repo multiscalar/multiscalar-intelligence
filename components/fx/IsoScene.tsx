@@ -5,8 +5,10 @@
 type Pt = [number, number];
 type Tone = { top: string; left: string; right: string };
 
+const DARK_SLAB = { top: "#2f2925", left: "#231e1b", right: "#1c1816" };
+const LIGHT_SLAB = { top: "#e4e2dc", left: "#d3d0c8", right: "#c6c2b9" };
 const T = {
-  slab: { top: "#2f2925", left: "#231e1b", right: "#1c1816" },
+  slab: DARK_SLAB,
   cream: { top: "#f3ebe1", left: "#d6ccbf", right: "#bfb3a5" },
   ink: { top: "#4a433e", left: "#2b2623", right: "#211d1a" },
   orange: { top: "#ff8048", left: "#ff5b1a", right: "#d64810" },
@@ -46,7 +48,7 @@ function Cubes({ cubes, S, cx, cy, gap = 0.08 }: { cubes: Cube[]; S: number; cx:
   );
 }
 
-function Slab({ n, S, cx, cy }: { n: number; S: number; cx: number; cy: number }) {
+function Slab({ n, S, cx, cy, tone }: { n: number; S: number; cx: number; cy: number; tone: Tone }) {
   const P = project(S, cx, cy);
   const z = -0.35;
   const top = [P(0, 0, 0), P(n, 0, 0), P(n, n, 0), P(0, n, 0)];
@@ -54,9 +56,9 @@ function Slab({ n, S, cx, cy }: { n: number; S: number; cx: number; cy: number }
   const right = [P(n, 0, z), P(n, n, z), P(n, n, 0), P(n, 0, 0)];
   return (
     <g>
-      <polygon points={pts(left)} fill={T.slab.left} />
-      <polygon points={pts(right)} fill={T.slab.right} />
-      <polygon points={pts(top)} fill={T.slab.top} />
+      <polygon points={pts(left)} fill={tone.left} />
+      <polygon points={pts(right)} fill={tone.right} />
+      <polygon points={pts(top)} fill={tone.top} />
     </g>
   );
 }
@@ -118,17 +120,76 @@ function economy(): Scene {
   return { cubes, n, S: 10.5 };
 }
 
-export type SceneVariant = "decision" | "business" | "economy";
+const mv = (dx: number, dy: number) => ({ "--dx": `${dx}px`, "--dy": `${dy}px` }) as React.CSSProperties;
 
-export default function IsoScene({ variant }: { variant: SceneVariant }) {
-  const { cubes, n, S } = variant === "decision" ? decision() : variant === "business" ? business() : economy();
+function build(): Scene {
+  // An environment assembling itself, block by block.
+  const cubes: Cube[] = [];
+  const plan = [
+    [0, 0, 2], [1, 0, 1], [2, 0, 3], [3, 0, 1], [0, 1, 1], [2, 1, 2], [3, 1, 2],
+    [0, 2, 3], [1, 2, 1], [3, 2, 1], [0, 3, 1], [1, 3, 2], [2, 3, 1], [3, 3, 3],
+  ];
+  let k = 0;
+  for (const [x, y, h] of plan)
+    for (let z = 0; z < h; z++)
+      cubes.push({ x: x + 1, y: y + 1, z, tone: (x + y + z) % 5 === 0 ? T.cream : T.ink, cls: "vx-drop", style: { "--i": k++ } as React.CSSProperties });
+  cubes.push({ x: 2, y: 2, z: 1, tone: T.orange, cls: "vx-drop", style: { "--i": k } as React.CSSProperties });
+  return { cubes, n: 6, S: 27 };
+}
+
+function measure(): Scene {
+  // Transactions pass a checkpoint; one is caught and flagged.
+  const cubes: Cube[] = [];
+  for (const y of [0, 1, 2, 3, 4, 5]) cubes.push({ x: 2, y, z: 0, tone: T.ink });
+  cubes.push({ x: 2, y: 2, z: 1, tone: T.ink }, { x: 2, y: 2, z: 2, tone: T.ink }, { x: 2, y: 4, z: 1, tone: T.ink }, { x: 2, y: 4, z: 2, tone: T.ink });
+  cubes.push({ x: 2, y: 3, z: 2, tone: T.ink });
+  for (const [x, d] of [[0, 0], [1, 1.2]]) cubes.push({ x: x + 3.5, y: 3, z: 0, tone: T.cream, cls: "vx-belt", style: { ...mv(-104, -60), animationDelay: `${-d * 2}s` } as React.CSSProperties });
+  cubes.push({ x: 2, y: 3, z: 0.9, tone: T.orange, cls: "vx-blink" });
+  return { cubes, n: 6, S: 27 };
+}
+
+function deploy(): Scene {
+  // An agent leaves the lab and goes to work inside an organisation.
+  const cubes: Cube[] = [];
+  for (const [x, y, h] of [[3, 0, 3], [4, 0, 2], [5, 0, 3], [3, 1, 2], [5, 1, 2], [4, 1, 1], [3, 2, 1], [5, 2, 1]])
+    for (let z = 0; z < h; z++) cubes.push({ x, y, z, tone: T.ink });
+  for (const [x, y] of [[0, 4], [1, 4], [0, 5], [1, 5]]) cubes.push({ x, y, z: 0, tone: T.cream });
+  cubes.push({ x: 1, y: 3, z: 0, tone: T.orange, cls: "vx-token", style: mv(70, -40) });
+  return { cubes, n: 6, S: 27 };
+}
+
+function improve(): Scene {
+  // Each turn of the loop is a step up.
+  const cubes: Cube[] = [];
+  for (let i = 0; i < 5; i++) for (let z = 0; z <= i; z++) for (const y of [2, 3]) cubes.push({ x: i, y, z, tone: i === 4 && z === 4 ? T.cream : T.ink });
+  cubes.push({ x: 4, y: 2.5, z: 5.2, tone: T.orange, cls: "vx-float", style: mv(0, -10) });
+  return { cubes, n: 6, S: 24 };
+}
+
+function attack(): Scene {
+  // A payment leaves the business for the wrong account.
+  const cubes: Cube[] = [];
+  for (const [x, y, h] of [[0, 1, 2], [1, 1, 2], [0, 2, 2], [1, 2, 1], [0, 3, 1], [1, 3, 1]])
+    for (let z = 0; z < h; z++) cubes.push({ x, y, z, tone: T.ink });
+  cubes.push({ x: 0, y: 1, z: 2, tone: T.cream });
+  cubes.push({ x: 5, y: 2, z: 0, tone: T.ink }, { x: 5, y: 2, z: 1, tone: T.ink });
+  cubes.push({ x: 2, y: 2, z: 0, tone: T.orange, cls: "vx-token", style: mv(70, 40) });
+  cubes.push({ x: 5, y: 2, z: 2, tone: T.orange, cls: "vx-blink" });
+  return { cubes, n: 6, S: 27 };
+}
+
+const SCENES = { decision, business, economy, build, measure, deploy, improve, attack };
+export type SceneVariant = keyof typeof SCENES;
+
+export default function IsoScene({ variant, light = false }: { variant: SceneVariant; light?: boolean }) {
+  const { cubes, n, S } = SCENES[variant]();
   const W = 400;
   const H = 300;
   const cx = W / 2;
   const cy = H / 2 - n * S * 0.5 + 18;
   const id = `vx-${variant}`;
   return (
-    <svg className={`vx vx-${variant}`} viewBox={`0 0 ${W} ${H}`} aria-hidden>
+    <svg className={`vx vx-${variant}${light ? " vx-light" : ""}`} viewBox={`0 0 ${W} ${H}`} aria-hidden>
       <defs>
         <filter id={id} x="0" y="0" width="100%" height="100%">
           <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n" />
@@ -138,7 +199,7 @@ export default function IsoScene({ variant }: { variant: SceneVariant }) {
         </filter>
       </defs>
       <g filter={`url(#${id})`}>
-        <Slab n={n} S={S} cx={cx} cy={cy} />
+        <Slab n={n} S={S} cx={cx} cy={cy} tone={light ? LIGHT_SLAB : DARK_SLAB} />
         <Cubes cubes={cubes} S={S} cx={cx} cy={cy} />
       </g>
     </svg>

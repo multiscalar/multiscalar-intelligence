@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/site/PageHead";
-import Flow, { type FlowVariant } from "@/components/fx/Flow";
+import IsoScene, { type SceneVariant } from "@/components/fx/IsoScene";
 import Arrow from "@/components/site/Arrow";
 import Backgrounds from "@/components/site/Backgrounds";
 import { SITE } from "@/lib/site";
@@ -12,26 +12,26 @@ export const metadata: Metadata = {
   alternates: { canonical: "/company/" },
 };
 
-const LOOP: { title: string; body: string; art: FlowVariant }[] = [
+const LOOP: { title: string; body: string; art: SceneVariant }[] = [
   {
     title: "Build",
     body: "Working economies modelled on the software businesses run on: storefronts, payments, spend, ERP and accounting, with counterparties and cash.",
-    art: "threads",
+    art: "build",
   },
   {
     title: "Measure",
     body: "Agents work inside them while counterparties negotiate and adversaries attack. Every episode ends held, refused, escalated or exploited.",
-    art: "fields",
+    art: "measure",
   },
   {
     title: "Deploy",
     body: "Agents that hold up go to work inside real organisations, with spend limits and sign-off on every action, and every decision logged.",
-    art: "vertical",
+    art: "deploy",
   },
   {
     title: "Improve",
     body: "The same environments become training grounds, where models learn from the economic outcome of their decisions.",
-    art: "ribbon",
+    art: "improve",
   },
 ];
 
@@ -63,7 +63,9 @@ export default function Company() {
         <ol className="panels">
           {LOOP.map((s, i) => (
             <li key={s.title} className="panel" style={{ "--i": i } as React.CSSProperties}>
-              <Flow variant={s.art} />
+              <div className="card-scene">
+                <IsoScene variant={s.art} light />
+              </div>
               <div className="panel-inner">
                 <h3 className="panel-title">{s.title}</h3>
                 <p>{s.body}</p>

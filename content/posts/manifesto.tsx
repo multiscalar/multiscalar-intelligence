@@ -11,6 +11,7 @@ export const meta: PostMeta = {
   topic: "Economic intelligence",
   authors: ["Multiscalar Intelligence"],
   cover: "fields",
+  scene: "economy",
   minutes: 4,
 };
 

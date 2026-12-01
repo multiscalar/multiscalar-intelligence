@@ -94,3 +94,31 @@
   right: 14px;
   background: var(--ground);
 }
+
+/* Animated voxel scenes inside light cards. */
+.card-scene {
+  position: relative;
+  flex: none;
+  height: clamp(190px, 17vw, 250px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ecebe6, #f2f1ed);
+  border-bottom: 1px solid var(--line);
+}
+.pcard.feature .card-scene {
+  height: clamp(220px, 21vw, 310px);
+}
+.card-scene .vx {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  transition: transform 0.8s var(--ease-out);
+}
+.has-flow:hover .card-scene .vx,
+.panel:hover .card-scene .vx {
+  transform: translateY(-4px) scale(1.03);
+}
+.panel .card-scene {
+  height: clamp(170px, 14vw, 220px);
+}

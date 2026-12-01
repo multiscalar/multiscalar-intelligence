@@ -795,3 +795,32 @@
     border-top: 1px solid var(--line);
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vx-drop {
+    animation: vx-drop 9s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    animation-delay: calc(var(--i) * 0.18s);
+  }
+  .vx-belt {
+    animation: vx-move 4s linear infinite;
+  }
+  .vx-float {
+    animation: vx-move 2.8s ease-in-out infinite alternate;
+  }
+}
+@keyframes vx-drop {
+  0% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+  8%,
+  86% {
+    transform: none;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
