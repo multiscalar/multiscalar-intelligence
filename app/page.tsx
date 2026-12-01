@@ -1,7 +1,6 @@
 import Link from "next/link";
 import ShaderField from "@/components/fx/ShaderField";
-import FocusText from "@/components/fx/FocusText";
-import ManifestoScroll from "@/components/fx/ManifestoScroll";
+import IsoScene from "@/components/fx/IsoScene";
 import Flow from "@/components/fx/Flow";
 import Arrow from "@/components/site/Arrow";
 import Backgrounds from "@/components/site/Backgrounds";
@@ -9,6 +8,12 @@ import PostCard from "@/components/site/PostCard";
 import { posts } from "@/lib/posts";
 import { MANIFESTO_LINES } from "@/content/posts/manifesto";
 import { SITE, mailto } from "@/lib/site";
+
+const SCENES = [
+  { v: "decision", scale: "One decision" },
+  { v: "business", scale: "One business" },
+  { v: "economy", scale: "One economy" },
+] as const;
 
 export default function Home() {
   const latest = posts.slice(0, 3);
@@ -39,20 +44,35 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="manifesto wrap" aria-labelledby="manifesto-title">
-        <h2 id="manifesto-title" className="sr-only">
-          Manifesto
-        </h2>
-        <FocusText
-          className="manifesto-text"
-          text="AI is moving from completing tasks to making economic decisions: pricing risk, contracting across supply chains, allocating capital, negotiating deals. The next advantage is not who uses AI, but whose AI makes better decisions."
-        />
-        <ManifestoScroll tenets={MANIFESTO_LINES} />
-        <div className="manifesto-end">
-          <Link className="btn" href="/research/manifesto/">
+      <section className="vision dark" aria-labelledby="manifesto-title">
+        <div className="wrap">
+          <div className="vision-head">
+            <h2 id="manifesto-title" className="h2" data-focus>
+              Whose AI makes better decisions
+            </h2>
+            <p className="lede" data-focus style={{ "--d": 1 } as React.CSSProperties}>
+              AI is moving from completing tasks to making economic decisions: pricing risk, contracting across supply
+              chains, allocating capital, negotiating deals. That is the advantage we measure.
+            </p>
+          </div>
+          <ol className="vision-cards">
+            {MANIFESTO_LINES.map((l, i) => (
+              <li key={l.title} data-focus style={{ "--d": i } as React.CSSProperties}>
+                <div className="vision-art">
+                  <IsoScene variant={SCENES[i].v} />
+                  <span className="vision-scale">{SCENES[i].scale}</span>
+                </div>
+                <h3>
+                  {l.title}
+                  {l.tag ? <span className="tag">{l.tag}</span> : null}
+                </h3>
+                <p>{l.body}</p>
+              </li>
+            ))}
+          </ol>
+          <Link className="link vision-link" href="/research/manifesto/">
             Read the manifesto <Arrow />
           </Link>
-          <span className="meta">Multiscalar Intelligence · London · 2026</span>
         </div>
       </section>
 

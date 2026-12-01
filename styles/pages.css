@@ -386,9 +386,8 @@
   display: flex;
 }
 .panel .flow-art {
-  filter: blur(10px);
   opacity: 0.55;
-  transition: filter 1.2s var(--ease-out), opacity 1.2s var(--ease-out);
+  transition: opacity 1.2s var(--ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
   .panel .flow-art {
@@ -400,24 +399,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .panel .flow-art {
-    filter: none;
     opacity: 1;
   }
 }
 @keyframes panel-focus {
   0%,
   6% {
-    filter: blur(10px);
     opacity: 0.55;
   }
   14%,
   28% {
-    filter: blur(0);
     opacity: 1;
   }
   38%,
   100% {
-    filter: blur(10px);
     opacity: 0.55;
   }
 }
@@ -480,207 +475,6 @@
 }
 .cta-line:hover .arrow {
   transform: translateX(0.12em);
-}
-
-/* ---------- Post links under a research line ---------- */
-
-.postlinks {
-  list-style: none;
-  width: 100%;
-  display: grid;
-}
-.postlinks a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 16px;
-  align-items: center;
-  padding: 12px 0;
-  border-top: 1px solid var(--line);
-  text-decoration: none;
-}
-.postlinks li:last-child a {
-  border-bottom: 1px solid var(--line);
-}
-.postlinks-title {
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-.postlinks .meta {
-  grid-row: 2;
-}
-.postlinks .arrow {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  width: 14px;
-  height: 14px;
-  transition: transform 0.3s var(--ease-out);
-}
-.postlinks a:hover .postlinks-title {
-  color: var(--orange-ink);
-}
-.postlinks a:hover .arrow {
-  transform: translateX(3px);
-}
-
-/* ---------- Company: graphic band ---------- */
-
-.band {
-  position: relative;
-  height: clamp(420px, 70svh, 760px);
-  overflow: hidden;
-}
-.band .ffield::after {
-  display: none;
-}
-.band-inner {
-  position: relative;
-  z-index: 1;
-  height: 100%;
-  display: flex;
-  align-items: flex-end;
-  padding-bottom: clamp(28px, 5vh, 56px);
-}
-.band-text {
-  max-width: 16em;
-  background: rgba(246, 246, 244, 0.82);
-  padding: 14px 18px;
-  border-radius: var(--radius);
-  font-size: clamp(1.3rem, 2.4vw, 2rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-wrap: balance;
-}
-
-/* ---------- Company: the loop ---------- */
-
-.loop-note {
-  max-width: 26em;
-}
-.loop {
-  --cycle: 12s;
-}
-.loop-track {
-  position: relative;
-  height: 64px;
-  margin-bottom: 28px;
-  border-bottom: 1px solid var(--line);
-}
-.loop-track::before {
-  /* the three stations */
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -4px;
-  height: 7px;
-  background:
-    radial-gradient(circle at 16.66% 50%, var(--ink) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 50% 50%, var(--ink) 0 3px, transparent 3.5px),
-    radial-gradient(circle at 83.33% 50%, var(--ink) 0 3px, transparent 3.5px);
-}
-.loop-dot {
-  position: absolute;
-  bottom: 12px;
-  left: 16.66%;
-  width: 40px;
-  height: 40px;
-  margin-left: -20px;
-  border-radius: 24%;
-  background: var(--orange);
-  filter: blur(8px);
-  opacity: 0.75;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .loop-dot {
-    animation: loop-travel var(--cycle) cubic-bezier(0.65, 0, 0.35, 1) infinite;
-  }
-  .loop-steps li {
-    animation: loop-lit var(--cycle) ease-in-out infinite;
-    animation-delay: calc(var(--i) * var(--cycle) / 3);
-  }
-}
-@keyframes loop-travel {
-  0%,
-  22% {
-    left: 16.66%;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    filter: blur(8px);
-    background: var(--orange);
-    opacity: 0.75;
-  }
-  33%,
-  55% {
-    left: 50%;
-    width: 26px;
-    height: 26px;
-    margin-left: -13px;
-    filter: blur(3px);
-    background: var(--charcoal);
-    opacity: 0.9;
-  }
-  66%,
-  88% {
-    left: 83.33%;
-    width: 14px;
-    height: 14px;
-    margin-left: -7px;
-    filter: blur(0);
-    background: var(--ink);
-    opacity: 1;
-  }
-  100% {
-    left: 16.66%;
-    width: 40px;
-    height: 40px;
-    margin-left: -20px;
-    filter: blur(8px);
-    background: var(--orange);
-    opacity: 0.75;
-  }
-}
-@keyframes loop-lit {
-  0%,
-  30% {
-    opacity: 1;
-  }
-  36%,
-  94% {
-    opacity: 0.42;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-.loop-steps {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px clamp(24px, 4vw, 64px);
-  text-align: center;
-}
-.loop-steps li {
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-}
-.loop-steps .body {
-  max-width: 24em;
-}
-@media (max-width: 860px) {
-  .loop-track {
-    display: none;
-  }
-  .loop-steps {
-    grid-template-columns: 1fr;
-    text-align: left;
-  }
-  .loop-steps li {
-    justify-items: start;
-    animation: none;
-  }
 }
 
 /* ---------- Inner hero with a live shader (Research) ---------- */

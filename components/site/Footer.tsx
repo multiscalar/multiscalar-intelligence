@@ -4,12 +4,12 @@ import { NAV, SITE, mailto } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="foot">
+    <footer className="foot dark">
       <div className="wrap">
         <div className="foot-grid">
           <div>
             <Link className="lockup" href="/" aria-label={`${SITE.name}, home`}>
-              <Mark />
+              <Mark ink="#f3efe9" />
               <span aria-hidden>
                 Multiscalar
                 <br />

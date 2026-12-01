@@ -17,7 +17,7 @@
   background-size: cover;
   background-position: center;
   will-change: transform;
-  transition: filter 1.2s var(--ease-out);
+  transition: transform 1.2s var(--ease-out);
 }
 @media (prefers-reduced-motion: no-preference) {
   .flow-art {
@@ -49,9 +49,6 @@
   pointer-events: none;
   background: linear-gradient(to top, rgba(246, 246, 244, 0.94) 0%, rgba(246, 246, 244, 0.78) 30%, rgba(246, 246, 244, 0) 62%);
 }
-.has-flow .flow-art {
-  filter: blur(2px);
-}
 .has-flow:hover .flow-art {
-  filter: blur(0);
+  scale: 1.04;
 }

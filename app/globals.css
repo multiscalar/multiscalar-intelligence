@@ -14,6 +14,12 @@
   --orange: #ff5b1a;
   --orange-ink: #c23d0b; /* orange as text on the light ground (4.6:1) */
   --charcoal: #2b2623;
+  /* Dark sections */
+  --dark: #171412;
+  --d-ink: #f3efe9;
+  --d-ink-2: rgba(243, 239, 233, 0.72);
+  --d-ink-3: rgba(243, 239, 233, 0.5);
+  --d-line: rgba(243, 239, 233, 0.14);
   --stone: #77716a; /* charcoal lightened, for a second neutral state */
 
   --font: var(--font-montserrat), "Montserrat", system-ui, sans-serif;
@@ -438,7 +444,6 @@ button {
   letter-spacing: -0.03em;
   line-height: 1.1;
   text-decoration: none;
-  filter: blur(8px);
   opacity: 0;
   transform: translateY(10px);
   transition:
@@ -529,9 +534,8 @@ button {
   transition-delay: calc(var(--d, 0) * 90ms);
 }
 .js [data-focus]:not([data-in]) {
-  filter: blur(10px);
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(16px);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -542,7 +546,6 @@ button {
     animation-duration: 0.01ms !important;
   }
   .js [data-focus]:not([data-in]) {
-    filter: none;
     opacity: 1;
     transform: none;
   }
@@ -603,4 +606,47 @@ button {
     flex-direction: column;
     align-items: start;
   }
+}
+
+/* ---------- Dark sections ---------- */
+
+.dark {
+  background: var(--dark);
+  color: var(--d-ink);
+}
+.dark .lede,
+.dark .body {
+  color: var(--d-ink-2);
+}
+.dark .meta {
+  color: var(--d-ink-3);
+}
+.dark .tag {
+  border-color: rgba(243, 239, 233, 0.35);
+  color: var(--d-ink-2);
+}
+.dark .link:hover {
+  color: var(--orange);
+}
+.dark .btn {
+  --bg: var(--d-ink);
+  --fg: var(--dark);
+  border-color: var(--d-ink);
+}
+.dark .btn:hover {
+  --bg: #ffffff;
+}
+.dark ::selection {
+  color: var(--dark);
+}
+.foot.dark {
+  border-top: 0;
+  padding-top: clamp(64px, 8vw, 104px);
+}
+.foot.dark h2 {
+  color: var(--d-ink-3);
+}
+.foot.dark a:hover {
+  color: var(--orange);
+  text-decoration: none;
 }

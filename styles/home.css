@@ -72,9 +72,8 @@
 }
 @keyframes focus-in {
   from {
-    filter: blur(14px);
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
 }
 
@@ -109,11 +108,6 @@
   letter-spacing: -0.025em;
   max-width: 24em;
   text-wrap: pretty;
-}
-.ftext[data-live] span {
-  --f: 0;
-  filter: blur(calc((1 - var(--f)) * 7px));
-  opacity: calc(0.18 + var(--f) * 0.82);
 }
 
 /* ---------- EconSec ---------- */
@@ -210,7 +204,6 @@
     background-color 0.6s ease;
 }
 .episode[data-armed] .episode-lines li:not([data-on]) {
-  filter: blur(6px);
   opacity: 0;
 }
 .episode-lines time {
@@ -278,7 +271,6 @@
     opacity 0.8s var(--ease-out);
 }
 .episode[data-armed] .episode-finding:not([data-on]) {
-  filter: blur(6px);
   opacity: 0;
 }
 @media (max-width: 560px) {
@@ -338,7 +330,7 @@
   height: var(--s);
   border-radius: 24%;
   background: var(--orange);
-  filter: blur(calc(6px - var(--k) * 1.4px));
+  opacity: calc(0.45 + var(--k) * 0.14);
   transition:
     filter 0.6s var(--ease-out),
     background-color 0.6s var(--ease-out);
@@ -347,7 +339,7 @@
   background: var(--ink);
 }
 .env-list li:hover .env-glyph i {
-  filter: none;
+  opacity: 1;
 }
 @media (max-width: 860px) {
   .env-list li {
@@ -565,201 +557,120 @@
 }
 
 
-/* ---------- Manifesto ---------- */
+/* ---------- Manifesto: dark vision band ---------- */
 
-.manifesto {
-  padding-top: var(--space);
+.vision {
+  margin-top: var(--space);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
 }
-.manifesto-text {
-  font-size: clamp(1.6rem, 3.3vw, 3rem);
-  font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.025em;
-  max-width: 24em;
-  text-wrap: pretty;
-}
-/* ---------- Manifesto scroll sequence ---------- */
-
-.manifesto-text {
-  font-size: clamp(1.8rem, 3.9vw, 3.6rem);
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  max-width: 22em;
-}
-.mscroll {
-  margin-top: clamp(72px, 10vw, 140px);
+.vision-head {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 96px);
-  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 24px clamp(32px, 6vw, 96px);
+  align-items: end;
 }
-.mscroll-pin {
+/* One continuous strip: three scenes of the same world at three scales,
+   separated by hairlines, not boxed. */
+.vision-cards {
+  list-style: none;
+  margin-top: clamp(48px, 6vw, 80px);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--d-line);
+  border-bottom: 1px solid var(--d-line);
+  /* Equal columns; the outer padding sits outside the text edge. */
+  margin-inline: calc(-1 * clamp(16px, 2vw, 32px));
+}
+.vision-cards li {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 0 clamp(16px, 2vw, 32px) clamp(28px, 3vw, 40px);
+}
+.vision-cards li + li {
+  border-left: 1px solid var(--d-line);
+}
+.vision-art {
   position: relative;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  margin-bottom: 6px;
 }
-.mscroll-stage {
-  position: sticky;
-  top: calc(50svh - min(19vw, 260px));
+.vx {
   width: 100%;
-  aspect-ratio: 1;
-  max-height: 520px;
-  max-width: 520px;
-  margin-top: clamp(40px, 6vw, 80px);
+  height: auto;
 }
-/* Faint outlines of all three scales, so the zoom always reads. */
-.mscroll-ghost {
-  position: absolute;
-  border: 1px dashed rgba(11, 11, 11, 0.16);
-  border-radius: 24%;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-}
-.mscroll-ghost.g0 {
-  width: 82%;
-  height: 82%;
-}
-.mscroll-ghost.g1 {
-  width: 41%;
-  height: 41%;
-  left: 70.5%;
-  top: 70.5%;
-}
-.mscroll-ghost.g2 {
-  width: 20.5%;
-  height: 20.5%;
-  left: 80.75%;
-  top: 80.75%;
-}
-.mscroll-block {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 82%;
-  height: 82%;
-  translate: -50% -50%;
-  border-radius: 24%;
-  background: var(--orange);
-  filter: blur(clamp(24px, 4vw, 56px));
-  opacity: 0.8;
-  transition:
-    left 1.4s var(--ease-out),
-    top 1.4s var(--ease-out),
-    width 1.4s var(--ease-out),
-    height 1.4s var(--ease-out),
-    filter 1.4s var(--ease-out),
-    background-color 1.4s var(--ease-out),
-    opacity 1.4s var(--ease-out);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .mscroll-block {
-    animation: mscroll-breathe 9s ease-in-out infinite alternate;
-  }
-}
-@keyframes mscroll-breathe {
-  to {
-    scale: 1.04;
-  }
-}
-.mscroll[data-step="1"] .mscroll-block {
-  left: 70.5%;
-  top: 70.5%;
-  width: 41%;
-  height: 41%;
-  background: var(--charcoal);
-  filter: blur(clamp(8px, 1.4vw, 18px));
-  opacity: 0.9;
-}
-.mscroll[data-step="2"] .mscroll-block {
-  left: 80.75%;
-  top: 80.75%;
-  width: 20.5%;
-  height: 20.5%;
-  background: var(--ink);
-  filter: blur(0);
-  opacity: 1;
-}
-.mscroll-scale {
+.vision-scale {
   position: absolute;
   left: 0;
-  bottom: -40px;
-  display: flex;
-  gap: 18px;
+  top: 18px;
   font-family: var(--mono);
-  font-size: 0.72rem;
-  color: var(--ink-3);
-}
-.mscroll-scale b {
-  font-weight: 400;
-  transition: color 0.6s ease;
-}
-.mscroll-scale b[data-on] {
-  color: var(--ink);
-}
-.mscroll-list {
-  list-style: none;
-}
-.mscroll-list li {
-  min-height: 72svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 18px;
-  padding: 40px 0;
-  transition:
-    filter 1s var(--ease-out),
-    opacity 1s var(--ease-out);
-}
-.mscroll[data-live] .mscroll-list li:not([data-on]) {
-  filter: blur(5px);
-  opacity: 0.28;
-}
-.mscroll-list h3 {
-  font-size: clamp(2rem, 3.6vw, 3.4rem);
-  font-weight: 600;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  letter-spacing: -0.03em;
-  line-height: 0.98;
-  text-wrap: balance;
+  color: var(--orange);
 }
-.mscroll-list p {
-  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-  line-height: 1.55;
-  color: var(--ink-2);
-  max-width: 28em;
+.vision-cards li > p,
+.vision-cards h3 {
+  min-width: 0;
 }
-.manifesto-end {
-  margin-top: clamp(40px, 5vw, 72px);
+.vision-cards h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 28px;
+  gap: 10px;
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
 }
-@media (max-width: 860px) {
-  .mscroll {
+.vision-cards p {
+  color: var(--d-ink-2);
+  font-size: 1rem;
+  line-height: 1.55;
+  max-width: 30em;
+}
+.vision-link {
+  margin-top: clamp(40px, 5vw, 64px);
+}
+@media (max-width: 900px) {
+  .vision-head,
+  .vision-cards {
     grid-template-columns: 1fr;
-    gap: 0;
   }
-  .mscroll-pin {
-    position: sticky;
-    top: calc(var(--nav-h) + 8px);
-    z-index: 1;
-    height: 150px;
-    background: linear-gradient(180deg, var(--ground) 80%, rgba(246, 246, 244, 0));
+  .vision-cards {
+    margin-inline: 0;
   }
-  .mscroll-stage {
-    position: absolute;
-    top: 12px;
-    left: 0;
-    width: 120px;
-    height: 120px;
-    margin: 0;
+  .vision-cards li {
+    padding: 0 0 32px;
   }
-  .mscroll-scale {
-    left: 140px;
-    bottom: 50%;
+  .vision-cards li + li {
+    border-left: 0;
+    border-top: 1px solid var(--d-line);
   }
-  .mscroll-list li {
-    min-height: 56svh;
+}
+
+/* Scene motion: slow and continuous. */
+@media (prefers-reduced-motion: no-preference) {
+  .vx-token {
+    animation: vx-move 4.8s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
+  }
+  .vx-blink {
+    animation: vx-blink 2.6s ease-in-out infinite;
+  }
+  .vx-lit {
+    animation: vx-blink 3.6s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.4s);
+  }
+}
+@keyframes vx-move {
+  to {
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+@keyframes vx-blink {
+  50% {
+    opacity: 0.25;
   }
 }
 
@@ -829,12 +740,12 @@
   align-items: center;
   gap: 8px;
 }
-.logos-key i,
 .logos-row li.is-partner::after {
-  width: 7px;
-  height: 7px;
-  border-radius: 2px;
-  background: var(--orange);
+  content: "*";
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
 }
 .logos-row {
   list-style: none;
@@ -852,7 +763,6 @@
   border-left: 1px solid var(--line);
 }
 .logos-row li.is-partner::after {
-  content: "";
   position: absolute;
   top: 12px;
   right: 12px;

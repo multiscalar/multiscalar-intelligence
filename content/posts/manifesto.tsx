@@ -14,7 +14,7 @@ export const meta: PostMeta = {
   minutes: 4,
 };
 
-export const MANIFESTO_LINES = [
+export const MANIFESTO_LINES: { title: string; body: string; tag?: string }[] = [
   {
     title: "Decisions, not tasks",
     body: "Agents are starting to pay invoices, set prices, negotiate and move cash. Each of those decisions has a counterparty that wants something different.",
@@ -22,6 +22,7 @@ export const MANIFESTO_LINES = [
   {
     title: "Measured where it matters",
     body: "We test agents inside working economies modelled on the software businesses run on, with an adversary in the room.",
+    tag: "EconSec Bench",
   },
   {
     title: "Evidence in the open",

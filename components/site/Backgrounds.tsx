@@ -8,7 +8,7 @@ export default function Backgrounds() {
       <figcaption className="logos-cap">
         <span className="meta">The founding team worked and studied at</span>
         <span className="meta logos-key">
-          <i aria-hidden /> Research partner or affiliation
+          * Research partner or affiliation
         </span>
       </figcaption>
       <ul className="logos-row">
