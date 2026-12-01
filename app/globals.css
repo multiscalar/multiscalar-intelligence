@@ -28,15 +28,22 @@
 html,
 body {
   margin: 0;
-  height: 100%;
   background: #000;
+}
+
+/* The landing is one fixed screen; the research blog pages scroll. */
+html:has(.stage),
+html:has(.stage) body {
+  height: 100%;
   overflow: hidden;
   overscroll-behavior: none;
 }
-
-body {
+body:has(.stage) {
   position: fixed;
   inset: 0;
+}
+
+body {
   color: var(--ink);
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
@@ -177,32 +184,28 @@ button {
 .corner {
   position: absolute;
   z-index: 7;
-  top: calc(var(--pad) * 0.75 + env(safe-area-inset-top, 0px));
-  right: calc(var(--pad) + env(safe-area-inset-right, 0px));
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 0;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  top: calc(var(--pad) * 0.75 - 4px + env(safe-area-inset-top, 0px));
+  right: calc(var(--pad) - 8px + env(safe-area-inset-right, 0px));
+}
+
+/* Social icons (the landing's corner and the research blog). */
+.socials {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
   color: var(--ink-soft);
-  text-decoration: none;
   transition: color 0.2s;
 }
-.corner:hover {
-  color: var(--ink);
-}
-.pip {
-  width: 7px;
-  height: 7px;
-  background: var(--orange);
-  animation: pip 2.4s ease-in-out infinite;
-}
-@keyframes pip {
-  50% {
-    opacity: 0.35;
-  }
+.socials a:hover {
+  color: var(--orange);
 }
 
 /* ---------- Dock (bottom right) ---------- */
@@ -528,9 +531,8 @@ button {
   .link {
     font-size: 14px;
   }
-  /* Contact lives in the menu; the logo gets the top bar to itself. */
   .corner {
-    display: none;
+    top: calc(var(--pad) - 4px + env(safe-area-inset-top, 0px));
   }
   .tag {
     letter-spacing: 0.12em;
@@ -566,7 +568,6 @@ button {
     filter: none;
     animation: none;
   }
-  .pip,
   .pt-track {
     animation: none;
   }

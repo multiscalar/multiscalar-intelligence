@@ -62,7 +62,7 @@ The proof: open science. Proofs, benchmarks and code are public, including resul
 - **Cleared for the site (11 Nov 2026):** research partners Oxford and Together AI; EconSec environments modelled on Shopify, Stripe, Ramp, Odoo and Xero (logos in `public/logos/`); the EconSec accounts-payable episode transcript.
 - **Not cleared, keep off the site:** the deck's training result (Gemma 4 31B 37.6% → 45.5% on the Seeded Bargaining Arena), revenue and contracts ("$600K closed", named customers and their logos), and the team slide.
 
-- Partner and affiliation logos in `public/logos/` (Oxford, Stanford, ARIA, Ethereum Foundation, Microsoft, IBM, ESA, Lyft). **Permission to show each one is still unconfirmed** before launch.
+- Partner and affiliation logos in `public/logos/` (Oxford, Stanford, ARIA, Ethereum Foundation, ESA, Lyft; Microsoft and Translated removed 1 Dec 2026). **Permission to show each one is still unconfirmed** before launch.
 - Benchmark results in `data/evals/` (auction, coffee, e-commerce, terms, treasury, vending, zero-sum and others), plus the index.
 - Research posts: agent-economy design report (ARIA Arena auction), Erdős problem papers with PDFs, TeX, prompts and verifiers in `public/results/`.
 - **Placeholders that must not be presented as real:** example index scores, release dates and costs (`lib/evals/examples.ts`); FAQ answers marked `// EXAMPLE`; legal entity details; social links. There are no testimonials or customer case studies, so do not invent any.

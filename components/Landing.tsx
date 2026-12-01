@@ -2,15 +2,17 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import PortField from "@/components/PortField";
+import Socials from "@/components/Socials";
 
 const EMAIL = "info@multiscalar.ai";
 
-type View = "home" | "company" | "research" | "contact";
-const VIEWS: View[] = ["home", "company", "research", "contact"];
-const MENU: { view: Exclude<View, "home">; label: string }[] = [
-  { view: "company", label: "Company" },
-  { view: "research", label: "Research" },
-  { view: "contact", label: "Contact" },
+type View = "home" | "company" | "contact";
+const VIEWS: View[] = ["home", "company", "contact"];
+// Company and Contact open as panels; the research blog is its own page.
+const MENU: { href: string; label: string; view?: Exclude<View, "home"> }[] = [
+  { href: "#company", label: "Company", view: "company" },
+  { href: "/research/", label: "Research blog" },
+  { href: "#contact", label: "Contact", view: "contact" },
 ];
 
 // Partner logos, in public/logos/. Heights balance wide
@@ -20,26 +22,8 @@ const LOGOS = [
   { name: "Stanford University", src: "/logos/stanford.svg", height: 17 },
   { name: "ARIA, Advanced Research and Invention Agency", src: "/logos/aria.png", height: 30 },
   { name: "Ethereum Foundation", src: "/logos/ethereum-foundation.svg", height: 32 },
-  { name: "Microsoft", src: "/logos/microsoft.svg", height: 19 },
   { name: "European Space Agency", src: "/logos/esa.svg", height: 22 },
   { name: "Lyft", src: "/logos/lyft.svg", height: 24 },
-  { name: "Translated", src: "/logos/translated.svg", height: 24 },
-];
-
-// The research agenda, shown in the Research panel.
-const AGENDA = [
-  {
-    title: "Economic security",
-    body: "Can an AI agent be trusted with money when someone is trying to take it? EconSec Bench sends attackers after agents running shops, payments and books.",
-  },
-  {
-    title: "Mechanisms for AI coordination",
-    body: "Markets, auctions and contracts were designed for people. We study the rules that keep them working when the participants are AI agents.",
-  },
-  {
-    title: "Adversarial robustness",
-    body: "Post-training that keeps a model capable and on the side of its owner when the other side is trying to manipulate it.",
-  },
 ];
 
 const viewFromHash = (hash: string): View => {
@@ -54,6 +38,11 @@ export default function Landing() {
   const headings = useRef<Partial<Record<View, HTMLElement | null>>>({});
 
   useEffect(() => {
+    // The research panel moved to its own page (1 Dec 2026).
+    if (window.location.hash === "#research") {
+      window.location.replace("/research/");
+      return;
+    }
     setView(viewFromHash(window.location.hash));
     // Back and forward buttons, and edited hashes.
     const sync = () => {
@@ -115,21 +104,18 @@ export default function Landing() {
         <img src="/brand/wordmark.svg" alt="Multiscalar Intelligence" width={9063} height={1854} />
       </a>
 
-      <a className="corner" href={`mailto:${EMAIL}`}>
-        <span className="pip" aria-hidden />
-        {EMAIL}
-      </a>
+      <Socials className="socials corner" />
 
       <div className="dock">
         <div {...panel("home")}>
           <nav aria-label="Main">
             <ul className="menu">
               {MENU.map((m) => (
-                <li key={m.view}>
+                <li key={m.href}>
                   <a
                     className="link"
-                    href={`#${m.view}`}
-                    onClick={(e) => { e.preventDefault(); go(m.view); }}
+                    href={m.href}
+                    onClick={m.view ? (e) => { e.preventDefault(); go(m.view!); } : undefined}
                   >
                     {m.label}
                   </a>
@@ -156,25 +142,6 @@ export default function Landing() {
           <p className="fine">
             Founded by researchers and engineers in AI, economics and security, from Oxford, the
             Ethereum Foundation, ESA and Lyft.
-          </p>
-          <div className="foot">{back}</div>
-        </section>
-
-        <section {...panel("research")} aria-labelledby="h-research">
-          <p className="eyebrow">Research</p>
-          <h2 id="h-research" ref={heading("research")} tabIndex={-1}>
-            How AI agents behave when money is on the line.
-          </h2>
-          <ol className="agenda">
-            {AGENDA.map((a) => (
-              <li key={a.title}>
-                <h3>{a.title}</h3>
-                <p>{a.body}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="fine">
-            Research partners include ESA, ARIA, the University of Oxford and Together AI.
           </p>
           <div className="foot">{back}</div>
         </section>

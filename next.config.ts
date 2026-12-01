@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
-// The site is a single landing page since 2026-11-12. Every section of the
-// previous site sends visitors home instead of to a 404.
+// The site is a landing page plus the research blog (/research/, since
+// 2026-12-01). Every other section of the previous site sends visitors home
+// instead of to a 404.
 const OLD_SECTIONS = [
   "evals",
   "open-science",
@@ -15,7 +16,6 @@ const OLD_SECTIONS = [
   "results",
   "about",
   "news",
-  "research",
   "careers",
   "evaluate",
 ];
