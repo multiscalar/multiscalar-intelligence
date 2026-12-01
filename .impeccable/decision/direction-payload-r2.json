@@ -1,0 +1,34 @@
+{
+  "title": "Defocus: your reference, in Multiscalar's palette",
+  "question": "Grainy, out-of-focus blocks on a light ground, in black and Multiscalar orange. Two layouts of the same world. Pick one.",
+  "options": [
+    {
+      "id": "defocus-b",
+      "kind": "grounded",
+      "label": "Defocus: into focus",
+      "lineage": "Your reference: soft-focus grain and defocused rounded blocks",
+      "thesis": "Blocks at many scales, from a soft orange blur down to one sharp black pixel: the page comes into focus as you go down in scale.",
+      "palette": ["#f4f4f2", "#ff5b1a", "#e04a0c", "#0b0b0b"],
+      "materials": ["film grain", "defocused rounded blocks", "uppercase Montserrat"],
+      "viewport": "A large uppercase headline bottom-left; orange blocks fill the right, halving in size and sharpening towards one crisp black block. On load and scroll they slowly pull into focus.",
+      "risk": "Soft gradients can drift into generic AI-gradient wallpaper unless the blocks keep their strict grid and the focus motion means something.",
+      "html": ".impeccable/mocks/decision/r2/b.html"
+    },
+    {
+      "id": "defocus-a",
+      "kind": "grounded",
+      "label": "Defocus: reference layout",
+      "lineage": "Your reference, close to its composition",
+      "thesis": "The reference's arrangement: a big defocused field with sharp light holes, the text block anchored bottom-right.",
+      "palette": ["#f4f4f2", "#ff5b1a", "#e04a0c", "#0b0b0b"],
+      "materials": ["film grain", "defocused field with crisp holes", "uppercase Montserrat"],
+      "viewport": "The orange field covers the upper-left two thirds; two sharp pale squares cut into it; headline, short copy and actions sit bottom-right.",
+      "risk": "A smaller headline and a text block in the corner make the message quieter; closer to a poster than a site.",
+      "html": ".impeccable/mocks/decision/r2/a.html"
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code", "toggle": false},
+  "canon": false,
+  "steer": true
+}

@@ -26,6 +26,26 @@ const LOGOS = [
   { name: "Translated", src: "/logos/translated.svg", height: 24 },
 ];
 
+// The research agenda, shown in the Research panel.
+const AGENDA = [
+  {
+    title: "Economic security",
+    body: "Can an AI agent be trusted with money when someone is trying to take it? EconSec Bench sends attackers after agents running shops, payments and books.",
+  },
+  {
+    title: "Mechanisms for AI coordination",
+    body: "Markets, auctions and contracts were designed for people. We study the rules that keep them working when the participants are AI agents.",
+  },
+  {
+    title: "Adversarial robustness",
+    body: "Post-training that keeps a model capable and on the side of its owner when the other side is trying to manipulate it.",
+  },
+  {
+    title: "Sovereign AI",
+    body: "Economic intelligence that institutions can own, inspect and run on their own terms, instead of renting it.",
+  },
+];
+
 const viewFromHash = (hash: string): View => {
   const v = hash.replace(/^#/, "") as View;
   return VIEWS.includes(v) ? v : "home";
@@ -122,15 +142,15 @@ export default function Landing() {
             </ul>
           </nav>
           <h1 className="title" ref={heading("home")} tabIndex={-1}>
-            Self-improving AI that runs businesses
+            Applied AI Lab for Economic Intelligence
           </h1>
-          <p className="tag">The applied AI lab for economic intelligence</p>
+          <p className="tag">Economic security · AI coordination · Sovereign AI</p>
         </div>
 
         <section {...panel("company")} aria-labelledby="h-company">
           <p className="eyebrow">Company</p>
           <h2 id="h-company" ref={heading("company")} tabIndex={-1}>
-            We turn how organizations operate into environments where AI trains itself.
+            AI is starting to make economic decisions. We make sure they hold up.
           </h2>
           <p className="lead">
             AI is moving from completing tasks to making economic decisions: pricing risk,
@@ -147,17 +167,18 @@ export default function Landing() {
         <section {...panel("research")} aria-labelledby="h-research">
           <p className="eyebrow">Research</p>
           <h2 id="h-research" ref={heading("research")} tabIndex={-1}>
-            Security is the bottleneck. We measure it.
+            Four questions for AI that handles money.
           </h2>
-          <p className="lead">
-            Enterprises can&rsquo;t deploy what they can&rsquo;t secure, and they can&rsquo;t
-            secure what they can&rsquo;t measure. EconSec Bench puts AI in adversarial economic
-            environments, where an attacker tries to exploit it.
-          </p>
+          <ol className="agenda">
+            {AGENDA.map((a) => (
+              <li key={a.title}>
+                <h3>{a.title}</h3>
+                <p>{a.body}</p>
+              </li>
+            ))}
+          </ol>
           <p className="fine">
-            Agents run shops, payments, spend, CRM and accounting systems modelled on real
-            platforms. Research partners include ESA, ARIA, the University of Oxford and Together
-            AI.
+            Research partners include ESA, ARIA, the University of Oxford and Together AI.
           </p>
           <div className="foot">{back}</div>
         </section>
