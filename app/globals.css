@@ -313,6 +313,25 @@ button {
   margin-left: 0.08em;
   background: var(--orange);
 }
+.agenda {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+.agenda h3 {
+  margin: 0 0 4px;
+  font-size: clamp(16px, 1.25vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.agenda p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
 .tag {
   margin: 16px 0 0;
   font-size: clamp(11px, 0.85vw, 13px);
@@ -346,6 +365,10 @@ button {
   font-size: clamp(15px, 1.1vw, 16.5px);
   line-height: 1.6;
   color: var(--ink-soft);
+}
+.lead strong {
+  color: var(--ink);
+  font-weight: 700;
 }
 .fine {
   margin: 14px 0 0;

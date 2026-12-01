@@ -13,9 +13,9 @@ const montserrat = localFont({
 });
 
 const SITE_URL = "https://multiscalar.ai";
-const TITLE = "Multiscalar Intelligence | Self-improving AI that runs businesses";
+const TITLE = "Multiscalar Intelligence | Applied AI Lab for Economic Intelligence";
 const DESCRIPTION =
-  "The applied AI lab for economic intelligence. We turn how organizations operate into environments where AI trains itself.";
+  "Multiscalar is an applied AI lab for economic intelligence: economic security, mechanisms for AI coordination, post-training for adversarial robustness, and sovereign AI.";
 
 // Vercel previews stay out of search results.
 const INDEXABLE = process.env.VERCEL_ENV === "production";

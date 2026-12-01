@@ -10,3 +10,10 @@ next-env.d.ts
 .vercel
 .env*
 *.tsbuildinfo
+
+# Impeccable scratch (decision pages, mocks, review captures)
+.impeccable/decision/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
