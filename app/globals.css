@@ -384,11 +384,6 @@ button {
   line-height: 1.6;
   color: var(--ink-soft);
 }
-.lead.sovereign {
-  margin-top: 14px;
-  padding-left: 14px;
-  border-left: 2px solid var(--orange);
-}
 .lead strong {
   color: var(--ink);
   font-weight: 700;

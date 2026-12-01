@@ -149,15 +149,9 @@ export default function Landing() {
             AI is starting to make economic decisions. We make sure they hold up.
           </h2>
           <p className="lead">
-            AI is moving from completing tasks to making economic decisions: pricing risk,
-            contracting across supply chains, allocating capital, negotiating deals. The next
-            advantage is not who uses AI, but whose AI makes better decisions.
-          </p>
-          <p className="lead sovereign">
-            <strong>Sovereign by design.</strong> When AI makes those decisions, whoever owns the
-            model owns the judgement. We build economic intelligence that companies and
-            institutions can own, inspect and run on their own terms, instead of renting it from
-            someone else.
+            Pricing risk, negotiating deals, allocating capital: whoever owns the model owns the
+            judgement. <strong>We build sovereign economic intelligence</strong> that companies
+            and institutions own and run on their own terms.
           </p>
           <p className="fine">
             Founded by researchers and engineers in AI, economics and security, from Oxford, the
