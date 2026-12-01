@@ -45,7 +45,7 @@
   text-transform: uppercase;
   text-wrap: balance;
   max-width: 12em;
-  margin-top: clamp(8rem, 18vw, 14rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
 }
 .post-dek {
   font-size: var(--lede);

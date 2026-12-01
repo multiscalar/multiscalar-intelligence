@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import Flow from "@/components/fx/Flow";
 import Arrow from "@/components/site/Arrow";
 import { formatDate, getPost, neighbours, posts } from "@/lib/posts";
 
@@ -35,9 +34,6 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   return (
     <article className="post">
       <header className="post-head">
-        <div className="post-cover">
-          <Flow variant={meta.cover} />
-        </div>
         <div className="wrap post-head-inner">
           <div className="post-meta">
             <Link className="link" href="/research/">

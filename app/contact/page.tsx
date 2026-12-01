@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import ShaderField from "@/components/fx/ShaderField";
 import Arrow from "@/components/site/Arrow";
 import { SITE, mailto } from "@/lib/site";
 
@@ -12,9 +11,6 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <section className="contact has-flow" aria-labelledby="contact-title">
-      <div className="contact-art">
-        <ShaderField variant="ribbon" />
-      </div>
       <div className="wrap contact-inner">
         <h1 id="contact-title" className="display">
           Talk to us

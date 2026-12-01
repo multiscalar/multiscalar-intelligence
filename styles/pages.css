@@ -206,11 +206,9 @@
 
 .contact {
   position: relative;
-  min-height: 100svh;
+  min-height: 72svh;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
-  margin-bottom: calc(-1 * var(--space));
 }
 .contact-art {
   position: absolute;
@@ -371,15 +369,14 @@
   max-width: 26em;
 }
 .panels {
-  --cycle: 12s;
+  --cycle: 16s;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(12px, 1.6vw, 20px);
 }
 .panel {
   position: relative;
-  min-height: clamp(380px, 38vw, 520px);
   border-radius: var(--radius);
   border: 1px solid var(--line);
   overflow: hidden;
@@ -394,7 +391,7 @@
     animation:
       flow-drift 32s ease-in-out infinite alternate,
       panel-focus var(--cycle) ease-in-out infinite;
-    animation-delay: 0s, calc(var(--i) * var(--cycle) / 3);
+    animation-delay: 0s, calc(var(--i) * var(--cycle) / 4);
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -419,15 +416,13 @@
 .panel-inner {
   position: relative;
   z-index: 2;
-  margin-top: auto;
-  min-height: 13.5em;
   align-content: start;
   padding: clamp(22px, 2.4vw, 32px);
   display: grid;
   gap: 12px;
 }
 .panel-title {
-  font-size: clamp(2rem, 3.6vw, 3.4rem);
+  font-size: clamp(1.8rem, 2.6vw, 2.6rem);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: -0.03em;
@@ -439,13 +434,16 @@
   line-height: 1.5;
   max-width: 26em;
 }
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
+  .panels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 640px) {
   .panels {
     grid-template-columns: 1fr;
   }
-  .panel {
-    min-height: 320px;
-  }
+
 }
 
 .company-cta {

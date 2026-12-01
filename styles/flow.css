@@ -52,3 +52,45 @@
 .has-flow:hover .flow-art {
   scale: 1.04;
 }
+
+/* Cards: the art is a contained image at the top, the text sits on plain
+   ground below it. Lighter than full-bleed art. */
+.pcard,
+.panel {
+  padding: 0;
+  background: var(--ground);
+}
+.pcard > .flow,
+.panel > .flow {
+  position: relative;
+  inset: auto;
+  flex: none;
+  height: clamp(180px, 16vw, 240px);
+  border-bottom: 1px solid var(--line);
+}
+.pcard.feature > .flow {
+  height: clamp(200px, 20vw, 300px);
+}
+.pcard::after,
+.panel::after {
+  display: none;
+}
+.pcard-bot,
+.panel-inner {
+  margin-top: 0;
+  padding: clamp(20px, 2vw, 28px);
+}
+.pcard {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.panel {
+  min-height: 0;
+  flex-direction: column;
+}
+.pcard-draft {
+  top: 14px;
+  right: 14px;
+  background: var(--ground);
+}

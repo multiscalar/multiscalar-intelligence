@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ShaderField from "@/components/fx/ShaderField";
+import PageHead from "@/components/site/PageHead";
 import PostCard from "@/components/site/PostCard";
 import Arrow from "@/components/site/Arrow";
 import { LINES } from "@/data/research";
@@ -18,18 +18,10 @@ export default function Research() {
   const [first, second, ...rest] = posts;
   return (
     <>
-      <section className="ihero" aria-labelledby="research-title">
-        <ShaderField variant="threads" />
-        <div className="wrap ihero-inner">
-          <h1 id="research-title" className="display">
-            Research
-          </h1>
-          <p className="lede">
-            How AI agents behave when money is on the line. Three lines of work: economic security, mechanisms for AI
-            coordination, and adversarial robustness.
-          </p>
-        </div>
-      </section>
+      <PageHead
+        title="Research"
+        lede="How AI agents behave when money is on the line. Three lines of work: economic security, mechanisms for AI coordination, and adversarial robustness."
+      />
 
       <section className="wrap" aria-label="Latest">
         <div className="pgrid">

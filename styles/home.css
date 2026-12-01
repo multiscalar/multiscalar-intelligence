@@ -365,7 +365,6 @@
 }
 .pcard {
   position: relative;
-  min-height: clamp(420px, 44vw, 620px);
   border-radius: var(--radius);
   overflow: hidden;
   padding: clamp(22px, 2.2vw, 30px);
@@ -395,7 +394,6 @@
 .pcard-bot {
   position: relative;
   z-index: 3;
-  margin-top: auto;
   display: grid;
   gap: 12px;
   justify-items: start;

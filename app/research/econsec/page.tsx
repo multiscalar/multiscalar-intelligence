@@ -27,7 +27,6 @@ export default function EconSec() {
   return (
     <>
       <PageHead
-        art="ribbon"
         title={
           <>
             EconSec

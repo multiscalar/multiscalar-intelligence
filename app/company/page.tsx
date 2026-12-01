@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHead from "@/components/site/PageHead";
-import ShaderField from "@/components/fx/ShaderField";
 import Flow, { type FlowVariant } from "@/components/fx/Flow";
 import Arrow from "@/components/site/Arrow";
 import Backgrounds from "@/components/site/Backgrounds";
@@ -25,6 +24,11 @@ const LOOP: { title: string; body: string; art: FlowVariant }[] = [
     art: "fields",
   },
   {
+    title: "Deploy",
+    body: "Agents that hold up go to work inside real organisations, with spend limits and sign-off on every action, and every decision logged.",
+    art: "vertical",
+  },
+  {
     title: "Improve",
     body: "The same environments become training grounds, where models learn from the economic outcome of their decisions.",
     art: "ribbon",
@@ -35,7 +39,6 @@ export default function Company() {
   return (
     <>
       <PageHead
-        art="bloom"
         title={
           <>
             Economic
@@ -48,22 +51,13 @@ export default function Company() {
         lede={`Whoever owns the model owns the judgement. Multiscalar builds sovereign economic intelligence that companies and institutions own, inspect and run on their own terms.`}
       />
 
-      <section className="band" aria-labelledby="band-title">
-        <ShaderField variant="threads" />
-        <div className="wrap band-inner">
-          <h2 id="band-title" className="band-text">
-            From a single payment to a whole market: one economy, seen at every scale.
-          </h2>
-        </div>
-      </section>
-
       <section className="section wrap" aria-labelledby="loop-title">
         <div className="shead">
           <h2 id="loop-title" className="h2" data-focus>
             How the lab works
           </h2>
           <p className="body loop-note" data-focus>
-            One loop, run again and again. Each turn makes the environments harder and the agents better.
+            One loop, run again and again. What we learn in deployment makes the next environment harder and the next agent better.
           </p>
         </div>
         <ol className="panels">
