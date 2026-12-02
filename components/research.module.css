@@ -136,8 +136,9 @@ a:hover .plate img {
   padding-bottom: 1px;
 }
 
-.leadPlate:hover .leadTitle,
-.card:hover .cardTitle {
+/* A title underlines only under the pointer; the whole post stays a link. */
+.leadTitle:hover,
+.cardTitle:hover {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
