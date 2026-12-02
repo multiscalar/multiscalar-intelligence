@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Exports a drawing as SVG markup, for use on the site: open
+     export.html?draw=cheque and copy the text, or dump it with headless
+     Chrome (see README). The scale note is left out: pages set it beside
+     the drawing. -->
+<body>
+<script>window.SCALE_IN_DRAWING = false;</script>
+<script src="plans.js"></script>
+<script src="articles.js"></script>
+<script>
+const name = new URLSearchParams(location.search).get("draw");
+const s = window[name] ? window[name]() : eval(name)();
+s.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+s.querySelectorAll("text").forEach((t) => t.setAttribute("font-family", "Archivo, Helvetica Neue, Arial, sans-serif"));
+const pre = document.createElement("pre");
+pre.id = "out";
+pre.textContent = s.outerHTML;
+document.body.appendChild(pre);
+</script>
+</body>

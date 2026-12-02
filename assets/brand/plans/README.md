@@ -98,6 +98,17 @@ The card terminal's size is typical of the class, not a standard.
 4. Add it to `board.html` and check it beside the others: same line weights,
    one orange part, nothing more.
 
+## Post headers
+
+A research post leads with a wide drawing, 960 × 480 (2:1), made in
+`articles.js` with the same helpers: a cheque at 1:1, a colocation hall at
+1:100, a lock and key at 2:1. To use one on the site, export its markup with
+`export.html?draw=<name>` (the scale note is left out; the page sets it in the
+caption), then save it beside the post, as in
+`app/research/(posts)/trusted-with-money/cheque.ts`. The post's square cover
+for the research index is the same markup with its viewBox cropped to the
+drawing.
+
 ## Where they go
 
 Section illustrations, research covers, product pages, social cards. In a

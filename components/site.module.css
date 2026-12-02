@@ -27,10 +27,22 @@
   margin: 0 auto;
 }
 
+/* Wider than the frame: it becomes a ruled column, its side rules running the
+   full height of the window, and the header rule runs edge to edge. */
 @media (min-width: 1601px) {
+  .page {
+    overflow-x: clip;
+  }
+
   .frame {
+    min-height: 100vh;
+    min-height: 100dvh;
     border-left: 1px solid var(--line);
     border-right: 1px solid var(--line);
+  }
+
+  .bar {
+    border-image: linear-gradient(var(--line), var(--line)) 0 0 1 0 / 0 0 1px 0 / 0 100vw;
   }
 }
 

@@ -1,0 +1,345 @@
+/* The research post: header, lead drawing, text in the right column with
+   headings and notes in the left, figures that run the full width. Tokens
+   (--ink, --line, --inset…) come from site.module.css .page. */
+
+/* ---------- Header ---------- */
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px var(--inset);
+  padding: calc(var(--inset) * 2) var(--inset) calc(var(--inset) * 1.5);
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin: 0;
+  max-width: 12em;
+  font-size: clamp(38px, 3.9vw, 64px);
+  line-height: 1.02;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 20px 0 0;
+  max-width: 30em;
+  font-size: 19px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- Drawings ---------- */
+
+.leadFigure {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.drawing svg {
+  display: block;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.drawing text,
+.stage text {
+  font-family: inherit;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px var(--inset);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page's one moment: the lead cheque is signed as it opens. */
+.drawing :global(.signature) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sign 1.6s cubic-bezier(0.55, 0.1, 0.35, 1) 0.5s forwards;
+}
+
+@keyframes sign {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Text ---------- */
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: var(--inset);
+  padding: calc(var(--inset) * 2) var(--inset) calc(var(--inset) * 3);
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.body > * {
+  grid-column: 2;
+  max-width: 34em;
+  margin: 0 0 1.1em;
+}
+
+/* Section headings sit in the left column, level with their first paragraph. */
+.body > h2 {
+  grid-column: 1;
+  max-width: 14em;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.body > h2,
+.body > h2 + * {
+  margin-top: 2.4em;
+}
+
+.body a {
+  border-bottom: 1px solid currentColor;
+}
+
+.body a:hover {
+  color: var(--ink-soft);
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.2em;
+}
+
+.body sup {
+  line-height: 0;
+}
+
+.body sup a {
+  border: 0;
+  padding: 0 2px;
+  color: var(--ink-soft);
+}
+
+/* Margin notes: left column, set against the text. */
+.body > .note {
+  grid-column: 1;
+  justify-self: end;
+  max-width: 20em;
+  padding-top: 0.25em;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Footnotes, from Markdown's [^1]. */
+.body > :global(.footnotes) {
+  margin-top: 2.4em;
+  padding-top: 1.2em;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.body :global(.footnotes) ol {
+  margin: 0;
+}
+
+.body :global(.footnotes) a {
+  border: 0;
+}
+
+.body :global(.sr-only) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Full-width figures ---------- */
+
+.body > .wide {
+  grid-column: 1 / -1;
+  max-width: none;
+  margin: 2.4em calc(var(--inset) * -1);
+}
+
+/* ---------- Scrolly: the figure holds still, the steps scroll ---------- */
+
+.scrolly {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-right: 1px solid var(--line);
+}
+
+.stage svg {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+}
+
+.stage .caption {
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--inset) 20vh;
+}
+
+.step {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  max-width: 30em;
+  color: #a3a9a6;
+  transition: color 0.3s ease;
+}
+
+.step:first-child {
+  min-height: 70vh;
+}
+
+.step[data-active] {
+  color: var(--ink);
+}
+
+.step p {
+  margin: 0;
+}
+
+/* ---------- Next post ---------- */
+
+.next {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px var(--inset);
+  padding: var(--inset) var(--inset) calc(var(--inset) * 2);
+  border-top: 1px solid var(--line);
+}
+
+.nextLabel {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.next a {
+  display: grid;
+  gap: 8px;
+}
+
+.nextKind {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.nextTitle {
+  max-width: 14em;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.05;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.next a:hover .nextTitle {
+  color: var(--ink-soft);
+}
+
+/* ---------- Narrow screens: one column ---------- */
+
+@media (max-width: 900px) {
+  .head,
+  .body,
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body > *,
+  .body > h2,
+  .body > .note {
+    grid-column: 1;
+  }
+
+  .body > h2 + * {
+    margin-top: 0;
+  }
+
+  .body > .note {
+    justify-self: start;
+    padding: 0 0 0 12px;
+    border-left: 1px solid var(--line);
+  }
+
+  .scrolly {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    z-index: 1;
+    height: auto;
+    background: var(--paper);
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stage svg {
+    max-height: 40vh;
+  }
+
+  .step {
+    min-height: 60vh;
+    align-items: flex-end;
+    padding-bottom: 22vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawing :global(.signature) {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .step {
+    transition: none;
+  }
+}

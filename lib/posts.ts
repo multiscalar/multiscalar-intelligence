@@ -1,7 +1,7 @@
 // PLACEHOLDER research posts, newest first: titles, copy, dates and links
 // stand in for the real posts. The research page and the Research menu both
 // read from here, so they always match. Every `href` is "#" until the post
-// pages exist.
+// pages exist; a post with a page links to it.
 export type Post = {
   slug: string;
   title: string;
@@ -21,7 +21,8 @@ export const POSTS: Post[] = [
     copy: "What happened when we gave agents real budgets, and where they failed.",
     date: "2027-01-12",
     kind: "Post",
-    href: "#",
+    href: "/research/trusted-with-money/",
+    cover: "/research/trusted-with-money/cover.svg",
   },
   {
     slug: "own-your-models",
