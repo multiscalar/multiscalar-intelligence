@@ -45,8 +45,10 @@ const CLOSE_DELAY = 160;
 
 export default function ResearchMenu() {
   const [open, setOpen] = useState(false);
-  const current = usePathname()?.startsWith("/research") ?? false;
-  const trigger = useRef<HTMLButtonElement>(null);
+  const pathname = usePathname() ?? "";
+  const current = pathname.startsWith("/research");
+  const trigger = useRef<HTMLAnchorElement>(null);
+  const pointer = useRef("mouse"); // the kind of pointer behind the last press
   const panel = useRef<HTMLDivElement>(null);
   const closeTimer = useRef(0);
   const id = useId();
@@ -58,6 +60,23 @@ export default function ResearchMenu() {
   const hideSoon = () => {
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setOpen(false), CLOSE_DELAY);
+  };
+
+  // A new page closes the panel.
+  useEffect(() => setOpen(false), [pathname]);
+
+  // "Research" is a link to the research page and the panel's trigger. With a
+  // mouse, pointing opens the panel and clicking goes to the page. On touch,
+  // the first tap opens the panel and a second goes to the page. From the
+  // keyboard, focusing it opens the panel and Enter goes to the page.
+  const onClick = (e: React.MouseEvent) => {
+    if (pointer.current !== "mouse" && !open) {
+      e.preventDefault();
+      show();
+    }
+  };
+  const onFocus = (e: React.FocusEvent<HTMLAnchorElement>) => {
+    if (e.currentTarget.matches(":focus-visible")) show();
   };
 
   useEffect(() => {
@@ -89,20 +108,22 @@ export default function ResearchMenu() {
 
   return (
     <>
-      <button
+      <Link
         ref={trigger}
-        type="button"
+        href="/research/"
         className={styles.trigger}
         data-current={current || undefined}
         aria-expanded={open}
         aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
+        onClick={onClick}
+        onFocus={onFocus}
+        onPointerDown={(e) => (pointer.current = e.pointerType)}
         onPointerEnter={(e) => e.pointerType === "mouse" && show()}
         onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
         onBlur={onBlur}
       >
         Research
-      </button>
+      </Link>
 
       <div
         ref={panel}
