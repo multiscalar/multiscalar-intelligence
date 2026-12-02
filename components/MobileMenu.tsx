@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Mark from "@/components/Mark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FEATURED, GITHUB, GROUPS } from "@/components/ResearchMenu";
@@ -101,6 +102,7 @@ export default function MobileMenu() {
       >
         <div className={styles.top}>
           <Link className={styles.brand} href="/" tabIndex={tab} onClick={go}>
+            <Mark className={styles.mark} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
           </Link>

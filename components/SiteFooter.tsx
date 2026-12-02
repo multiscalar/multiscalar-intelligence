@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Mark from "@/components/Mark";
 import { EMAIL } from "@/lib/site";
 import styles from "./site.module.css";
 
@@ -63,8 +64,9 @@ export default function SiteFooter() {
         <div className={styles.footerMain}>
           <div className={styles.footerLab}>
             <Link className={styles.brand} href="/">
+              <Mark className={styles.mark} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
+            <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
             </Link>
             <p>The applied AI lab for economic intelligence.</p>
           </div>

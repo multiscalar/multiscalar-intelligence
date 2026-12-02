@@ -65,8 +65,17 @@
 }
 
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 10px;
   line-height: 0;
+}
+
+.mark {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
 }
 
 .brand img {

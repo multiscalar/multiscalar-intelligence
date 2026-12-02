@@ -147,7 +147,9 @@
 
 /* The wordmark: Montserrat, drawn as outlines. */
 .brand {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   line-height: 0;
 }
 
@@ -155,6 +157,14 @@
   display: block;
   width: 232px;
   height: auto;
+}
+
+/* The mark (Mark.tsx) before the name. */
+.mark {
+  display: block;
+  flex: none;
+  width: 22px;
+  height: 22px;
 }
 
 .nav {
@@ -668,8 +678,17 @@
     --bar-h: 56px;
   }
 
+  .brand {
+    gap: 10px;
+  }
+
   .brand img {
     width: 180px;
+  }
+
+  .mark {
+    width: 18px;
+    height: 18px;
   }
 
   .hero {
