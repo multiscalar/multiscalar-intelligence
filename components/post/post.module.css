@@ -32,7 +32,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 36px;
+  margin-bottom: 24px;
   font-size: 15px;
   color: var(--ink-soft);
   transition: color 0.15s ease;
@@ -60,7 +60,7 @@
 }
 
 .meta {
-  margin: 0 0 20px;
+  margin: 18px 0 0;
   display: flex;
   gap: 16px;
   font-size: 15px;
@@ -79,7 +79,7 @@
 }
 
 .lead {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
   font-size: 20px;
   line-height: 1.45;
   color: var(--ink-soft);
