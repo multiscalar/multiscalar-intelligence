@@ -1,0 +1,54 @@
+/* The zoom (Zoom.tsx): the drawing fills its parent, the caption runs along
+   the bottom. The drawing's pens are set in engine.ts. */
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.world {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.world[data-ready] {
+  opacity: 1;
+}
+
+.caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px var(--inset, 24px);
+  border-top: 1px solid var(--line, #dad8cf);
+  font-size: 14px;
+  color: var(--ink-soft, #57554f);
+  font-variant-numeric: tabular-nums;
+}
+
+.measure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* The scale bar: its length is the distance in its label, on screen. */
+.scaleBar {
+  height: 5px;
+  border: 1px solid var(--ink, #141413);
+  border-top: 0;
+}
+
+.ratio {
+  min-width: 6.5em;
+  text-align: right;
+  color: var(--ink, #141413);
+}

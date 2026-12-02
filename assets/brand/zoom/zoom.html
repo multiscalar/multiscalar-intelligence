@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom, label to port</title>
+<!-- The zoom from a shipping label out to a port, on its own: open this file
+     in a browser. The code is the site's (components/zoom/), built into
+     zoom.js by build.mjs. -->
+<style>
+  :root { --paper: #f6f6f4; --ink: #141413; --soft: #57554f; --line: #dad8cf; }
+  html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink);
+    font: 14px "Space Grotesk", "Helvetica Neue", Arial, sans-serif; }
+  figure { margin: 0; height: 100%; display: flex; flex-direction: column; }
+  .world { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+  figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 14px 32px; border-top: 1px solid var(--line); color: var(--soft);
+    font-variant-numeric: tabular-nums; }
+  .measure { display: flex; align-items: center; gap: 10px; }
+  .bar { height: 5px; border: 1px solid var(--ink); border-top: 0; }
+  .ratio { min-width: 6.5em; text-align: right; color: var(--ink); }
+</style>
+<figure>
+  <div class="world" id="world"></div>
+  <figcaption>
+    <span id="name"></span>
+    <span class="measure"><span class="bar" id="bar"></span><span id="barLabel"></span><span class="ratio" id="scale"></span></span>
+  </figcaption>
+</figure>
+<script src="zoom.js"></script>
+<script>
+  const $ = (id) => document.getElementById(id);
+  window.mountZoom($("world"), { name: $("name"), bar: $("bar"), barLabel: $("barLabel"), scale: $("scale") });
+</script>

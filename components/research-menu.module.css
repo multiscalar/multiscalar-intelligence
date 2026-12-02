@@ -30,7 +30,7 @@
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   font-size: 15px;
-  --placeholder: #e4e6e2;
+  --placeholder: #e8e6df;
   visibility: hidden;
   clip-path: inset(0 0 100% 0);
   transition:

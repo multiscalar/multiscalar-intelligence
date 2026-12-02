@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ANNOUNCEMENT, ANNOUNCEMENT_KEY } from "@/lib/announcement";
 import FontTrial from "@/components/FontTrial";
 import "./globals.css";
 
@@ -13,6 +14,17 @@ const archivo = localFont({
   variable: "--font-archivo",
   fallback: ["system-ui", "sans-serif"],
   declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+
+// Space Grotesk (SIL Open Font License), self-hosted: the site's typeface.
+// Archivo stays loaded so the font switcher (components/FontTrial.tsx) can
+// still compare it in development.
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk-latin.woff2",
+  weight: "300 700",
+  display: "swap",
+  variable: "--font-space-grotesk",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 // Montserrat, used by the previous dark landing page (components/Landing.tsx).
@@ -51,14 +63,27 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1f2ef",
+  themeColor: "#f6f6f4",
   colorScheme: "light",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${montserrat.variable}`}>
+    // The script marks a closed announcement before the first paint, so the bar
+    // never flashes in; the mark lands before hydration, hence the warning off.
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${archivo.variable} ${montserrat.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem(${JSON.stringify(ANNOUNCEMENT_KEY)})===${JSON.stringify(ANNOUNCEMENT.id)})document.documentElement.dataset.annClosed=""}catch(e){}`,
+          }}
+        />
+      </head>
       {/* Browser extensions add attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
         {children}

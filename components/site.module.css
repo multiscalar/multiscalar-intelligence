@@ -2,25 +2,26 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: the hero, then the partners. The hero is the copy beside a square,
-   the port drawn as a quadtree (QuadField); the square is half the frame, or
-   less when the window is short. The partners sit in rows of five ruled
-   cells. */
+   Home: the hero, then the partners. The hero is two halves, the copy and a
+   gray placeholder for the drawing, as tall as the window less both rows of
+   partners. The partners sit in rows of five ruled cells. */
 
 .page {
-  --paper: #f1f2ef; /* stone: a cool off-white, never cream */
-  --line: #d8dbd7;
-  --ink: #141716;
-  --ink-soft: #545b58;
+  --paper: var(--bg, #f6f6f4); /* --bg: the dev background switcher (FontTrial) */
+  --line: #dad8cf;
+  --ink: var(--ink-pick, #141413); /* --ink-pick: the dev ink switcher (FontTrial) */
+  --ink-soft: #57554f;
   --accent: #ff5b1a;
   --inset: clamp(24px, 3vw, 48px);
   --bar-h: 64px;
+  --logo-h: clamp(60px, 8.5vh, 88px); /* one row of partners */
+  --ann-h: 36px; /* the announcement bar; 0 once closed */
 
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .frame {
@@ -57,6 +58,73 @@
   outline-offset: 3px;
 }
 
+/* ---------- Announcement ---------- */
+
+/* An ink bar above the header, running edge to edge however wide the window. */
+.announcement {
+  position: relative;
+  height: var(--ann-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--inset) + 28px);
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+
+:global(html[data-ann-closed]) .page {
+  --ann-h: 0px;
+}
+
+:global(html[data-ann-closed]) .announcement {
+  display: none;
+}
+
+.announcement p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.announcement a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px;
+}
+
+.announcement a:hover {
+  color: #cfcdc6;
+}
+
+.annShort {
+  display: none;
+}
+
+.annClose {
+  all: unset;
+  position: absolute;
+  right: calc(var(--inset) - 6px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 6px;
+  line-height: 0;
+  cursor: pointer;
+  color: #cfcdc6;
+}
+
+.annClose:hover {
+  color: #fff;
+}
+
+.annClose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
 /* ---------- Header ---------- */
 
 .bar {
@@ -71,10 +139,14 @@
   border-bottom: 1px solid var(--line);
 }
 
-.brand img {
-  display: block;
-  width: 232px;
-  height: auto;
+/* The wordmark: Space Grotesk in wide-tracked capitals. */
+.brand {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .nav {
@@ -112,19 +184,19 @@
   height: 17px;
 }
 
-/* ---------- Hero: copy beside a square ---------- */
+/* ---------- Hero: two halves ---------- */
 
-/* The drawing is a square half the frame wide, unless that would run past the
-   bottom of the window (a 13" laptop): then the square shrinks to the
-   window's height below the header, and the copy takes the width it frees. */
+/* Two halves, as tall as the window less the announcement, the header and
+   both rows of partners, so the partners sit above the fold. */
 .hero {
-  --square: min(50%, max(420px, calc(100svh - var(--bar-h) - 1px)));
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--square);
+  grid-template-columns: 1fr 1fr;
+  height: clamp(440px, calc(100svh - var(--ann-h) - var(--bar-h) - 2 * var(--logo-h) - 3px), 820px);
   border-bottom: 1px solid var(--line);
 }
 
 .copy {
+  min-width: 0;
   padding: var(--inset);
   display: flex;
   flex-direction: column;
@@ -136,14 +208,44 @@
 
 .copy h1 {
   margin: 0;
-  /* Sized so "economic intelligence" holds one line across the column: two
-     lines, not three. */
-  font-size: clamp(38px, 3.9vw, 64px);
+  /* Sized so "economic intelligence" holds one line across the column (two
+     lines, not three), and by height so short screens shrink it too. */
+  font-size: clamp(36px, min(3.9vw, 7.4vh), 64px);
   line-height: 0.98;
   font-weight: 500;
   font-stretch: 112%;
   letter-spacing: -0.035em;
   text-wrap: balance;
+}
+
+/* Above the title, what's new: a ruled cell like the rest of the page,
+   square, with no fill; the rule darkens to ink on hover. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -4px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.2;
+  transition: border-color 0.2s ease;
+}
+
+.tag:hover,
+.tag:focus-visible {
+  border-color: var(--ink);
+}
+
+/* The arrow, drawn at the rule's weight, steps forward on hover. */
+.tag svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.tag:hover svg,
+.tag:focus-visible svg {
+  transform: translateX(2px);
 }
 
 .lead {
@@ -256,8 +358,14 @@
 
 .port {
   position: relative;
-  aspect-ratio: 1;
-  cursor: crosshair;
+  min-width: 0;
+}
+
+/* Holds the place of the hero's drawing until there is one. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: #e9e9e5;
 }
 
 .field {
@@ -285,10 +393,11 @@
 }
 
 .logos li {
-  aspect-ratio: 5 / 2;
+  position: relative;
+  height: var(--logo-h);
   display: grid;
   place-items: center;
-  padding: 0 14%;
+  padding: 0 9%;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -312,6 +421,93 @@
   opacity: 0.8;
 }
 
+/* ---------- Partner quotes (LogoQuote) ---------- */
+
+/* The wrapper takes no room: its + and panel are placed against the cell. */
+.quoteWrap {
+  display: contents;
+}
+
+/* A + in the cell's corner marks a quote. Hovering the cell, or opening the +,
+   shows it in a ruled panel just above the cell, two cells wide. */
+.more {
+  all: unset;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  color: var(--ink-soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.more svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.quote {
+  position: absolute;
+  z-index: 5;
+  left: -1px;
+  bottom: calc(100% - 1px);
+  width: calc(200% + 1px);
+  display: grid;
+  gap: 14px;
+  padding: 22px 24px 20px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  text-align: left;
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 4px;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease,
+    visibility 0s 0.15s;
+}
+
+/* The last column opens leftwards, so the panel stays on the page. */
+.logos li:nth-child(5n) .quote {
+  left: auto;
+  right: -1px;
+}
+
+.logos li:hover .quote,
+.quoteWrap[data-open] .quote,
+.quoteWrap:has(.more:focus-visible) .quote {
+  visibility: visible;
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.15s ease,
+    translate 0.15s ease;
+}
+
+.logos li:hover .more svg,
+.quoteWrap[data-open] .more svg {
+  transform: rotate(45deg);
+}
+
+.quoteText {
+  font-size: 17px;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.quoteBy {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
 /* ---------- Narrower screens: copy above, drawing below ---------- */
 
 @media (max-width: 900px) {
@@ -319,19 +515,24 @@
     --bar-h: 56px;
   }
 
-  .brand img {
-    width: 180px;
+  .brand {
+    font-size: 11px;
+    letter-spacing: 0.14em;
   }
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    height: auto;
   }
 
   .copy {
-    aspect-ratio: auto;
     padding-top: calc(var(--inset) * 2);
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .port {
+    aspect-ratio: 1;
   }
 
   .logos {
@@ -346,6 +547,16 @@
     border-right: 0;
   }
 
+  .logos li:nth-child(5n) .quote {
+    left: -1px;
+    right: auto;
+  }
+
+  .logos li:nth-child(2n) .quote {
+    left: auto;
+    right: -1px;
+  }
+
   /* Two across: drop empty cells that would only add a blank row. */
   .logos li.empty {
     display: none;
@@ -356,14 +567,24 @@
   }
 }
 
-/* Phones keep only the two icons. */
+/* Phones: the nav folds into the menu (MobileMenu). */
 @media (max-width: 560px) {
-  .nav > a {
+  .annLong {
+    display: none;
+  }
+
+  .annShort {
+    display: inline;
+  }
+
+  .nav {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .quote,
+  .more svg,
   .field,
   .button::before,
   .button::after,

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { POSTS, formatDate } from "@/lib/posts";
@@ -9,17 +10,17 @@ import styles from "./research-menu.module.css";
 // come from lib/posts.ts (placeholders for now). The repo names are
 // PLACEHOLDERS for real repositories (they all point at the GitHub org), and
 // the gray squares hold the place of cover images.
-const [latest, ...older] = POSTS;
-const FEATURED = { ...latest, date: formatDate(latest.date) };
+export const [latest, ...older] = POSTS;
+export const FEATURED = { ...latest, date: formatDate(latest.date) };
 
-type Group = {
+export type Group = {
   label: string;
   items: { title: string; copy: string; href: string }[];
   more: { label: string; href: string };
   repos?: boolean; // GitHub links: open in a new tab, marked with the GitHub glyph
 };
 
-const GROUPS: Group[] = [
+export const GROUPS: Group[] = [
   {
     label: "Research",
     items: older.slice(0, 3),
@@ -37,7 +38,7 @@ const GROUPS: Group[] = [
   },
 ];
 
-const GITHUB =
+export const GITHUB =
   "M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3";
 
 const CLOSE_DELAY = 160;
@@ -112,12 +113,12 @@ export default function ResearchMenu() {
         onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
         onBlur={onBlur}
       >
-        <a className={styles.featured} href={FEATURED.href} tabIndex={open ? 0 : -1}>
+        <Link className={styles.featured} href={FEATURED.href} tabIndex={open ? 0 : -1}>
           <span className={styles.cover} aria-hidden />
           <span className={styles.featuredTitle}>{FEATURED.title}</span>
           <span className={styles.copy}>{FEATURED.copy}</span>
           <span className={styles.date}>{FEATURED.date}</span>
-        </a>
+        </Link>
 
         {GROUPS.map((group) => {
           const external = group.repos
