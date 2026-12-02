@@ -456,8 +456,6 @@
   transition: transform 0.2s ease;
 }
 
-.more:hover,
-.quoteWrap:has(.quote:hover) .more,
 .quoteWrap[data-open] .more {
   background: var(--ink);
   color: var(--paper);
@@ -495,12 +493,9 @@
   right: -1px;
 }
 
-/* Open while the pointer is on the +, or on the panel it opened (the fade
-   out lasts long enough to cross the gap between them). */
-.more:hover + .quote,
-.quote:hover,
-.quoteWrap[data-open] .quote,
-.quoteWrap:has(.more:focus-visible) .quote {
+/* Open while the pointer is on the + or the panel, or once the + is clicked
+   (LogoQuote sets data-open). */
+.quoteWrap[data-open] .quote {
   visibility: visible;
   opacity: 1;
   translate: 0 0;
@@ -509,8 +504,6 @@
     translate 0.15s ease;
 }
 
-.more:hover svg,
-.quoteWrap:has(.quote:hover) .more svg,
 .quoteWrap[data-open] .more svg {
   transform: rotate(45deg);
 }
