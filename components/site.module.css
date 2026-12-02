@@ -469,9 +469,9 @@
   }
 }
 
-/* Phones keep only the two icons. */
+/* Phones: the nav folds into the menu (MobileMenu). */
 @media (max-width: 560px) {
-  .nav > a {
+  .nav {
     display: none;
   }
 }
