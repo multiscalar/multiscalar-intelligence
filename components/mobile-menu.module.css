@@ -237,36 +237,8 @@
   margin-top: 3px;
 }
 
-/* The foot, at the bottom of the screen: the one thing to do, then where
-   else to find the lab. */
-.foot {
-  margin-top: auto;
-  display: grid;
-  gap: 18px;
-  padding: 32px var(--inset) max(28px, env(safe-area-inset-bottom));
-}
-
-.talk {
-  display: block;
-  padding: 16px;
-  background: var(--ink);
-  color: var(--paper) !important;
-  font-size: 16px;
-  text-align: center;
-}
-
-.elsewhere {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
 /* Opening the menu, its rows arrive in turn: a short fade and rise. */
-.panel[data-open] .section,
-.panel[data-open] .foot {
+.panel[data-open] .section {
   animation: arrive 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(var(--i, 0) * 35ms);
 }
@@ -288,8 +260,7 @@
     transition: none;
   }
 
-  .panel[data-open] .section,
-  .panel[data-open] .foot {
+  .panel[data-open] .section {
     animation: none;
   }
 }

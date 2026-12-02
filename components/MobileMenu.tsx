@@ -4,14 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FEATURED, GITHUB, GROUPS } from "@/components/ResearchMenu";
-import { EMAIL } from "@/lib/site";
 import styles from "./mobile-menu.module.css";
 
 // Phones only: the header's links fold into a menu (burger) button that opens a
 // full screen panel: Research and Open source, which start folded and slide
 // open to show what the desktop Research panel holds (the latest
-// posts, the repositories), then Company. At the foot: Talk to us, and the
-// lab elsewhere (X, LinkedIn, email). The page
+// posts, the repositories), then Company. The page
 // behind stops scrolling; Esc, the close button or following a link closes it,
 // and Tab stays inside while it is open.
 
@@ -196,28 +194,7 @@ export default function MobileMenu() {
             </Link>
           </section>
 
-          {/* The foot: the one thing to do, and where else to find us. */}
-          <div className={styles.foot} style={{ "--i": 3 } as React.CSSProperties}>
-            <a className={styles.talk} href={`mailto:${EMAIL}`} tabIndex={tab}>
-              Talk to us
-            </a>
-            <p className={styles.elsewhere}>
-              <a href="https://x.com/multiscalar_ai" target="_blank" rel="noopener noreferrer" tabIndex={tab}>
-                X
-              </a>
-              <a
-                href="https://www.linkedin.com/company/multiscalar-intelligence"
-                target="_blank"
-                rel="noopener noreferrer"
-                tabIndex={tab}
-              >
-                LinkedIn
-              </a>
-              <a href={`mailto:${EMAIL}`} tabIndex={tab}>
-                {EMAIL}
-              </a>
-            </p>
-          </div>
+        </div>
         </div>
       </div>
     </>
