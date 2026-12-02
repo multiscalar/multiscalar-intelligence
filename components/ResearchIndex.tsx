@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { POSTS, formatDate, type Post } from "@/lib/posts";
+import site from "./site.module.css";
 import styles from "./research.module.css";
 
 // The research page: plates. A header (the page's name, and filters by
@@ -40,6 +41,41 @@ function Meta({ post }: { post: Post }) {
   );
 }
 
+// The filters: the ink highlight slides to the chosen one.
+function Filters({ kind, setKind }: { kind: string; setKind: (k: string) => void }) {
+  const group = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const on = group.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!on || !mark.current) return;
+      mark.current.style.transform = `translateX(${on.offsetLeft}px)`;
+      mark.current.style.width = `${on.offsetWidth}px`;
+    };
+    place();
+    const ready = requestAnimationFrame(() => group.current?.setAttribute("data-ready", ""));
+    // Refit when the font loads or the layout changes.
+    const ro = new ResizeObserver(place);
+    if (group.current) ro.observe(group.current);
+    return () => {
+      cancelAnimationFrame(ready);
+      ro.disconnect();
+    };
+  }, [kind]);
+
+  return (
+    <div ref={group} className={styles.filters} role="group" aria-label="Show">
+      <span ref={mark} className={styles.filterMark} aria-hidden />
+      {KINDS.map((k) => (
+        <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+          {plural(k)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function ResearchIndex() {
   const [kind, setKind] = useState("All");
   const posts = kind === "All" ? POSTS : POSTS.filter((p) => p.kind === kind);
@@ -49,13 +85,7 @@ export default function ResearchIndex() {
     <>
       <header className={styles.plates}>
         <h1>Research</h1>
-        <div className={styles.filters} role="group" aria-label="Show">
-          {KINDS.map((k) => (
-            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
-              {plural(k)}
-            </button>
-          ))}
-        </div>
+        <Filters kind={kind} setKind={setKind} />
       </header>
 
       {lead && (
@@ -65,7 +95,7 @@ export default function ResearchIndex() {
             <Meta post={lead} />
             <span className={styles.leadTitle}>{lead.title}</span>
             <span className={styles.leadCopy}>{lead.copy}</span>
-            <span className={styles.leadMore}>Read the {lead.kind.toLowerCase()}</span>
+            <span className={`${site.plain} ${styles.leadMore}`}>Read the {lead.kind.toLowerCase()}</span>
           </span>
         </a>
       )}

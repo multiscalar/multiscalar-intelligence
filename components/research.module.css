@@ -24,12 +24,36 @@
 }
 
 .filters {
+  position: relative;
   display: flex;
   gap: 4px;
 }
 
+/* The ink highlight behind the chosen filter; it slides between them. */
+.filterMark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--ink);
+}
+
+/* It slides only once placed, so it doesn't sweep in on load. */
+.filters[data-ready] .filterMark {
+  transition:
+    transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Before the script places it, the chosen filter carries its own ink. */
+.filters:not([data-ready]) button[aria-pressed="true"] {
+  background: var(--ink);
+}
+
 .filters button {
   all: unset;
+  position: relative; /* above the highlight */
   cursor: pointer;
   padding: 6px 12px;
   font-size: 15px;
@@ -42,8 +66,8 @@
 }
 
 .filters button[aria-pressed="true"] {
-  background: var(--ink);
   color: var(--paper);
+  transition: color 0.2s ease 0.1s;
 }
 
 .filters button:focus-visible {
@@ -128,13 +152,14 @@ a:hover .plate img {
   text-wrap: pretty;
 }
 
+/* "Read the post": underlined like the site's other plain links, and
+   redrawn on hover the same way (site.module.css .plain). */
 .leadMore {
   align-self: flex-start;
   margin-top: 6px;
   font-size: 15px;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
 }
+
 
 /* A title underlines only under the pointer; the whole post stays a link. */
 .leadTitle:hover,
@@ -226,9 +251,11 @@ a:hover .plate img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .filterMark,
   .filters button,
   .plate,
   .plate img {
     transition: none;
   }
+
 }
