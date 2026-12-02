@@ -1,6 +1,6 @@
 /* The phone menu (MobileMenu). Hidden above 560px, where the header shows the
-   links. The panel covers the screen and wipes down, like the desktop
-   Research panel; its sections are split by the site's hairlines. */
+   links. The panel covers the screen and fades in; its sections are split by
+   the site's hairlines. */
 
 .toggle {
   all: unset;
@@ -34,16 +34,18 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     visibility: hidden;
-    clip-path: inset(0 0 100% 0);
+    opacity: 0;
     transition:
-      clip-path 0.35s cubic-bezier(0.65, 0, 0.35, 1),
-      visibility 0s 0.35s;
+      opacity 0.1s ease,
+      visibility 0s 0.1s;
   }
 
+  /* A quick fade, not a wipe: the panel's top row matches the bar, so only the
+     links appear, and an opacity change stays smooth on a busy phone. */
   .panel[data-open] {
     visibility: visible;
-    clip-path: inset(0 0 0 0);
-    transition: clip-path 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+    opacity: 1;
+    transition: opacity 0.12s ease-out;
   }
 }
 
@@ -97,6 +99,21 @@
   letter-spacing: -0.01em;
 }
 
+/* A tap answers at once: the row dims while pressed, without the grey
+   flash phones add by default. */
+.toggle,
+.head,
+.panel a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.head:active,
+.panel a:active,
+.toggle:active {
+  opacity: 0.5;
+}
+
 .head:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: -2px;
@@ -127,7 +144,7 @@
   height: 1.5px;
   margin-top: -0.75px;
   background: currentColor;
-  transition: transform 0.2s ease;
+  transition: transform 0.15s ease-out;
 }
 
 .sign::after {

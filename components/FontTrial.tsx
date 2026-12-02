@@ -2,20 +2,26 @@
 
 import { useEffect, useState } from "react";
 
-// Development only: switch the page between Space Grotesk (the site's
-// typeface), Archivo, and trial fonts kept in public/_trial-fonts/
-// (git-ignored). Renders nothing in production.
+// Development only: switch the page between fonts. Renders nothing in
+// production.
+//
+// Diatype is the chosen typeface and the default here, but only its trial
+// files exist (public/_trial-fonts/, git-ignored, never deployed), so
+// production stays in Space Grotesk until a web licence is bought. Without
+// the trial files, the Diatype setting falls back to Space Grotesk.
 //
 // The swatches set the page background (the --bg variable read by
 // site.module.css and globals.css); the choice goes in the URL as ?bg=.
 //
-// The × folds the switcher into a small "Aa" tab in the corner; clicking the
-// tab opens it again. The choice is remembered (localStorage) across reloads.
+// The ink swatches set the text and line colour (--ink-pick); ?ink= in the URL.
+//
+// Hide removes the switcher altogether; the ` key (backtick) brings it back.
+// Hiding is remembered (localStorage) across reloads.
 
 const FONTS = [
+  { id: "diatype", label: "Diatype" },
   { id: "space-grotesk", label: "Space Grotesk" },
   { id: "archivo", label: "Archivo" },
-  { id: "diatype", label: "Diatype" },
   { id: "gt-standard", label: "GT Standard" },
   // Free
   { id: "switzer", label: "Switzer" },
@@ -25,9 +31,12 @@ const FONTS = [
 ];
 
 // Background candidates. The first is the site's paper colour.
-const BGS = ["#f4f3ee", "#f1f2ef", "#f6f6f4", "#ffffff"];
+const BGS = ["#f6f6f4", "#f4f3ee", "#f1f2ef", "#ffffff"];
 
-const DEFAULT = "space-grotesk";
+// Ink candidates (the --ink-pick variable). The first is the site's ink.
+const INKS = ["#141413", "#0f0f0e", "#1c1c1a", "#0a0a0a"];
+
+const DEFAULT = "diatype";
 const HIDDEN_KEY = "font-trial-hidden";
 const DEV = process.env.NODE_ENV === "development";
 
@@ -35,6 +44,7 @@ export default function FontTrial() {
   const [font, setFont] = useState(DEFAULT);
   const [hidden, setHidden] = useState(false);
   const [bg, setBg] = useState(BGS[0]);
+  const [ink, setInk] = useState(INKS[0]);
 
   useEffect(() => {
     if (!DEV) return;
@@ -46,8 +56,23 @@ export default function FontTrial() {
     if (initial) setFont(initial);
     const initialBg = new URLSearchParams(location.search).get("bg");
     if (initialBg && /^[0-9a-f]{6}$/i.test(initialBg)) setBg(`#${initialBg.toLowerCase()}`);
+    const initialInk = new URLSearchParams(location.search).get("ink");
+    if (initialInk && /^[0-9a-f]{6}$/i.test(initialInk)) setInk(`#${initialInk.toLowerCase()}`);
     setHidden(localStorage.getItem(HIDDEN_KEY) === "1");
-    return () => link.remove();
+    // The backtick key shows or hides the switcher.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "`" || e.metaKey || e.ctrlKey || e.altKey) return;
+      setHidden((h) => {
+        if (h) localStorage.removeItem(HIDDEN_KEY);
+        else localStorage.setItem(HIDDEN_KEY, "1");
+        return !h;
+      });
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      link.remove();
+      window.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   useEffect(() => {
@@ -73,6 +98,20 @@ export default function FontTrial() {
     history.replaceState(null, "", url);
   }, [bg]);
 
+  useEffect(() => {
+    if (!DEV) return;
+    const root = document.documentElement;
+    const url = new URL(location.href);
+    if (ink === INKS[0]) {
+      root.style.removeProperty("--ink-pick");
+      url.searchParams.delete("ink");
+    } else {
+      root.style.setProperty("--ink-pick", ink);
+      url.searchParams.set("ink", ink.slice(1));
+    }
+    history.replaceState(null, "", url);
+  }, [ink]);
+
   if (!DEV) return null;
 
   const toggle = (next: boolean) => {
@@ -81,34 +120,7 @@ export default function FontTrial() {
     else localStorage.removeItem(HIDDEN_KEY);
   };
 
-  if (hidden) {
-    return (
-      <button
-        type="button"
-        data-font-trial
-        onClick={() => toggle(false)}
-        aria-label="Show the font switcher"
-        title="Show the font switcher"
-        style={{
-          all: "unset",
-          position: "fixed",
-          right: 16,
-          bottom: 16,
-          zIndex: 10,
-          cursor: "pointer",
-          padding: "6px 10px",
-          background: "#fff",
-          border: "1px solid #dfe2e0",
-          color: "#141716",
-          fontSize: 13,
-          fontFamily: "system-ui, sans-serif",
-          opacity: 0.7,
-        }}
-      >
-        Aa
-      </button>
-    );
-  }
+  if (hidden) return null;
 
   return (
     <div
@@ -165,11 +177,31 @@ export default function FontTrial() {
           />
         ))}
       </span>
+      <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 6px", borderLeft: "1px solid #dfe2e0" }}>
+        {INKS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={() => setInk(c)}
+            aria-label={`Ink ${c}`}
+            title={c.toUpperCase()}
+            style={{
+              all: "unset",
+              cursor: "pointer",
+              width: 18,
+              height: 18,
+              background: c,
+              outline: ink === c ? "2px solid #8a8f8c" : "none",
+              outlineOffset: 1,
+            }}
+          />
+        ))}
+      </span>
       <button
         type="button"
         onClick={() => toggle(true)}
-        aria-label="Hide the font switcher"
-        title="Hide the font switcher"
+        aria-label="Hide the switcher"
+        title="Hide (press ` to show again)"
         style={{
           all: "unset",
           cursor: "pointer",
@@ -180,7 +212,7 @@ export default function FontTrial() {
           fontFamily: "system-ui, sans-serif",
         }}
       >
-        ×
+        Hide
       </button>
     </div>
   );

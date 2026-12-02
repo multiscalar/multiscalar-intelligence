@@ -69,6 +69,8 @@ export default function MobileMenu() {
     setOpen(false);
     button.current?.focus();
   };
+  // Following a link closes the menu at once, not when the next page arrives.
+  const go = () => setOpen(false);
   const current = (href: string) => (pathname.startsWith(href) ? "page" : undefined);
   const tab = open ? 0 : -1;
 
@@ -99,7 +101,7 @@ export default function MobileMenu() {
         aria-hidden={!open}
       >
         <div className={styles.top}>
-          <Link className={styles.brand} href="/" tabIndex={tab} onClick={() => setOpen(false)}>
+          <Link className={styles.brand} href="/" tabIndex={tab} onClick={go}>
             Multiscalar Intelligence
           </Link>
           <button
@@ -118,7 +120,7 @@ export default function MobileMenu() {
 
         <div className={styles.body}>
           <section className={styles.section}>
-            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab}>
+            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab} onClick={go}>
               Company
             </Link>
           </section>
@@ -138,20 +140,20 @@ export default function MobileMenu() {
             </button>
             <ul id="menu-research" className={styles.list} hidden={!unfolded.research}>
               <li>
-                <a href={FEATURED.href} tabIndex={tab}>
+                <Link href={FEATURED.href} tabIndex={tab} onClick={go}>
                   <span className={styles.title}>{FEATURED.title}</span>
                   <span className={styles.meta}>{FEATURED.date}</span>
-                </a>
+                </Link>
               </li>
               {research.items.map((item) => (
                 <li key={item.href + item.title}>
-                  <a href={item.href} tabIndex={tab}>
+                  <Link href={item.href} tabIndex={tab} onClick={go}>
                     <span className={styles.title}>{item.title}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
               <li>
-                <Link className={styles.all} href={research.more.href} tabIndex={tab}>
+                <Link className={styles.all} href={research.more.href} tabIndex={tab} onClick={go}>
                   {research.more.label}
                 </Link>
               </li>

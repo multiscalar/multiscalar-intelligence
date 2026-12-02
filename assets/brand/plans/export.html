@@ -2,8 +2,9 @@
 <meta charset="utf-8">
 <!-- Exports a drawing as SVG markup, for use on the site: open
      export.html?draw=cheque and copy the text, or dump it with headless
-     Chrome (see README). The scale note is left out: pages set it beside
-     the drawing. -->
+     Chrome (see README). The scale note is left out, and the viewBox is
+     cropped to the drawing with a 24-unit margin, so pages don't inherit
+     the canvas's empty space. -->
 <body>
 <script>window.SCALE_IN_DRAWING = false;</script>
 <script src="plans.js"></script>
@@ -13,6 +14,10 @@ const name = new URLSearchParams(location.search).get("draw");
 const s = window[name] ? window[name]() : eval(name)();
 s.setAttribute("xmlns", "http://www.w3.org/2000/svg");
 s.querySelectorAll("text").forEach((t) => t.setAttribute("font-family", "Archivo, Helvetica Neue, Arial, sans-serif"));
+document.body.appendChild(s);
+const b = s.getBBox(), m = 24;
+s.setAttribute("viewBox", [b.x - m, b.y - m, b.width + 2 * m, b.height + 2 * m].map((v) => Math.round(v)).join(" "));
+s.remove();
 const pre = document.createElement("pre");
 pre.id = "out";
 pre.textContent = s.outerHTML;

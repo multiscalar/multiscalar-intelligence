@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { POSTS, formatDate } from "@/lib/posts";
@@ -112,12 +113,12 @@ export default function ResearchMenu() {
         onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
         onBlur={onBlur}
       >
-        <a className={styles.featured} href={FEATURED.href} tabIndex={open ? 0 : -1}>
+        <Link className={styles.featured} href={FEATURED.href} tabIndex={open ? 0 : -1}>
           <span className={styles.cover} aria-hidden />
           <span className={styles.featuredTitle}>{FEATURED.title}</span>
           <span className={styles.copy}>{FEATURED.copy}</span>
           <span className={styles.date}>{FEATURED.date}</span>
-        </a>
+        </Link>
 
         {GROUPS.map((group) => {
           const external = group.repos
