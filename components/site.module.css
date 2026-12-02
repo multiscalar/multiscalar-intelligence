@@ -218,30 +218,19 @@
   text-wrap: balance;
 }
 
-/* The pill above the title: what's new, with the logo's orange square. */
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: -6px;
-  padding: 6px 14px 6px 11px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: #fff;
-  font-size: 14px;
-  line-height: 1.2;
-  transition: border-color 0.2s ease;
+/* Above the title, the latest post: its date, then its title as a link. */
+.latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin: 0 0 -4px;
+  font-size: 15px;
 }
 
-.pill:hover,
-.pill:focus-visible {
-  border-color: var(--ink);
-}
-
-.pixel {
-  width: 7px;
-  height: 7px;
-  background: var(--accent);
+.latest time {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
 }
 
 .lead {
