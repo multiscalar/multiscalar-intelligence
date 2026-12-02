@@ -13,12 +13,11 @@ import styles from "./post.module.css";
 //
 //   export const metadata = postMetadata("slug")
 //   export default function Layout({ children }) {
-//     return <Post slug="slug" drawing={markup} caption="…" scale="1:1">{children}</Post>
+//     return <Post slug="slug" drawing={markup} alt="…">{children}</Post>
 //   }
 //
-// The header is meta on the left, title and lead on the right; the drawing
-// runs the full width; the text sits in the right column, with section
-// headings and margin notes in the left one.
+// One reading column, centred: kind and date, title, lead; then the drawing
+// across the full width; then the text, with notes set off by a rule.
 
 function find(slug: string) {
   const i = POSTS.findIndex((p) => p.slug === slug);
@@ -47,14 +46,13 @@ export function postMetadata(slug: string): Metadata {
 
 type Props = {
   slug: string;
-  // The lead drawing's SVG markup (a Plans drawing, exported).
+  // The lead drawing's SVG markup (a Plans drawing, exported), and what it shows.
   drawing: string;
-  caption: string;
-  scale: string;
+  alt: string;
   children: ReactNode;
 };
 
-export function Post({ slug, drawing, caption, scale, children }: Props) {
+export function Post({ slug, drawing, alt, children }: Props) {
   const { post, next } = find(slug);
   return (
     <div className={site.page}>
@@ -63,33 +61,24 @@ export function Post({ slug, drawing, caption, scale, children }: Props) {
         <article>
           <header className={styles.head}>
             <p className={styles.meta}>
-              <time dateTime={post.date}>{formatDate(post.date)}</time>
               <span>{post.kind}</span>
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
-            <div>
-              <h1 className={styles.title}>{post.title}</h1>
-              <p className={styles.lead}>{post.copy}</p>
-            </div>
+            <h1 className={styles.title}>{post.title}</h1>
+            <p className={styles.lead}>{post.copy}</p>
           </header>
-          <figure className={styles.leadFigure}>
-            <div
-              className={styles.drawing}
-              role="img"
-              aria-label={caption}
-              dangerouslySetInnerHTML={{ __html: drawing }}
-            />
-            <figcaption className={styles.caption}>
-              <span>{caption}</span>
-              <span>{scale}</span>
-            </figcaption>
-          </figure>
+          <div
+            className={`${styles.leadFigure} ${styles.drawing}`}
+            role="img"
+            aria-label={alt}
+            dangerouslySetInnerHTML={{ __html: drawing }}
+          />
           <div className={styles.body}>{children}</div>
         </article>
         {next && (
           <nav className={styles.next} aria-label="Next post">
-            <span className={styles.nextLabel}>Next</span>
             <Link href={next.href}>
-              <span className={styles.nextKind}>{next.kind}</span>
+              <span className={styles.nextLabel}>Next</span>
               <span className={styles.nextTitle}>{next.title}</span>
             </Link>
           </nav>
@@ -99,7 +88,7 @@ export function Post({ slug, drawing, caption, scale, children }: Props) {
   );
 }
 
-// A margin note: put it just before the paragraph it belongs to.
+// A note: a quieter aside, set off from the text by a rule.
 export function Note({ children }: { children: ReactNode }) {
   return <aside className={styles.note}>{children}</aside>;
 }

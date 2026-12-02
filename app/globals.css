@@ -16,7 +16,7 @@ html {
 
 body {
   margin: 0;
-  background: #ffffff;
+  background: #f1f2ef;
   color: #161a18;
   font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;

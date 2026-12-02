@@ -8,7 +8,7 @@ import styles from "./post.module.css";
 // window sets what it shows. Each paragraph inside <Scrolly> is one step; the
 // figure reads the current step with useStep().
 //
-//   <Scrolly figure={<MyFigure />} caption="…" scale="1:10">
+//   <Scrolly figure={<MyFigure />}>
 //
 //   First step.
 //
@@ -19,9 +19,9 @@ import styles from "./post.module.css";
 const StepContext = createContext(0);
 export const useStep = () => useContext(StepContext);
 
-type Props = { figure: ReactNode; caption: string; scale: string; children: ReactNode };
+type Props = { figure: ReactNode; children: ReactNode };
 
-export function Scrolly({ figure, caption, scale, children }: Props) {
+export function Scrolly({ figure, children }: Props) {
   const steps = Children.toArray(children).filter(isValidElement);
   const [step, setStep] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -42,13 +42,9 @@ export function Scrolly({ figure, caption, scale, children }: Props) {
 
   return (
     <section className={`${styles.wide} ${styles.scrolly}`}>
-      <figure className={styles.stage}>
+      <div className={styles.stage}>
         <StepContext.Provider value={step}>{figure}</StepContext.Provider>
-        <figcaption className={styles.caption}>
-          <span>{caption}</span>
-          <span>{scale}</span>
-        </figcaption>
-      </figure>
+      </div>
       <ol className={styles.steps}>
         {steps.map((s, i) => (
           <li

@@ -4,18 +4,31 @@
 
 /* ---------- Header ---------- */
 
-.head {
+/* Header, text and the next-post link share one reading column, centred in
+   the frame; drawings and the scroll figure run the full width. */
+.head,
+.body,
+.next {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px var(--inset);
-  padding: calc(var(--inset) * 2) var(--inset) calc(var(--inset) * 1.5);
+  grid-template-columns: 1fr min(var(--measure), 100%) 1fr;
+  padding-inline: var(--inset);
+  --measure: 700px;
+}
+
+.head > *,
+.body > *,
+.next > * {
+  grid-column: 2;
+}
+
+.head {
+  padding-block: calc(var(--inset) * 2.5) calc(var(--inset) * 1.5);
 }
 
 .meta {
-  margin: 0;
+  margin: 0 0 20px;
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  gap: 16px;
   font-size: 15px;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
@@ -23,9 +36,8 @@
 
 .title {
   margin: 0;
-  max-width: 12em;
-  font-size: clamp(38px, 3.9vw, 64px);
-  line-height: 1.02;
+  font-size: clamp(36px, 3.6vw, 56px);
+  line-height: 1.04;
   font-weight: 500;
   font-stretch: 112%;
   letter-spacing: -0.03em;
@@ -34,10 +46,10 @@
 
 .lead {
   margin: 20px 0 0;
-  max-width: 30em;
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.45;
   color: var(--ink-soft);
+  text-wrap: pretty;
 }
 
 /* ---------- Drawings ---------- */
@@ -61,17 +73,6 @@
   font-family: inherit;
 }
 
-.caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 12px var(--inset);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
 /* The page's one moment: the lead cheque is signed as it opens. */
 .drawing :global(.signature) {
   stroke-dasharray: 1;
@@ -88,34 +89,23 @@
 /* ---------- Text ---------- */
 
 .body {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--inset);
-  padding: calc(var(--inset) * 2) var(--inset) calc(var(--inset) * 3);
+  padding-block: calc(var(--inset) * 2) calc(var(--inset) * 3);
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.65;
+  text-wrap: pretty;
 }
 
 .body > * {
-  grid-column: 2;
-  max-width: 34em;
   margin: 0 0 1.1em;
 }
 
-/* Section headings sit in the left column, level with their first paragraph. */
 .body > h2 {
-  grid-column: 1;
-  max-width: 14em;
+  margin: 2em 0 0.6em;
   font-size: 24px;
   line-height: 1.2;
   font-weight: 500;
   font-stretch: 112%;
   letter-spacing: -0.02em;
-}
-
-.body > h2,
-.body > h2 + * {
-  margin-top: 2.4em;
 }
 
 .body a {
@@ -141,20 +131,18 @@
   color: var(--ink-soft);
 }
 
-/* Margin notes: left column, set against the text. */
+/* Notes: set off from the text by a rule, smaller and quieter. */
 .body > .note {
-  grid-column: 1;
-  justify-self: end;
-  max-width: 20em;
-  padding-top: 0.25em;
-  font-size: 14px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+  font-size: 15px;
   line-height: 1.5;
   color: var(--ink-soft);
 }
 
 /* Footnotes, from Markdown's [^1]. */
 .body > :global(.footnotes) {
-  margin-top: 2.4em;
+  margin-top: 2em;
   padding-top: 1.2em;
   border-top: 1px solid var(--line);
   font-size: 15px;
@@ -183,8 +171,7 @@
 
 .body > .wide {
   grid-column: 1 / -1;
-  max-width: none;
-  margin: 2.4em calc(var(--inset) * -1);
+  margin: 2em calc(var(--inset) * -1);
 }
 
 /* ---------- Scrolly: the figure holds still, the steps scroll ---------- */
@@ -212,11 +199,7 @@
 .stage svg {
   display: block;
   width: 100%;
-  max-height: calc(100dvh - 120px);
-}
-
-.stage .caption {
-  border-bottom: 1px solid var(--line);
+  max-height: calc(100dvh - 64px);
 }
 
 .steps {
@@ -249,16 +232,8 @@
 /* ---------- Next post ---------- */
 
 .next {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px var(--inset);
-  padding: var(--inset) var(--inset) calc(var(--inset) * 2);
+  padding-block: var(--inset) calc(var(--inset) * 2.5);
   border-top: 1px solid var(--line);
-}
-
-.nextLabel {
-  font-size: 15px;
-  color: var(--ink-soft);
 }
 
 .next a {
@@ -266,15 +241,14 @@
   gap: 8px;
 }
 
-.nextKind {
+.nextLabel {
   font-size: 15px;
   color: var(--ink-soft);
 }
 
 .nextTitle {
-  max-width: 14em;
-  font-size: clamp(28px, 2.6vw, 40px);
-  line-height: 1.05;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.08;
   font-weight: 500;
   font-stretch: 112%;
   letter-spacing: -0.025em;
@@ -288,28 +262,6 @@
 /* ---------- Narrow screens: one column ---------- */
 
 @media (max-width: 900px) {
-  .head,
-  .body,
-  .next {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .body > *,
-  .body > h2,
-  .body > .note {
-    grid-column: 1;
-  }
-
-  .body > h2 + * {
-    margin-top: 0;
-  }
-
-  .body > .note {
-    justify-self: start;
-    padding: 0 0 0 12px;
-    border-left: 1px solid var(--line);
-  }
-
   .scrolly {
     grid-template-columns: minmax(0, 1fr);
   }

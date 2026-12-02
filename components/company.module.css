@@ -37,7 +37,7 @@
   position: relative;
   aspect-ratio: 3 / 1;
   overflow: hidden;
-  background: #eceeed;
+  background: #e4e6e2;
   border-bottom: 1px solid var(--line);
 }
 

@@ -2,13 +2,14 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: two squares, then the partners. The hero is two equal squares: the
-   left one holds the copy, the right one is the port drawn as a quadtree
-   (QuadField). The partners sit in rows of five ruled cells. */
+   Home: the hero, then the partners. The hero is the copy beside a square,
+   the port drawn as a quadtree (QuadField); the square is half the frame, or
+   less when the window is short. The partners sit in rows of five ruled
+   cells. */
 
 .page {
-  --paper: #ffffff;
-  --line: #dfe2e0;
+  --paper: #f1f2ef; /* stone: a cool off-white, never cream */
+  --line: #d8dbd7;
   --ink: #141716;
   --ink-soft: #545b58;
   --accent: #ff5b1a;
@@ -111,16 +112,19 @@
   height: 17px;
 }
 
-/* ---------- Hero: two squares ---------- */
+/* ---------- Hero: copy beside a square ---------- */
 
+/* The drawing is a square half the frame wide, unless that would run past the
+   bottom of the window (a 13" laptop): then the square shrinks to the
+   window's height below the header, and the copy takes the width it frees. */
 .hero {
+  --square: min(50%, max(420px, calc(100svh - var(--bar-h) - 1px)));
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) var(--square);
   border-bottom: 1px solid var(--line);
 }
 
 .copy {
-  aspect-ratio: 1;
   padding: var(--inset);
   display: flex;
   flex-direction: column;
