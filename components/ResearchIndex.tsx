@@ -118,15 +118,26 @@ function Card({ post }: { post: Post }) {
 }
 
 // The newest post large across two columns, the next three stacked small in
-// the third, as tall as it; then the rest, three to a row on the same columns.
+// the third, together exactly as tall as its picture; then the rest, three to
+// a row on the same columns.
 function Grid() {
   const [lead, ...others] = POSTS;
   return (
     <>
       <div className={styles.gridTop}>
-        <div className={styles.lead}>
-          <CardLink post={lead} />
-        </div>
+        {/* The lead's picture and text sit in separate rows, so the side
+            column shares the picture's row and matches its height. */}
+        <a href={lead.href} className={styles.leadPicture} tabIndex={-1} aria-hidden>
+          <Picture post={lead} />
+        </a>
+        <a href={lead.href} className={styles.leadText}>
+          <span className={styles.cardMeta}>
+            <span>{lead.kind}</span>
+            <time dateTime={lead.date}>{formatDate(lead.date)}</time>
+          </span>
+          <span className={styles.leadTitle}>{lead.title}</span>
+          <span className={styles.cardCopy}>{lead.copy}</span>
+        </a>
         <ol className={styles.side}>
           {others.slice(0, 3).map((post) => (
             <li key={post.slug}>
