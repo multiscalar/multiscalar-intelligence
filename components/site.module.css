@@ -429,7 +429,7 @@
 }
 
 /* A + in the cell's corner marks a quote. Hovering or opening the + shows it
-   in a ruled panel just above the cell, two cells wide. */
+   in an ink panel just above the cell, two cells wide. */
 /* The +: on a small gray square, which turns ink while the quote is open. */
 .more {
   all: unset;
@@ -475,7 +475,8 @@
   display: grid;
   gap: 14px;
   padding: 22px 24px 20px;
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
   border: 1px solid var(--ink);
   text-align: left;
   visibility: hidden;
@@ -516,7 +517,7 @@
 
 .quoteBy {
   font-size: 14px;
-  color: var(--ink-soft);
+  color: #a3a29c;
 }
 
 /* ---------- Narrower screens: copy above, drawing below ---------- */
