@@ -7,16 +7,20 @@ import { FEATURED, GITHUB, GROUPS } from "@/components/ResearchMenu";
 import Socials from "@/components/Socials";
 import styles from "./mobile-menu.module.css";
 
-// Phones only: the header's links fold into a "Menu" button that opens a full
-// screen panel. It carries what the desktop Research panel holds (the latest
-// posts and the repositories), then Company and the social links. The page
-// behind stops scrolling; Esc, Close or following a link closes it, and Tab
-// stays inside while it is open.
+// Phones only: the header's links fold into a menu (burger) button that opens a
+// full screen panel: Company, then Research and Open source, which start
+// folded and open to show what the desktop Research panel holds (the latest
+// posts, the repositories). The social links sit at the bottom. The page
+// behind stops scrolling; Esc, the close button or following a link closes it,
+// and Tab stays inside while it is open.
 
 const [research, openSource] = GROUPS;
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
+  // Which of the folding sections are open.
+  const [unfolded, setUnfolded] = useState<Record<string, boolean>>({});
+  const fold = (key: string) => setUnfolded((u) => ({ ...u, [key]: !u[key] }));
   const pathname = usePathname() ?? "";
   const button = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -24,6 +28,11 @@ export default function MobileMenu() {
 
   // A new page closes the menu.
   useEffect(() => setOpen(false), [pathname]);
+
+  // The menu opens folded each time.
+  useEffect(() => {
+    if (!open) setUnfolded({});
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -71,9 +80,12 @@ export default function MobileMenu() {
         className={styles.toggle}
         aria-expanded={open}
         aria-controls="mobile-menu"
+        aria-label="Open the menu"
         onClick={() => setOpen(true)}
       >
-        Menu
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+          <path d="M3 8h18M3 16h18" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
       </button>
 
       <div
@@ -90,17 +102,41 @@ export default function MobileMenu() {
           <Link className={styles.brand} href="/" tabIndex={tab} onClick={() => setOpen(false)}>
             Multiscalar Intelligence
           </Link>
-          <button ref={close} type="button" className={styles.toggle} onClick={shut} tabIndex={tab}>
-            Close
+          <button
+            ref={close}
+            type="button"
+            className={styles.toggle}
+            onClick={shut}
+            tabIndex={tab}
+            aria-label="Close the menu"
+          >
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden>
+              <path d="M5.5 5.5l13 13M18.5 5.5l-13 13" stroke="currentColor" strokeWidth="1.5" />
+            </svg>
           </button>
         </div>
 
         <div className={styles.body}>
           <section className={styles.section}>
-            <Link className={styles.head} href="/research/" aria-current={current("/research")} tabIndex={tab}>
-              Research
+            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab}>
+              Company
             </Link>
-            <ul className={styles.list}>
+          </section>
+
+          <section className={styles.section}>
+            <button
+              type="button"
+              className={styles.head}
+              aria-expanded={!!unfolded.research}
+              aria-controls="menu-research"
+              data-current={current("/research") ? "" : undefined}
+              onClick={() => fold("research")}
+              tabIndex={tab}
+            >
+              Research
+              <span className={styles.sign} aria-hidden />
+            </button>
+            <ul id="menu-research" className={styles.list} hidden={!unfolded.research}>
               <li>
                 <a href={FEATURED.href} tabIndex={tab}>
                   <span className={styles.title}>{FEATURED.title}</span>
@@ -114,14 +150,27 @@ export default function MobileMenu() {
                   </a>
                 </li>
               ))}
+              <li>
+                <Link className={styles.all} href={research.more.href} tabIndex={tab}>
+                  {research.more.label}
+                </Link>
+              </li>
             </ul>
           </section>
 
           <section className={styles.section}>
-            <a className={styles.head} href={openSource.more.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
+            <button
+              type="button"
+              className={styles.head}
+              aria-expanded={!!unfolded.code}
+              aria-controls="menu-code"
+              onClick={() => fold("code")}
+              tabIndex={tab}
+            >
               Open source
-            </a>
-            <ul className={styles.list}>
+              <span className={styles.sign} aria-hidden />
+            </button>
+            <ul id="menu-code" className={styles.list} hidden={!unfolded.code}>
               {openSource.items.map((item) => (
                 <li key={item.title}>
                   <a className={styles.repo} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
@@ -132,13 +181,12 @@ export default function MobileMenu() {
                   </a>
                 </li>
               ))}
+              <li>
+                <a className={styles.all} href={openSource.more.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
+                  {openSource.more.label}
+                </a>
+              </li>
             </ul>
-          </section>
-
-          <section className={styles.section}>
-            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab}>
-              Company
-            </Link>
           </section>
 
           <Socials className={styles.socials} />
