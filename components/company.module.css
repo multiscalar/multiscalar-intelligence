@@ -1,0 +1,188 @@
+/* Company: the title, one image, who we are with the research partners, and
+   open roles. Same hairline structure as the home page; heads split at the
+   same half-way line as the home hero. */
+
+/* ---------- Title and image ---------- */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 32px var(--inset);
+  padding: calc(var(--inset) * 2.5) var(--inset) var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+
+.intro h1 {
+  margin: 0;
+  font-size: clamp(38px, 3.9vw, 64px);
+  line-height: 0.98;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* London, far off under a wide sky. Photographs on inner pages run in black
+   and white; orange stays with the home page's drawing. */
+.heroImage {
+  position: relative;
+  aspect-ratio: 3 / 1;
+  overflow: hidden;
+  background: #eceeed;
+  border-bottom: 1px solid var(--line);
+}
+
+.heroImage img {
+  object-fit: cover;
+  object-position: 50% 60%;
+  filter: grayscale(1) contrast(0.92) brightness(1.02);
+}
+
+/* ---------- Sections ---------- */
+
+.section {
+  border-bottom: 1px solid var(--line);
+}
+
+.section:last-child {
+  border-bottom: 0;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 16px var(--inset);
+  padding: calc(var(--inset) * 2) var(--inset) var(--inset);
+}
+
+.head h2 {
+  margin: 0;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.05;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+}
+
+.head p {
+  margin: 0;
+  max-width: 30em;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.head p a {
+  color: var(--ink);
+}
+
+/* One row of five, closed by the section's own rule. */
+.partners {
+  border-top: 1px solid var(--line);
+}
+
+.partners li {
+  border-bottom: 0;
+}
+
+/* ---------- Open roles ---------- */
+
+.roles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.roles li + li {
+  border-top: 1px solid var(--line);
+}
+
+.roles a {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: var(--inset);
+  align-items: baseline;
+  padding: 22px var(--inset);
+  transition: background 0.15s ease;
+}
+
+.roles a:hover {
+  background: #f6f7f6;
+}
+
+.roleTitle {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.roleMeta {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.apply {
+  font-size: 15px;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 900px) {
+  .intro,
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroImage {
+    aspect-ratio: 3 / 2;
+  }
+
+  /* The home grid goes two across here; the partners get their rules back. */
+  .partners li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .partners li:last-child {
+    border-bottom: 0;
+  }
+
+  /* An odd one out takes the whole row instead of leaving a half-empty one. */
+  .partners li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 1;
+    border-right: 0;
+  }
+
+  .roles a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 16px;
+  }
+
+  .roleTitle {
+    grid-column: 1 / -1;
+  }
+
+  .apply {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+    align-self: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roles a {
+    transition: none;
+  }
+}

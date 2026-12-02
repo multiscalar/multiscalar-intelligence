@@ -1,0 +1,204 @@
+/* The Research panel drops from the header bar and keeps the page's structure:
+   hairline columns, the first ending on the same line as the partner grid's
+   second column. The latest post takes that wide column; the two groups share
+   the rest. Opening it, the panel wipes down. Gray squares hold the place of
+   cover images. */
+
+.trigger {
+  all: unset;
+  cursor: pointer;
+  font: inherit;
+}
+
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  color: var(--ink-soft);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.panel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 2fr 1.5fr 1.5fr;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  --placeholder: #eceeed;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    visibility 0s 0.35s;
+}
+
+.panel[data-open] {
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.featured,
+.group {
+  padding: 28px var(--inset) 36px;
+  border-right: 1px solid var(--line);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+}
+
+.group:last-child {
+  border-right: 0;
+}
+
+/* ---------- Featured post ---------- */
+
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  margin-bottom: 12px;
+  background: var(--placeholder);
+}
+
+.featuredTitle {
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.date {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* ---------- Groups ---------- */
+
+.label {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.group ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 22px;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+/* Repositories: the GitHub glyph sits on the name's first line. */
+.repo {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.repo svg {
+  display: block;
+  margin-top: 2px;
+}
+
+.repo:hover .itemTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.thumb {
+  display: block;
+  width: 48px;
+  height: 48px;
+  background: var(--placeholder);
+}
+
+.itemTitle {
+  display: block;
+  margin-bottom: 3px;
+  font-weight: 500;
+}
+
+.copy {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.featured:hover .featuredTitle,
+.item:hover .itemTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.all {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 28px;
+}
+
+.all span {
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 1px;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 1100px) {
+  .panel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .featured {
+    grid-row: span 2;
+  }
+
+  .group:nth-child(2) {
+    border-right: 0;
+  }
+
+  .group:nth-child(3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .trigger,
+  .panel {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .panel[data-open] {
+    transition: none;
+  }
+}

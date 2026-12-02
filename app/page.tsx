@@ -1,6 +1,6 @@
-import Landing from "@/components/Landing";
+import Home from "@/components/Home";
 
-export default function Home() {
+export default function Page() {
   return (
     <>
       <script
@@ -13,11 +13,11 @@ export default function Home() {
             url: "https://multiscalar.ai/",
             email: "info@multiscalar.ai",
             description:
-              "The applied AI lab for economic intelligence. We turn how organizations operate into environments where AI trains itself.",
+              "Applied AI lab for economic intelligence. We test whether AI agents can be trusted with money, then train models that companies own and run themselves.",
           }),
         }}
       />
-      <Landing />
+      <Home />
     </>
   );
 }

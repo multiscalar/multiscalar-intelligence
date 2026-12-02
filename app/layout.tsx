@@ -1,9 +1,21 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import FontTrial from "@/components/FontTrial";
 import "./globals.css";
 
-// Montserrat (SIL Open Font License), self-hosted: the Latin subset of the
-// variable font covers every weight, and the build needs no network.
+// Archivo (SIL Open Font License), self-hosted: the Latin subset of the
+// variable font covers every weight and width (62-125%), and the build needs
+// no network. Headlines use a wide cut to echo the wordmark.
+const archivo = localFont({
+  src: "./fonts/archivo-latin.woff2",
+  weight: "100 900",
+  display: "swap",
+  variable: "--font-archivo",
+  fallback: ["system-ui", "sans-serif"],
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+
+// Montserrat, used by the previous dark landing page (components/Landing.tsx).
 const montserrat = localFont({
   src: "./fonts/montserrat-latin.woff2",
   weight: "100 900",
@@ -39,16 +51,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={montserrat.variable}>
+    <html lang="en" className={`${archivo.variable} ${montserrat.variable}`}>
       {/* Browser extensions add attributes to <body> before hydration. */}
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        {children}
+        {/* Development only: compares trial fonts. Renders nothing in production. */}
+        <FontTrial />
+      </body>
     </html>
   );
 }

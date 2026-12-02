@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import PortField from "@/components/PortField";
+import "./landing.css";
 
 const EMAIL = "info@multiscalar.ai";
 

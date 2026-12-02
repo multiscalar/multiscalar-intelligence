@@ -1,0 +1,57 @@
+import QuadField from "@/components/QuadField";
+import SiteHeader from "@/components/SiteHeader";
+import { EMAIL, LOGOS } from "@/lib/site";
+import styles from "./site.module.css";
+
+// The logos sit five to a row; empty cells fill out a short last row so the
+// grid stays whole.
+const SLOTS = Math.ceil(LOGOS.length / 5) * 5;
+
+export default function Home() {
+  return (
+    <div className={styles.page}>
+      <div className={styles.frame}>
+        <SiteHeader />
+
+        <main>
+          <section className={styles.hero}>
+            <div className={styles.copy}>
+              <h1>Applied AI lab for economic intelligence</h1>
+              <p className={styles.lead}>
+                We test whether AI agents can be trusted with money, then train models that
+                companies own and run themselves.
+              </p>
+              <div className={styles.actions}>
+                <a className={styles.button} href="/research/">
+                  <span>Read the research</span>
+                </a>
+                <a className={styles.plain} href={`mailto:${EMAIL}`}>
+                  Talk to us
+                </a>
+              </div>
+            </div>
+            <div className={styles.port}>
+              <QuadField className={styles.field} />
+            </div>
+          </section>
+
+          <ul className={styles.logos} aria-label="Partners">
+            {LOGOS.map((logo) => (
+              <li key={logo.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  style={{ "--h": `${logo.height}px` } as React.CSSProperties}
+                />
+              </li>
+            ))}
+            {Array.from({ length: SLOTS - LOGOS.length }, (_, i) => (
+              <li key={`empty-${i}`} className={styles.empty} aria-hidden />
+            ))}
+          </ul>
+        </main>
+      </div>
+    </div>
+  );
+}

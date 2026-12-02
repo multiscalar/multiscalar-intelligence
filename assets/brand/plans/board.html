@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plans</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..700&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px; background: #fff; color: #141716; font: 14px/1.4 "Archivo", system-ui, sans-serif; width: 1600px; }
+  h2 { margin: 0 0 16px; font-size: 22px; font-weight: 500; font-stretch: 112%; letter-spacing: -0.02em; }
+  .grid { display: grid; grid-template-columns: repeat(3, 480px); gap: 24px 24px; margin-bottom: 56px; }
+  figure { margin: 0; }
+  svg { display: block; width: 480px; height: 360px; border: 1px solid #dfe2e0; background: #fff; }
+  figcaption { padding-top: 6px; font-size: 13px; color: #545b58; }
+</style>
+</head>
+<body>
+<h2>Commerce</h2>
+<div class="grid" id="commerce"></div>
+<h2>Training</h2>
+<div class="grid" id="training"></div>
+
+<script src="plans.js"></script>
+<script>
+function add(grid, s, caption) {
+  const f = document.createElement("figure");
+  f.appendChild(s);
+  const c = document.createElement("figcaption");
+  c.textContent = caption;
+  f.appendChild(c);
+  document.getElementById(grid).appendChild(f);
+}
+
+add("commerce", card(), "Payment card: the chip");
+add("commerce", terminal(), "Card terminal: the OK key");
+add("commerce", invoice(), "Invoice: the total");
+add("commerce", container(), "Container doors: the seal");
+add("commerce", coin(), "£1 coin: its value");
+add("commerce", servers(), "Servers: one drive working");
+
+add("training", dataHall(), "Data hall: one rack training");
+add("training", rack(), "42U rack: one node training");
+add("training", gpu(), "GPU card: the chip under the heatsink");
+add("training", hdd(), "Hard drive: the head reading");
+add("training", m2(), "M.2 drive: the model, on hardware you own");
+add("training", paper(), "Paper: the result");
+</script>
+</body>
+</html>
