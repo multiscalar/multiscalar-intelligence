@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoQuote from "@/components/LogoQuote";
 import SiteHeader from "@/components/SiteHeader";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
@@ -51,6 +52,7 @@ export default function Home() {
                   alt={logo.name}
                   style={{ "--h": `${logo.height}px` } as React.CSSProperties}
                 />
+                {logo.quote && <LogoQuote quote={logo.quote} org={logo.name} />}
               </li>
             ))}
             {Array.from({ length: SLOTS - LOGOS.length }, (_, i) => (
