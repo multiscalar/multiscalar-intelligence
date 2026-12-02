@@ -236,6 +236,36 @@
   text-wrap: balance;
 }
 
+/* Above the title, what's new: a ruled cell like the rest of the page,
+   square, with no fill; the rule darkens to ink on hover. */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -4px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.2;
+  transition: border-color 0.2s ease;
+}
+
+.tag:hover,
+.tag:focus-visible {
+  border-color: var(--ink);
+}
+
+/* The arrow, drawn at the rule's weight, steps forward on hover. */
+.tag svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.tag:hover svg,
+.tag:focus-visible svg {
+  transform: translateX(2px);
+}
+
 .lead {
   margin: 0;
   max-width: 34em;
