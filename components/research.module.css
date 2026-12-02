@@ -259,39 +259,21 @@ li[data-active] .title {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* first at the picture's top, last at its foot */
   gap: 16px;
 }
 
-/* Each side post: its picture, the row's full height, then its text. */
+/* Each side post, in words only: kind and date, title, summary. */
 .sideItem {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 16px;
-  height: 100%;
-}
-
-.sideItem .picture {
-  height: 100%;
-  width: auto;
-  aspect-ratio: 1;
-  margin: 0;
-}
-
-.sideItem:hover img {
-  transform: scale(1.02);
-}
-
-.sideText {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding-top: 2px;
 }
 
 .sideTitle {
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size: clamp(18px, 1.5vw, 22px);
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.015em;
@@ -523,14 +505,8 @@ li[data-active] .title {
     padding-top: calc(var(--inset) * 1.5);
   }
 
-  .sideItem {
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    height: auto;
-  }
-
-  .sideItem .picture {
-    width: 100%;
-    height: auto;
+  .side {
+    gap: calc(var(--inset) * 0.75);
   }
 
   .table a {

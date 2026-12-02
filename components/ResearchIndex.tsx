@@ -142,14 +142,12 @@ function Grid() {
           {others.slice(0, 3).map((post) => (
             <li key={post.slug}>
               <a href={post.href} className={styles.sideItem}>
-                <Picture post={post} />
-                <span className={styles.sideText}>
-                  <span className={styles.cardMeta}>
-                    <span>{post.kind}</span>
-                    <time dateTime={post.date}>{formatDate(post.date)}</time>
-                  </span>
-                  <span className={styles.sideTitle}>{post.title}</span>
+                <span className={styles.cardMeta}>
+                  <span>{post.kind}</span>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
                 </span>
+                <span className={styles.sideTitle}>{post.title}</span>
+                <span className={styles.cardCopy}>{post.copy}</span>
               </a>
             </li>
           ))}
