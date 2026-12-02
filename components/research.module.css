@@ -163,6 +163,201 @@ li[data-active] .title {
   text-wrap: balance;
 }
 
+/* ---------- Layout switcher (for comparing; see ResearchIndex) ---------- */
+
+.switcher {
+  display: flex;
+  gap: 4px;
+  padding: 10px var(--inset);
+  border-bottom: 1px solid var(--line);
+}
+
+.switcher button {
+  all: unset;
+  cursor: pointer;
+  padding: 5px 10px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.switcher button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Grid and magazine: posts under their covers ---------- */
+
+.clip {
+  overflow-x: clip;
+}
+
+.grid,
+.magazine {
+  list-style: none;
+  margin: 0 -1px 0 0;
+  padding: 0;
+  display: grid;
+}
+
+.grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.magazine {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid li,
+.magazine li {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.grid .wide {
+  grid-column: span 2;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: var(--inset);
+}
+
+/* The cover: the post's drawing on paper, or gray until it has one. */
+.picture {
+  display: block;
+  aspect-ratio: 16 / 10;
+  margin-bottom: 14px;
+  background: #e9e9e5;
+  overflow: hidden;
+}
+
+/* The wide card's cover is twice as wide at the same height, so the row
+   stays level. */
+.wide .picture {
+  aspect-ratio: 32 / 10;
+}
+
+.magazine .picture {
+  aspect-ratio: 16 / 9;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 6%;
+  background: var(--paper);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  transition: transform 0.4s ease;
+}
+
+.card:hover .picture img {
+  transform: scale(1.02);
+}
+
+.cardMeta {
+  display: flex;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.cardMeta span {
+  color: var(--ink);
+}
+
+.cardTitle {
+  font-size: clamp(20px, 1.6vw, 26px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.wide .cardTitle,
+.magazine .cardTitle {
+  font-size: clamp(26px, 2.4vw, 38px);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.card:hover .cardTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+.cardCopy {
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Index: full-width rows by year ---------- */
+
+.table h2 {
+  margin: 0;
+  padding: 14px var(--inset);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.table ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.table li {
+  border-bottom: 1px solid var(--line);
+}
+
+.table a {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr) minmax(0, 1fr) 7em;
+  column-gap: 24px;
+  align-items: baseline;
+  padding: 22px var(--inset);
+  transition: background-color 0.2s ease;
+}
+
+.table a:hover {
+  background: #eeeeeb;
+}
+
+.table time,
+.rowKind {
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.rowKind {
+  text-align: right;
+}
+
+.rowTitle {
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.rowCopy {
+  max-width: 32em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
 /* ---------- Phones and narrow screens: just the list ---------- */
 
 @media (max-width: 900px) {
@@ -219,8 +414,51 @@ li[data-active] .title {
   }
 }
 
+@media (max-width: 900px) {
+  .grid,
+  .magazine {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .grid .wide {
+    grid-column: auto;
+  }
+
+  .wide .picture {
+    aspect-ratio: 16 / 10;
+  }
+
+  .table a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 8px;
+  }
+
+  .table time {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .rowKind {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .rowTitle,
+  .rowCopy {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .title,
+  .table a,
+  .picture img {
     transition: none;
   }
 
