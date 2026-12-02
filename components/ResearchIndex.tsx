@@ -7,7 +7,7 @@ import styles from "./research.module.css";
 
 // The research page: plates. A header (the page's name, and filters by
 // kind); the newest post as a large plate with its words beside it; then the
-// rest three to a row, each under its plate.
+// rest three to a row, each under its plate. Filtered, only the grid.
 
 const KINDS = ["All", ...new Set(POSTS.map((p) => p.kind))];
 const plural = (k: string) => (k === "All" || k === "Manifesto" ? k : `${k}s`);
@@ -78,8 +78,11 @@ function Filters({ kind, setKind }: { kind: string; setKind: (k: string) => void
 
 export default function ResearchIndex() {
   const [kind, setKind] = useState("All");
-  const posts = kind === "All" ? POSTS : POSTS.filter((p) => p.kind === kind);
-  const [lead, ...rest] = posts;
+  // All posts: the newest leads, large. Filtered: just the grid.
+  const all = kind === "All";
+  const posts = all ? POSTS : POSTS.filter((p) => p.kind === kind);
+  const lead = all ? posts[0] : undefined;
+  const rest = all ? posts.slice(1) : posts;
 
   return (
     <>
@@ -100,7 +103,7 @@ export default function ResearchIndex() {
         </a>
       )}
 
-      <ol className={styles.grid}>
+      <ol className={styles.grid} data-alone={all ? undefined : ""}>
         {rest.map((post) => (
           <li key={post.slug}>
             <a href={post.href} className={styles.card}>
