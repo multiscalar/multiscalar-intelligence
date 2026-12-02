@@ -27,6 +27,12 @@
 .frame {
   max-width: 1600px;
   margin: 0 auto;
+  /* A column at least the window's height, so a footer can sit at the foot
+     of a short page. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Wider than the frame: it becomes a ruled column, its side rules running the
@@ -543,9 +549,20 @@
 
 /* ---------- Footer: the lab, its links, and a title block ---------- */
 
+/* Ink, edge to edge however wide the window, so the page plainly ends. */
 .footer {
-  border-top: 1px solid var(--line);
-  margin-top: -1px; /* sits on a rule above it rather than doubling it */
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+
+.footerGap {
+  flex: 1 0 calc(var(--inset) * 3);
+}
+
+.footer .brand {
+  color: var(--paper);
 }
 
 .footerMain {
@@ -560,14 +577,14 @@
   margin: 16px 0 0;
   font-size: 15px;
   line-height: 1.45;
-  color: var(--ink-soft);
+  color: #9d9b94;
 }
 
 .footerCol h2 {
   margin: 0 0 14px;
   font-size: 14px;
   font-weight: 400;
-  color: var(--ink-soft);
+  color: #9d9b94;
 }
 
 .footerCol ul {
@@ -581,7 +598,7 @@
 
 .footerCol a:hover,
 .legal a:hover {
-  color: var(--ink-soft);
+  color: #9d9b94;
 }
 
 /* The last line: copyright on the left, legal links on the right. */
@@ -591,7 +608,7 @@
   gap: 16px;
   padding: 0 var(--inset) calc(var(--inset) * 1.25);
   font-size: 13px;
-  color: var(--ink-soft);
+  color: #9d9b94;
 }
 
 .legal {
