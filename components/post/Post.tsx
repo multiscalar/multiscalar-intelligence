@@ -16,8 +16,8 @@ import styles from "./post.module.css";
 //     return <Post slug="slug" drawing={markup} alt="…">{children}</Post>
 //   }
 //
-// One reading column, centred: the way back to all research, the title,
-// kind and date, the lead; then the drawing
+// One reading column, centred: the way back to all research, the title and
+// its lead, then kind and date; then the drawing
 // across the full width; then the text, with notes set off by a rule.
 
 function find(slug: string) {
@@ -68,11 +68,11 @@ export function Post({ slug, drawing, alt, children }: Props) {
               All research
             </Link>
             <h1 className={styles.title}>{post.title}</h1>
+            <p className={styles.lead}>{post.copy}</p>
             <p className={styles.meta}>
               <span>{post.kind}</span>
               <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
-            <p className={styles.lead}>{post.copy}</p>
           </header>
           <div
             className={`${styles.leadFigure} ${styles.drawing}`}
