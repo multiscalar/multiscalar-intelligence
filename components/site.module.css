@@ -118,6 +118,11 @@
   height: 17px;
 }
 
+/* The footer: phones only (see SiteFooter). */
+.foot {
+  display: none;
+}
+
 /* ---------- Hero: two halves ---------- */
 
 .hero {
@@ -380,8 +385,18 @@
     gap: 24px;
   }
 
-  .socials {
+  .bar .socials {
     display: none;
+  }
+
+  .foot {
+    display: flex;
+    justify-content: center;
+    padding: 28px var(--inset) 36px;
+  }
+
+  .foot .socials {
+    gap: 28px;
   }
 }
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import site from "@/components/site.module.css";
 import { POSTS, formatDate } from "@/lib/posts";
@@ -83,6 +84,7 @@ export function Post({ slug, drawing, alt, children }: Props) {
             </Link>
           </nav>
         )}
+        <SiteFooter />
       </div>
     </div>
   );
