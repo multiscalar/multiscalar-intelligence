@@ -1,4 +1,5 @@
 import ResearchIndex from "@/components/ResearchIndex";
+import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import site from "./site.module.css";
 
@@ -10,6 +11,7 @@ export default function Research() {
         <main>
           <ResearchIndex />
         </main>
+        <SiteFooter />
       </div>
     </div>
   );

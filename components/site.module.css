@@ -27,6 +27,12 @@
 .frame {
   max-width: 1600px;
   margin: 0 auto;
+  /* A column at least the window's height, so a footer can sit at the foot
+     of a short page. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 /* Wider than the frame: it becomes a ruled column, its side rules running the
@@ -430,8 +436,9 @@
   display: contents;
 }
 
-/* A + in the cell's corner marks a quote. Hovering the cell, or opening the +,
-   shows it in a ruled panel just above the cell, two cells wide. */
+/* A + in the cell's corner marks a quote. Hovering or opening the + shows it
+   in an ink panel just above the cell, two cells wide. */
+/* The +: on a small gray square, which turns ink while the quote is open. */
 .more {
   all: unset;
   position: absolute;
@@ -439,16 +446,27 @@
   right: 8px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  background: #e6e5e0;
   color: var(--ink-soft);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .more svg {
   display: block;
+  width: 8px;
+  height: 8px;
   transition: transform 0.2s ease;
+}
+
+.quoteWrap[data-open] .more {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .more:focus-visible {
@@ -465,7 +483,8 @@
   display: grid;
   gap: 14px;
   padding: 22px 24px 20px;
-  background: var(--paper);
+  background: var(--ink);
+  color: var(--paper);
   border: 1px solid var(--ink);
   text-align: left;
   visibility: hidden;
@@ -483,9 +502,9 @@
   right: -1px;
 }
 
-.logos li:hover .quote,
-.quoteWrap[data-open] .quote,
-.quoteWrap:has(.more:focus-visible) .quote {
+/* Open while the pointer is on the + or the panel, or once the + is clicked
+   (LogoQuote sets data-open). */
+.quoteWrap[data-open] .quote {
   visibility: visible;
   opacity: 1;
   translate: 0 0;
@@ -494,7 +513,6 @@
     translate 0.15s ease;
 }
 
-.logos li:hover .more svg,
 .quoteWrap[data-open] .more svg {
   transform: rotate(45deg);
 }
@@ -505,9 +523,171 @@
   text-wrap: pretty;
 }
 
+/* Who said it: a small square portrait in black and white, then the name
+   over the role. */
 .quoteBy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
-  color: var(--ink-soft);
+  line-height: 1.35;
+  color: #a3a29c;
+}
+
+.quoteName {
+  display: block;
+  color: var(--paper);
+}
+
+.photo {
+  flex: none;
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  background: #3a3a37;
+  filter: grayscale(1);
+}
+
+/* ---------- Footer: the line, the lab and its links ---------- */
+
+/* Ink, edge to edge however wide the window. Its greys are tuned for ink. */
+.footer {
+  --f-soft: #8f8d86;
+  --f-rule: #2c2c2a;
+
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+
+/* Room above the footer; on a short page it grows, keeping the footer at
+   the window's foot. */
+.footerGap {
+  flex: 1 0 calc(var(--inset) * 3);
+}
+
+/* The lead: the lab's line, large, marked with the logo's orange square;
+   across from it, the email, the one thing to do. */
+.footerLead {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: end;
+  padding-block: calc(var(--inset) * 2) calc(var(--inset) * 1.5);
+  border-bottom: 1px solid var(--f-rule);
+}
+
+.footerLead > * {
+  padding-inline: var(--inset);
+}
+
+.footerLine {
+  grid-column: span 3;
+  margin: 0;
+  font-size: clamp(36px, 4.4vw, 72px);
+  line-height: 0.98;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.04em;
+}
+
+.pixel {
+  display: block;
+  width: 12px;
+  height: 12px;
+  margin-bottom: 28px;
+  background: var(--accent);
+}
+
+.footerWrite {
+  grid-column: span 2;
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+.footerWrite span {
+  font-size: 13px;
+  color: var(--f-soft);
+}
+
+.footerWrite a {
+  font-size: clamp(20px, 1.9vw, 30px);
+  letter-spacing: -0.02em;
+}
+
+/* The lab and its links on the partner grid's five columns: the lab across
+   two, a column each for Research, Company and Elsewhere. */
+.footerMain {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-block: 56px 64px;
+}
+
+.footerMain > * {
+  padding-inline: var(--inset);
+}
+
+.footerLab {
+  grid-column: span 2;
+}
+
+.footer .brand {
+  color: var(--paper);
+}
+
+.footerLab p {
+  max-width: 24em;
+  margin: 18px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--f-soft);
+}
+
+.footerCol h2 {
+  margin: 0 0 18px;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--f-soft);
+}
+
+.footerCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.footerCol a,
+.legal a {
+  transition: color 0.15s ease;
+}
+
+.footerCol a:hover,
+.legal a:hover {
+  color: var(--f-soft);
+}
+
+/* The last line, on its own rule. */
+.footerBase {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px var(--inset) 22px;
+  border-top: 1px solid var(--f-rule);
+  font-size: 13px;
+  color: var(--f-soft);
+}
+
+.legal {
+  display: flex;
+  gap: 20px;
 }
 
 /* ---------- Narrower screens: copy above, drawing below ---------- */
@@ -566,6 +746,31 @@
   .logos img {
     height: calc(var(--h) * 0.8);
   }
+
+  .footerLead {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+    padding-block: 48px 40px;
+  }
+
+  .footerLine,
+  .footerWrite {
+    grid-column: auto;
+  }
+
+  .footerMain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 40px;
+    padding-block: 40px 48px;
+  }
+
+  .footerMain > * {
+    padding-inline: var(--inset) 0;
+  }
+
+  .footerLab {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Phones: the nav folds into the menu (MobileMenu). */
@@ -585,6 +790,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .quote,
+  .more,
   .more svg,
   .field,
   .button::before,

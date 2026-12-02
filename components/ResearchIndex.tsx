@@ -1,88 +1,117 @@
+"use client";
+
+import { useLayoutEffect, useRef, useState } from "react";
 import { POSTS, formatDate, type Post } from "@/lib/posts";
+import site from "./site.module.css";
 import styles from "./research.module.css";
 
-// The research index, in three bands that each fill the frame's width:
-//   1. a header: the page's name beside one line on what we publish;
-//   2. the newest post, featured: its cover beside its title and summary;
-//   3. everything older, newest first, one post per row.
-// A post's cover is its lead figure when it has one; otherwise it's
-// typographic (the title, white on ink), so every post has one.
+// The research page: plates. A header (the page's name, and filters by
+// kind); the newest post as a large plate with its words beside it; then the
+// rest three to a row, each under its plate.
 
-const [LATEST, ...EARLIER] = POSTS;
+const KINDS = ["All", ...new Set(POSTS.map((p) => p.kind))];
+const plural = (k: string) => (k === "All" || k === "Manifesto" ? k : `${k}s`);
 
-function Cover({ post }: { post: Post }) {
-  if (post.cover) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img className={styles.figure} src={post.cover} alt="" />
-    );
-  }
+// A post's plate: its drawing on a tile, captioned like a drawing sheet with
+// the object and its scale. Gray, uncaptioned, until the post has one.
+function Plate({ post }: { post: Post }) {
+  const p = post.plate;
   return (
-    <span className={styles.typeCover}>
-      <span className={styles.coverKind}>{post.kind}</span>
-      <span className={styles.coverTitle}>{post.title}</span>
+    <span className={styles.plate}>
+      {p && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.src} alt="" />
+          <span className={styles.plateNote} aria-hidden>
+            <span>{p.object}</span>
+            <span>{p.scale}</span>
+          </span>
+        </>
+      )}
     </span>
   );
 }
 
-function Arrow() {
+function Meta({ post }: { post: Post }) {
   return (
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
-      <path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5" stroke="currentColor" strokeWidth="1.2" />
-    </svg>
+    <span className={styles.cardMeta}>
+      <span>{post.kind}</span>
+      <time dateTime={post.date}>{formatDate(post.date)}</time>
+    </span>
+  );
+}
+
+// The filters: the ink highlight slides to the chosen one.
+function Filters({ kind, setKind }: { kind: string; setKind: (k: string) => void }) {
+  const group = useRef<HTMLDivElement>(null);
+  const mark = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    const place = () => {
+      const on = group.current?.querySelector<HTMLButtonElement>('[aria-pressed="true"]');
+      if (!on || !mark.current) return;
+      mark.current.style.transform = `translateX(${on.offsetLeft}px)`;
+      mark.current.style.width = `${on.offsetWidth}px`;
+    };
+    place();
+    const ready = requestAnimationFrame(() => group.current?.setAttribute("data-ready", ""));
+    // Refit when the font loads or the layout changes.
+    const ro = new ResizeObserver(place);
+    if (group.current) ro.observe(group.current);
+    return () => {
+      cancelAnimationFrame(ready);
+      ro.disconnect();
+    };
+  }, [kind]);
+
+  return (
+    <div ref={group} className={styles.filters} role="group" aria-label="Show">
+      <span ref={mark} className={styles.filterMark} aria-hidden />
+      {KINDS.map((k) => (
+        <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+          {plural(k)}
+        </button>
+      ))}
+    </div>
   );
 }
 
 export default function ResearchIndex() {
+  const [kind, setKind] = useState("All");
+  const posts = kind === "All" ? POSTS : POSTS.filter((p) => p.kind === kind);
+  const [lead, ...rest] = posts;
+
   return (
     <>
-      <header className={styles.head}>
+      <header className={styles.plates}>
         <h1>Research</h1>
-        <p>
-          How AI agents behave when money is on the line: the benchmarks and environments we build, and what we
-          find in them.
-        </p>
+        <Filters kind={kind} setKind={setKind} />
       </header>
 
-      <section className={styles.featured} aria-label="Latest">
-        <a href={LATEST.href} className={styles.featuredLink}>
-          <span className={styles.featuredCover}>
-            <Cover post={LATEST} />
-          </span>
-          <span className={styles.featuredText}>
-            <span className={styles.meta}>
-              <span>Latest</span>
-              <span aria-hidden>·</span>
-              <span>{LATEST.kind}</span>
-              <span aria-hidden>·</span>
-              <time dateTime={LATEST.date}>{formatDate(LATEST.date)}</time>
-            </span>
-            <span className={styles.featuredTitle}>{LATEST.title}</span>
-            <span className={styles.featuredCopy}>{LATEST.copy}</span>
-            <span className={styles.read}>
-              Read <Arrow />
-            </span>
+      {lead && (
+        <a href={lead.href} className={styles.leadPlate}>
+          <Plate post={lead} />
+          <span className={styles.leadWords}>
+            <Meta post={lead} />
+            <span className={styles.leadTitle}>{lead.title}</span>
+            <span className={styles.leadCopy}>{lead.copy}</span>
+            <span className={`${site.plain} ${styles.leadMore}`}>Read the {lead.kind.toLowerCase()}</span>
           </span>
         </a>
-      </section>
-
-      {EARLIER.length > 0 && (
-        <ol className={styles.list} aria-label="More research">
-          {EARLIER.map((post) => (
-            <li key={post.slug}>
-              <a href={post.href}>
-                <time dateTime={post.date}>{formatDate(post.date)}</time>
-                <span className={styles.title}>{post.title}</span>
-                <span className={styles.copy}>{post.copy}</span>
-                <span className={styles.kind}>{post.kind}</span>
-                <span className={styles.go}>
-                  <Arrow />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
       )}
+
+      <ol className={styles.grid}>
+        {rest.map((post) => (
+          <li key={post.slug}>
+            <a href={post.href} className={styles.card}>
+              <Plate post={post} />
+              <Meta post={post} />
+              <span className={styles.cardTitle}>{post.title}</span>
+              <span className={styles.cardCopy}>{post.copy}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
     </>
   );
 }

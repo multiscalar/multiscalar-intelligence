@@ -4,13 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { FEATURED, GITHUB, GROUPS } from "@/components/ResearchMenu";
-import Socials from "@/components/Socials";
 import styles from "./mobile-menu.module.css";
 
 // Phones only: the header's links fold into a menu (burger) button that opens a
-// full screen panel: Company, then Research and Open source, which start
-// folded and open to show what the desktop Research panel holds (the latest
-// posts, the repositories). The social links sit at the bottom. The page
+// full screen panel: Research and Open source, which start folded and slide
+// open to show what the desktop Research panel holds (the latest
+// posts, the repositories), then Company. The page
 // behind stops scrolling; Esc, the close button or following a link closes it,
 // and Tab stays inside while it is open.
 
@@ -120,13 +119,7 @@ export default function MobileMenu() {
         </div>
 
         <div className={styles.body}>
-          <section className={styles.section}>
-            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab} onClick={go}>
-              Company
-            </Link>
-          </section>
-
-          <section className={styles.section}>
+          <section className={styles.section} style={{ "--i": 0 } as React.CSSProperties}>
             <button
               type="button"
               className={styles.head}
@@ -139,29 +132,31 @@ export default function MobileMenu() {
               Research
               <span className={styles.sign} aria-hidden />
             </button>
-            <ul id="menu-research" className={styles.list} hidden={!unfolded.research}>
-              <li>
-                <Link href={FEATURED.href} tabIndex={tab} onClick={go}>
-                  <span className={styles.title}>{FEATURED.title}</span>
-                  <span className={styles.meta}>{FEATURED.date}</span>
-                </Link>
-              </li>
-              {research.items.map((item) => (
-                <li key={item.href + item.title}>
-                  <Link href={item.href} tabIndex={tab} onClick={go}>
-                    <span className={styles.title}>{item.title}</span>
+            <div className={styles.fold} data-open={unfolded.research || undefined}>
+              <ul id="menu-research" className={styles.list} inert={!unfolded.research}>
+                <li>
+                  <Link href={FEATURED.href} tabIndex={tab} onClick={go}>
+                    <span className={styles.title}>{FEATURED.title}</span>
+                    <span className={styles.meta}>{FEATURED.date}</span>
                   </Link>
                 </li>
-              ))}
-              <li>
-                <Link className={styles.all} href={research.more.href} tabIndex={tab} onClick={go}>
-                  {research.more.label}
-                </Link>
-              </li>
-            </ul>
+                {research.items.map((item) => (
+                  <li key={item.href + item.title}>
+                    <Link href={item.href} tabIndex={tab} onClick={go}>
+                      <span className={styles.title}>{item.title}</span>
+                    </Link>
+                  </li>
+                ))}
+                <li>
+                  <Link className={styles.all} href={research.more.href} tabIndex={tab} onClick={go}>
+                    {research.more.label}
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </section>
 
-          <section className={styles.section}>
+          <section className={styles.section} style={{ "--i": 1 } as React.CSSProperties}>
             <button
               type="button"
               className={styles.head}
@@ -173,26 +168,32 @@ export default function MobileMenu() {
               Open source
               <span className={styles.sign} aria-hidden />
             </button>
-            <ul id="menu-code" className={styles.list} hidden={!unfolded.code}>
-              {openSource.items.map((item) => (
-                <li key={item.title}>
-                  <a className={styles.repo} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
-                    <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden>
-                      <path d={GITHUB} fill="currentColor" />
-                    </svg>
-                    <span className={styles.title}>{item.title}</span>
+            <div className={styles.fold} data-open={unfolded.code || undefined}>
+              <ul id="menu-code" className={styles.list} inert={!unfolded.code}>
+                {openSource.items.map((item) => (
+                  <li key={item.title}>
+                    <a className={styles.repo} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
+                      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden>
+                        <path d={GITHUB} fill="currentColor" />
+                      </svg>
+                      <span className={styles.title}>{item.title}</span>
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a className={styles.all} href={openSource.more.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
+                    {openSource.more.label}
                   </a>
                 </li>
-              ))}
-              <li>
-                <a className={styles.all} href={openSource.more.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
-                  {openSource.more.label}
-                </a>
-              </li>
-            </ul>
+              </ul>
+            </div>
           </section>
 
-          <Socials className={styles.socials} />
+          <section className={styles.section} style={{ "--i": 2 } as React.CSSProperties}>
+            <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab} onClick={go}>
+              Company
+            </Link>
+          </section>
         </div>
       </div>
     </>
