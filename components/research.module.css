@@ -275,7 +275,7 @@ li[data-active] .title {
 .sideItem .picture {
   height: 100%;
   width: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1;
   margin: 0;
 }
 
@@ -295,7 +295,7 @@ li[data-active] .title {
   line-height: 1.2;
   font-weight: 500;
   letter-spacing: -0.015em;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
 
 .sideItem:hover .sideTitle {
