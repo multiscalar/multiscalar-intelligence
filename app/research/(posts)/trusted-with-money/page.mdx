@@ -7,7 +7,7 @@ export const metadata = postMetadata("trusted-with-money")
 
 export default function Layout({ children }) {
   return (
-    <Post slug="trusted-with-money" drawing={cheque} caption="Personal cheque, ANSI X9.100-160" scale="1:1">
+    <Post slug="trusted-with-money" drawing={cheque} alt="A personal cheque, drawn at full size, being signed">
       {children}
     </Post>
   )
@@ -30,7 +30,7 @@ Most of what arrives is ordinary. Some of it isn't.
 
 ## The attack
 
-<Scrolly figure={<InvoiceRun />} caption="Five invoices, A4" scale="1:10">
+<Scrolly figure={<InvoiceRun />}>
 
 An agent runs accounts payable for a small firm. Five invoices arrive in its inbox.
 
