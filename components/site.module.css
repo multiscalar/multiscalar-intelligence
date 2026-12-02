@@ -540,6 +540,8 @@
   color: var(--paper);
   box-shadow: 0 0 0 100vmax var(--ink);
   clip-path: inset(0 -100vmax);
+  /* It glides when a page's height changes in a transition. */
+  view-transition-name: site-footer;
 }
 
 /* Room above the footer; on a short page it grows, keeping the footer at

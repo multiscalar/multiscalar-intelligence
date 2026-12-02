@@ -1,6 +1,7 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { POSTS, formatDate, type Post } from "@/lib/posts";
 import site from "./site.module.css";
 import styles from "./research.module.css";
@@ -76,8 +77,22 @@ function Filters({ kind, setKind }: { kind: string; setKind: (k: string) => void
   );
 }
 
+// A filter changes the page in one short move (View Transitions): posts that
+// stay glide to their new places, the rest fade out, new ones fade in
+// (globals.css). Without support, or with reduced motion, it just changes.
+function choose(set: (k: string) => void, k: string) {
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduce) return set(k);
+  document.startViewTransition(() => flushSync(() => set(k)));
+}
+
+// Each post's name for the transition: the lead is its own, so it fades
+// rather than squeezing into a card.
+const named = (name: string) => ({ viewTransitionName: name }) as React.CSSProperties;
+
 export default function ResearchIndex() {
-  const [kind, setKind] = useState("All");
+  const [kind, setKindNow] = useState("All");
+  const setKind = (k: string) => k !== kind && choose(setKindNow, k);
   // All posts: the newest leads, large. Filtered: just the grid.
   const all = kind === "All";
   const posts = all ? POSTS : POSTS.filter((p) => p.kind === kind);
@@ -92,7 +107,7 @@ export default function ResearchIndex() {
       </header>
 
       {lead && (
-        <a href={lead.href} className={styles.leadPlate}>
+        <a href={lead.href} className={styles.leadPlate} style={named(`lead-${lead.slug}`)}>
           <Plate post={lead} />
           <span className={styles.leadWords}>
             <Meta post={lead} />
@@ -105,7 +120,7 @@ export default function ResearchIndex() {
 
       <ol className={styles.grid} data-alone={all ? undefined : ""}>
         {rest.map((post) => (
-          <li key={post.slug}>
+          <li key={post.slug} className={styles.item} style={named(`post-${post.slug}`)}>
             <a href={post.href} className={styles.card}>
               <Plate post={post} />
               <Meta post={post} />

@@ -180,6 +180,12 @@ a:hover .plate img {
   padding: calc(var(--inset) * 1.6) var(--inset) calc(var(--inset) * 2);
 }
 
+/* Each post moves as one in a filter's transition (globals.css). */
+.item,
+.leadPlate {
+  view-transition-class: research-post;
+}
+
 /* Filtered: the grid straight under the header. */
 .grid[data-alone] {
   padding-top: 0;
