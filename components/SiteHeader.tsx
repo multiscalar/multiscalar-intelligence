@@ -20,9 +20,10 @@ const SOCIALS = [
 export default function SiteHeader() {
   return (
     <header className={styles.bar}>
-      {/* The wordmark, set in the site's typeface (Space Grotesk). */}
+      {/* The wordmark, set in the site's typeface (Space Grotesk). On phones
+          the two words stack, so the nav keeps room for both links. */}
       <Link className={styles.brand} href="/">
-        Multiscalar Intelligence
+        <span>Multiscalar</span> <span>Intelligence</span>
       </Link>
       <nav className={styles.nav} aria-label="Main">
         <ResearchMenu />

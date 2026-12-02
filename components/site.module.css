@@ -366,9 +366,21 @@
   }
 }
 
-/* Phones keep only the two icons. */
+/* Phones: the wordmark stacks and the social icons go, so both links fit. */
 @media (max-width: 560px) {
-  .nav > a {
+  .brand {
+    line-height: 1.25;
+  }
+
+  .brand span {
+    display: block;
+  }
+
+  .nav {
+    gap: 24px;
+  }
+
+  .socials {
     display: none;
   }
 }

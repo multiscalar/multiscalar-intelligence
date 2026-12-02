@@ -10,6 +10,10 @@
   font: inherit;
 }
 
+.link {
+  display: none;
+}
+
 .trigger:hover,
 .trigger[aria-expanded="true"] {
   color: var(--ink-soft);
@@ -193,6 +197,10 @@
   .trigger,
   .panel {
     display: none;
+  }
+
+  .link {
+    display: inline;
   }
 }
 

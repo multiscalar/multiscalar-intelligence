@@ -102,6 +102,10 @@ export default function ResearchMenu() {
       >
         Research
       </button>
+      {/* Phones skip the panel: Research is a plain link to the index. */}
+      <a className={styles.link} href="/research/" data-current={current || undefined}>
+        Research
+      </a>
 
       <div
         ref={panel}
