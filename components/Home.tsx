@@ -1,4 +1,4 @@
-import MarketField from "@/components/MarketField";
+import Scales from "@/components/Scales";
 import SiteHeader from "@/components/SiteHeader";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
@@ -31,7 +31,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <MarketField className={styles.field} span={0.85} />
+              <Scales />
             </div>
           </section>
 

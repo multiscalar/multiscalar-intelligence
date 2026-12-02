@@ -2,11 +2,9 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: two halves, then the partners. The left half holds the copy, the
-   right one a market drawn in dots (MarketField). The hero takes the height
-   the viewport leaves after the header and two rows of partners, so the
-   partners stay in the first view on laptop screens. The partners sit in
-   rows of five ruled cells. */
+   Home: the hero, then the partners. The hero is two halves, the copy and
+   plans of real objects at every scale (Scales), as tall as the window less
+   one row of partners. The partners sit in rows of five ruled cells. */
 
 .page {
   --paper: var(--bg, #f4f3ee); /* --bg: the dev background switcher (FontTrial) */
@@ -120,11 +118,12 @@
 
 /* ---------- Hero: two halves ---------- */
 
+/* Two halves, as tall as the window less the header and one row of
+   partners, so the first row sits on the fold. */
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  /* The viewport, less the header and two partner rows (and their rules). */
-  height: clamp(440px, calc(100svh - var(--bar-h) - 2 * var(--logo-h) - 3px), 820px);
+  height: clamp(440px, calc(100svh - var(--bar-h) - var(--logo-h) - 2px), 960px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -262,7 +261,6 @@
 .port {
   position: relative;
   min-width: 0;
-  cursor: crosshair;
 }
 
 .field {
@@ -277,6 +275,111 @@
 
 .field[data-ready] {
   opacity: 1;
+}
+
+/* ---------- The hero drawing: plans at every scale (Scales) ---------- */
+
+.scales {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.plan {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--inset) * 1.5);
+}
+
+/* One zoom for every plan (--w, set by Scales), shrinking only to fit. */
+.plan svg {
+  display: block;
+  width: min(var(--w), 100%);
+  max-height: 100%;
+  overflow: visible;
+}
+
+.plan svg text {
+  font-family: inherit;
+}
+
+.ladder {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px var(--inset);
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.rungs {
+  display: flex;
+  gap: 14px;
+}
+
+.rungs span {
+  color: #b3b0a6;
+  transition: color 0.3s ease;
+}
+
+.rungs [data-current] {
+  color: var(--ink);
+}
+
+/* Lines draw themselves, then fills, labels and hidden lines come in; the
+   plan fades before the next one (HOLD in Scales.tsx, less the fade). */
+@media (prefers-reduced-motion: no-preference) {
+  .plan {
+    animation: plan-out 0.4s ease 3.4s forwards;
+  }
+
+  .plan svg [pathLength] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: plan-draw 1.2s cubic-bezier(0.5, 0, 0.2, 1) forwards;
+  }
+
+  .plan svg :is([fill="#ff5b1a"], [fill="#0a0a0a"]) {
+    fill-opacity: 0;
+    animation:
+      plan-draw 1.2s cubic-bezier(0.5, 0, 0.2, 1) forwards,
+      plan-fill 0.35s ease 1s forwards;
+  }
+
+  .plan svg :is(text, [stroke-dasharray]) {
+    opacity: 0;
+    animation: plan-in 0.4s ease 0.9s forwards;
+  }
+}
+
+@keyframes plan-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes plan-fill {
+  to {
+    fill-opacity: 1;
+  }
+}
+
+@keyframes plan-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes plan-out {
+  to {
+    opacity: 0;
+  }
 }
 
 /* ---------- Partners: rows of five ---------- */
