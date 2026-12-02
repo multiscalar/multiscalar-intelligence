@@ -13,10 +13,11 @@ import styles from "./research.module.css";
 const YEARS = [...new Set(POSTS.map((p) => p.date.slice(0, 4)))];
 
 function Cover({ post }: { post: Post }) {
-  if (post.cover) {
+  const src = post.lead ?? post.cover;
+  if (src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img className={styles.figure} src={post.cover} alt="" />
+      <img className={styles.figure} src={src} alt="" />
     );
   }
   return (
