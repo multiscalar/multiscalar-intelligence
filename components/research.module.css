@@ -168,8 +168,7 @@ li[data-active] .title {
 .switcher {
   display: flex;
   gap: 4px;
-  padding: 10px var(--inset);
-  border-bottom: 1px solid var(--line);
+  padding: 10px var(--inset) 0;
 }
 
 .switcher button {
@@ -191,12 +190,15 @@ li[data-active] .title {
   overflow-x: clip;
 }
 
+/* No rules between posts: whitespace does the separating. */
 .grid,
 .magazine {
   list-style: none;
-  margin: 0 -1px 0 0;
-  padding: 0;
+  margin: 0;
+  padding: var(--inset);
   display: grid;
+  column-gap: var(--inset);
+  row-gap: calc(var(--inset) * 1.75);
 }
 
 .grid {
@@ -205,12 +207,6 @@ li[data-active] .title {
 
 .magazine {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.grid li,
-.magazine li {
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .grid .wide {
@@ -222,7 +218,6 @@ li[data-active] .title {
   flex-direction: column;
   gap: 10px;
   height: 100%;
-  padding: var(--inset);
 }
 
 /* The cover: the post's drawing on paper, or gray until it has one. */
@@ -250,9 +245,6 @@ li[data-active] .title {
   height: 100%;
   object-fit: contain;
   padding: 6%;
-  background: var(--paper);
-  outline: 1px solid var(--line);
-  outline-offset: -1px;
   transition: transform 0.4s ease;
 }
 
@@ -301,9 +293,14 @@ li[data-active] .title {
 
 /* ---------- Index: full-width rows by year ---------- */
 
+.table {
+  padding-bottom: var(--inset);
+}
+
+/* One rule per year, none between posts. */
 .table h2 {
-  margin: 0;
-  padding: 14px var(--inset);
+  margin: var(--inset) var(--inset) 4px;
+  padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   font-size: 14px;
   font-weight: 400;
@@ -316,21 +313,18 @@ li[data-active] .title {
   padding: 0;
 }
 
-.table li {
-  border-bottom: 1px solid var(--line);
-}
-
 .table a {
   display: grid;
   grid-template-columns: 9em minmax(0, 1fr) minmax(0, 1fr) 7em;
   column-gap: 24px;
   align-items: baseline;
-  padding: 22px var(--inset);
-  transition: background-color 0.2s ease;
+  padding: 16px var(--inset);
 }
 
-.table a:hover {
-  background: #eeeeeb;
+.table a:hover .rowTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 .table time,

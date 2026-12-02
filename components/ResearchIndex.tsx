@@ -111,8 +111,6 @@ function Card({ post, className }: { post: Post; className?: string }) {
   );
 }
 
-// The cells draw their own right and bottom rules; the wrapper clips the
-// last column's right rule at the page edge.
 function Grid() {
   return (
     <div className={styles.clip}>
