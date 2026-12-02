@@ -9,7 +9,7 @@
 .page {
   --paper: var(--bg, #f6f6f4); /* --bg: the dev background switcher (FontTrial) */
   --line: #dad8cf;
-  --ink: #0a0a0a;
+  --ink: #1c1c1a;
   --ink-soft: #57554f;
   --accent: #ff5b1a;
   --inset: clamp(24px, 3vw, 48px);

@@ -43,12 +43,12 @@
 /* The scale bar: its length is the distance in its label, on screen. */
 .scaleBar {
   height: 5px;
-  border: 1px solid var(--ink, #0a0a0a);
+  border: 1px solid var(--ink, #1c1c1a);
   border-top: 0;
 }
 
 .ratio {
   min-width: 6.5em;
   text-align: right;
-  color: var(--ink, #0a0a0a);
+  color: var(--ink, #1c1c1a);
 }
