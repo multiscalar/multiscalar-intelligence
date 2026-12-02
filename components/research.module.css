@@ -245,6 +245,12 @@ a:hover .plate img {
     aspect-ratio: 4 / 3;
   }
 
+  /* On a phone the whole post is the tap target; the link line would only
+     repeat it. */
+  .leadMore {
+    display: none;
+  }
+
   .grid {
     grid-template-columns: minmax(0, 1fr);
   }
