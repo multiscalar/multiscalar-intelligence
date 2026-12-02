@@ -515,12 +515,12 @@ const MIN_LABEL = 7; // px: the label's smallest size on screen
 // their width however far the view zooms.
 const PENS = `
 .zoom-world * { vector-effect: non-scaling-stroke; }
-.zoom-world .k, .zoom-world .d, .zoom-world .r, .zoom-world .h { fill: none; stroke: #1c1c1a; }
+.zoom-world .k, .zoom-world .d, .zoom-world .r, .zoom-world .h { fill: none; stroke: #141413; }
 .zoom-world .k { stroke-width: 1.2; }
 .zoom-world .d { stroke-width: 0.6; }
 .zoom-world .r { stroke: #9d9a91; stroke-width: 0.5; }
 .zoom-world .h { stroke: #57554f; stroke-width: 0.6; stroke-dasharray: 4 3; }
-.zoom-world .f { fill: #1c1c1a; }
+.zoom-world .f { fill: #141413; }
 .zoom-world .o { fill: #ff5b1a; }
 .zoom-world text { fill: #57554f; font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
 `;
