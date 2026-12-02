@@ -193,8 +193,6 @@ export default function MobileMenu() {
               Company
             </Link>
           </section>
-
-        </div>
         </div>
       </div>
     </>
