@@ -1,6 +1,7 @@
 import Link from "next/link";
 import LogoQuote from "@/components/LogoQuote";
 import SiteHeader from "@/components/SiteHeader";
+import ZoomSwitch from "@/components/zoom/ZoomSwitch";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
@@ -39,7 +40,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <div className={styles.placeholder} aria-hidden />
+              <ZoomSwitch />
             </div>
           </section>
 

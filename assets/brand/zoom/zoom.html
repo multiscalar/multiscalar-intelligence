@@ -1,9 +1,9 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zoom, label to port</title>
-<!-- The zoom from a shipping label out to a port, on its own: open this file
-     in a browser. The code is the site's (components/zoom/), built into
+<title>Zoom</title>
+<!-- The zoom on its own: chip to port, or price to world with ?market.
+     Open this file in a browser. The code is the site's (components/zoom/), built into
      zoom.js by build.mjs. -->
 <style>
   :root { --paper: #f6f6f4; --ink: #141413; --soft: #57554f; --line: #dad8cf; }
@@ -28,5 +28,8 @@
 <script src="zoom.js"></script>
 <script>
   const $ = (id) => document.getElementById(id);
-  window.mountZoom($("world"), { name: $("name"), bar: $("bar"), barLabel: $("barLabel"), scale: $("scale") });
+  // ?market for the price-to-world zoom; the chip-to-port one otherwise.
+  const key = Object.keys(window.ZOOM_WORLDS).find((k) => location.search.includes(k)) || "port";
+  const world = window.ZOOM_WORLDS[key];
+  window.mountZoom($("world"), world, { name: $("name"), bar: $("bar"), barLabel: $("barLabel"), scale: $("scale") });
 </script>

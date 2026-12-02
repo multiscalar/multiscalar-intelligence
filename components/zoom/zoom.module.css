@@ -1,18 +1,9 @@
-/* The zoom (Zoom.tsx): the drawing fills its parent, the caption runs along
-   the bottom. The drawing's pens are set in engine.ts. */
-
-.zoom {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
+/* The zoom (Zoom.tsx): the drawing fills its parent. Its pens are set in
+   engine.ts. */
 
 .world {
-  position: relative;
-  flex: 1;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -22,33 +13,42 @@
   opacity: 1;
 }
 
-.caption {
+@media (prefers-reduced-motion: reduce) {
+  .world {
+    transition: none;
+  }
+}
+
+/* The switch between the two zooms (ZoomSwitch.tsx): two ruled cells in the
+   top corner, the chosen one in ink. */
+.switch {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  right: 16px;
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 14px var(--inset, 24px);
-  border-top: 1px solid var(--line, #dad8cf);
-  font-size: 14px;
+  background: var(--paper, #f6f6f4);
+  border: 1px solid var(--line, #dad8cf);
+  font-size: 13px;
+}
+
+.switch button {
+  all: unset;
+  cursor: pointer;
+  padding: 6px 11px;
   color: var(--ink-soft, #57554f);
-  font-variant-numeric: tabular-nums;
 }
 
-.measure {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.switch button + button {
+  border-left: 1px solid var(--line, #dad8cf);
 }
 
-/* The scale bar: its length is the distance in its label, on screen. */
-.scaleBar {
-  height: 5px;
-  border: 1px solid var(--ink, #141413);
-  border-top: 0;
+.switch button[aria-pressed="true"] {
+  background: var(--ink, #141413);
+  color: #fff;
 }
 
-.ratio {
-  min-width: 6.5em;
-  text-align: right;
-  color: var(--ink, #141413);
+.switch button:focus-visible {
+  outline: 2px solid var(--accent, #ff5b1a);
+  outline-offset: 1px;
 }
