@@ -559,7 +559,7 @@
   filter: grayscale(1);
 }
 
-/* ---------- Footer: the line, the lab and its links ---------- */
+/* ---------- Footer: the lab and its links ---------- */
 
 /* Ink, edge to edge however wide the window. Its greys are tuned for ink. */
 .footer {
@@ -580,62 +580,12 @@
   flex: 1 0 calc(var(--inset) * 3);
 }
 
-/* The lead: the lab's line, large, marked with the logo's orange square;
-   across from it, the email, the one thing to do. */
-.footerLead {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  align-items: end;
-  padding-block: calc(var(--inset) * 2) calc(var(--inset) * 1.5);
-  border-bottom: 1px solid var(--f-rule);
-}
-
-.footerLead > * {
-  padding-inline: var(--inset);
-}
-
-.footerLine {
-  grid-column: span 3;
-  margin: 0;
-  font-size: clamp(36px, 4.4vw, 72px);
-  line-height: 0.98;
-  font-weight: 500;
-  font-stretch: 112%;
-  letter-spacing: -0.04em;
-}
-
-.pixel {
-  display: block;
-  width: 12px;
-  height: 12px;
-  margin-bottom: 28px;
-  background: var(--accent);
-}
-
-.footerWrite {
-  grid-column: span 2;
-  display: grid;
-  justify-items: start;
-  gap: 10px;
-  padding-bottom: 6px;
-}
-
-.footerWrite span {
-  font-size: 13px;
-  color: var(--f-soft);
-}
-
-.footerWrite a {
-  font-size: clamp(20px, 1.9vw, 30px);
-  letter-spacing: -0.02em;
-}
-
 /* The lab and its links on the partner grid's five columns: the lab across
    two, a column each for Research, Company and Elsewhere. */
 .footerMain {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  padding-block: 56px 64px;
+  padding-block: 64px 72px;
 }
 
 .footerMain > * {
@@ -657,6 +607,12 @@
   font-size: 15px;
   line-height: 1.5;
   color: var(--f-soft);
+}
+
+.footerEmail {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 15px;
 }
 
 .footerCol h2 {
@@ -767,17 +723,6 @@
 
   .logos img {
     height: calc(var(--h) * 0.8);
-  }
-
-  .footerLead {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 32px;
-    padding-block: 48px 40px;
-  }
-
-  .footerLine,
-  .footerWrite {
-    grid-column: auto;
   }
 
   .footerMain {
