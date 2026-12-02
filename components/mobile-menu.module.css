@@ -91,12 +91,12 @@
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 18px var(--inset);
+  padding: 20px var(--inset);
   cursor: pointer;
-  font-size: 22px;
-  line-height: 1.2;
+  font-size: 28px;
+  line-height: 1.1;
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 /* A tap answers at once: the row dims while pressed, without the grey
@@ -155,16 +155,48 @@
   transform: rotate(0deg);
 }
 
+/* A section's list slides open: its height eases from nothing to its own,
+   its items fading in a beat behind. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.fold[data-open] {
+  grid-template-rows: 1fr;
+}
+
+.fold > .list {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  translate: 0 -6px;
+  transition:
+    opacity 0.2s ease,
+    translate 0.2s ease;
+}
+
+.fold[data-open] > .list {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.25s ease 0.06s,
+    translate 0.25s ease 0.06s;
+}
+
 .list {
   list-style: none;
   margin: 0;
-  padding: 2px var(--inset) 24px;
+  padding: 0 var(--inset);
   display: grid;
   gap: 14px;
 }
 
-.list[hidden] {
-  display: none;
+/* The space under an open list rides inside the fold, so it closes too. */
+.list::after {
+  content: "";
+  height: 10px;
 }
 
 .all {
@@ -205,23 +237,59 @@
   margin-top: 3px;
 }
 
-.socials {
-  display: flex;
-  align-items: center;
-  gap: 24px;
+/* The foot, at the bottom of the screen: the one thing to do, then where
+   else to find the lab. */
+.foot {
   margin-top: auto;
-  padding: 28px var(--inset) 36px;
+  display: grid;
+  gap: 18px;
+  padding: 32px var(--inset) max(28px, env(safe-area-inset-bottom));
 }
 
-.socials a {
+.talk {
   display: block;
-  line-height: 0;
+  padding: 16px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font-size: 16px;
+  text-align: center;
+}
+
+.elsewhere {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+/* Opening the menu, its rows arrive in turn: a short fade and rise. */
+.panel[data-open] .section,
+.panel[data-open] .foot {
+  animation: arrive 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .sign::after,
   .panel,
-  .panel[data-open] {
+  .panel[data-open],
+  .fold,
+  .fold > .list,
+  .fold[data-open] > .list {
     transition: none;
+  }
+
+  .panel[data-open] .section,
+  .panel[data-open] .foot {
+    animation: none;
   }
 }
