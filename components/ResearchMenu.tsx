@@ -45,7 +45,8 @@ const CLOSE_DELAY = 160;
 
 export default function ResearchMenu() {
   const [open, setOpen] = useState(false);
-  const current = usePathname()?.startsWith("/research") ?? false;
+  const pathname = usePathname() ?? "";
+  const current = pathname.startsWith("/research");
   const trigger = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const closeTimer = useRef(0);
@@ -59,6 +60,9 @@ export default function ResearchMenu() {
     window.clearTimeout(closeTimer.current);
     closeTimer.current = window.setTimeout(() => setOpen(false), CLOSE_DELAY);
   };
+
+  // A new page closes the panel.
+  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -87,22 +91,39 @@ export default function ResearchMenu() {
     setOpen(false);
   };
 
+  // "Research" itself goes to the research page; hovering it opens the panel.
+  // The chevron beside it opens the panel for keyboards and touch.
   return (
     <>
-      <button
-        ref={trigger}
-        type="button"
-        className={styles.trigger}
-        data-current={current || undefined}
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((o) => !o)}
+      <span
+        className={styles.entry}
         onPointerEnter={(e) => e.pointerType === "mouse" && show()}
         onPointerLeave={(e) => e.pointerType === "mouse" && hideSoon()}
-        onBlur={onBlur}
       >
-        Research
-      </button>
+        <Link
+          href="/research/"
+          className={styles.link}
+          aria-current={pathname === "/research/" || pathname === "/research" ? "page" : undefined}
+          data-current={current || undefined}
+          data-open={open || undefined}
+        >
+          Research
+        </Link>
+        <button
+          ref={trigger}
+          type="button"
+          className={styles.trigger}
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label="Show the latest research"
+          onClick={() => setOpen((o) => !o)}
+          onBlur={onBlur}
+        >
+          <svg viewBox="0 0 10 10" width="10" height="10" aria-hidden>
+            <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          </svg>
+        </button>
+      </span>
 
       <div
         ref={panel}

@@ -102,7 +102,8 @@ export default function MobileMenu() {
       >
         <div className={styles.top}>
           <Link className={styles.brand} href="/" tabIndex={tab} onClick={go}>
-            Multiscalar Intelligence
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
           </Link>
           <button
             ref={close}

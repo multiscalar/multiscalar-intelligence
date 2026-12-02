@@ -139,14 +139,16 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* The wordmark: Space Grotesk in wide-tracked capitals. */
+/* The wordmark: Montserrat, drawn as outlines. */
 .brand {
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  display: block;
+  line-height: 0;
+}
+
+.brand img {
+  display: block;
+  width: 232px;
+  height: auto;
 }
 
 .nav {
@@ -515,9 +517,8 @@
     --bar-h: 56px;
   }
 
-  .brand {
-    font-size: 11px;
-    letter-spacing: 0.14em;
+  .brand img {
+    width: 180px;
   }
 
   .hero {
