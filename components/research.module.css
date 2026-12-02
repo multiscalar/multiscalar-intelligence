@@ -73,7 +73,7 @@
   font-stretch: 112%;
   letter-spacing: -0.025em;
   text-wrap: balance;
-  color: #a3a9a6;
+  color: #a19f97;
   transition: color 0.25s ease;
 }
 
@@ -138,7 +138,7 @@ li[data-active] .title {
 
 .coverKind {
   font-size: 14px;
-  color: #a3a9a6;
+  color: #a19f97;
 }
 
 .coverText {
@@ -150,7 +150,7 @@ li[data-active] .title {
   max-width: 28em;
   font-size: 17px;
   line-height: 1.45;
-  color: #a3a9a6;
+  color: #a19f97;
 }
 
 .coverTitle {

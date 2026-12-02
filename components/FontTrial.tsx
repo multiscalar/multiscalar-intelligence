@@ -2,10 +2,18 @@
 
 import { useEffect, useState } from "react";
 
-// Development only: switch the page between Archivo and trial fonts kept in
-// public/_trial-fonts/ (git-ignored). Renders nothing in production.
+// Development only: switch the page between Space Grotesk (the site's
+// typeface), Archivo, and trial fonts kept in public/_trial-fonts/
+// (git-ignored). Renders nothing in production.
+//
+// The swatches set the page background (the --bg variable read by
+// site.module.css and globals.css); the choice goes in the URL as ?bg=.
+//
+// The × folds the switcher into a small "Aa" tab in the corner; clicking the
+// tab opens it again. The choice is remembered (localStorage) across reloads.
 
 const FONTS = [
+  { id: "space-grotesk", label: "Space Grotesk" },
   { id: "archivo", label: "Archivo" },
   { id: "diatype", label: "Diatype" },
   { id: "gt-standard", label: "GT Standard" },
@@ -16,10 +24,17 @@ const FONTS = [
   { id: "hanken", label: "Hanken" },
 ];
 
+// Background candidates. The first is the site's paper colour.
+const BGS = ["#f4f3ee", "#f1f2ef", "#f6f6f4", "#ffffff"];
+
+const DEFAULT = "space-grotesk";
+const HIDDEN_KEY = "font-trial-hidden";
 const DEV = process.env.NODE_ENV === "development";
 
 export default function FontTrial() {
-  const [font, setFont] = useState("archivo");
+  const [font, setFont] = useState(DEFAULT);
+  const [hidden, setHidden] = useState(false);
+  const [bg, setBg] = useState(BGS[0]);
 
   useEffect(() => {
     if (!DEV) return;
@@ -29,6 +44,9 @@ export default function FontTrial() {
     document.head.appendChild(link);
     const initial = new URLSearchParams(location.search).get("font");
     if (initial) setFont(initial);
+    const initialBg = new URLSearchParams(location.search).get("bg");
+    if (initialBg && /^[0-9a-f]{6}$/i.test(initialBg)) setBg(`#${initialBg.toLowerCase()}`);
+    setHidden(localStorage.getItem(HIDDEN_KEY) === "1");
     return () => link.remove();
   }, []);
 
@@ -36,12 +54,61 @@ export default function FontTrial() {
     if (!DEV) return;
     document.documentElement.dataset.font = font;
     const url = new URL(location.href);
-    if (font === "archivo") url.searchParams.delete("font");
+    if (font === DEFAULT) url.searchParams.delete("font");
     else url.searchParams.set("font", font);
     history.replaceState(null, "", url);
   }, [font]);
 
+  useEffect(() => {
+    if (!DEV) return;
+    const root = document.documentElement;
+    const url = new URL(location.href);
+    if (bg === BGS[0]) {
+      root.style.removeProperty("--bg");
+      url.searchParams.delete("bg");
+    } else {
+      root.style.setProperty("--bg", bg);
+      url.searchParams.set("bg", bg.slice(1));
+    }
+    history.replaceState(null, "", url);
+  }, [bg]);
+
   if (!DEV) return null;
+
+  const toggle = (next: boolean) => {
+    setHidden(next);
+    if (next) localStorage.setItem(HIDDEN_KEY, "1");
+    else localStorage.removeItem(HIDDEN_KEY);
+  };
+
+  if (hidden) {
+    return (
+      <button
+        type="button"
+        data-font-trial
+        onClick={() => toggle(false)}
+        aria-label="Show the font switcher"
+        title="Show the font switcher"
+        style={{
+          all: "unset",
+          position: "fixed",
+          right: 16,
+          bottom: 16,
+          zIndex: 10,
+          cursor: "pointer",
+          padding: "6px 10px",
+          background: "#fff",
+          border: "1px solid #dfe2e0",
+          color: "#141716",
+          fontSize: 13,
+          fontFamily: "system-ui, sans-serif",
+          opacity: 0.7,
+        }}
+      >
+        Aa
+      </button>
+    );
+  }
 
   return (
     <div
@@ -77,6 +144,44 @@ export default function FontTrial() {
           {f.label}
         </button>
       ))}
+      <span style={{ display: "flex", alignItems: "center", gap: 6, padding: "0 6px", marginLeft: 4, borderLeft: "1px solid #dfe2e0" }}>
+        {BGS.map((c) => (
+          <button
+            key={c}
+            type="button"
+            onClick={() => setBg(c)}
+            aria-label={`Background ${c}`}
+            title={c.toUpperCase()}
+            style={{
+              all: "unset",
+              cursor: "pointer",
+              width: 18,
+              height: 18,
+              background: c,
+              border: "1px solid #c9cdcb",
+              outline: bg === c ? "2px solid #141716" : "none",
+              outlineOffset: 1,
+            }}
+          />
+        ))}
+      </span>
+      <button
+        type="button"
+        onClick={() => toggle(true)}
+        aria-label="Hide the font switcher"
+        title="Hide the font switcher"
+        style={{
+          all: "unset",
+          cursor: "pointer",
+          padding: "6px 10px",
+          marginLeft: 4,
+          borderLeft: "1px solid #dfe2e0",
+          color: "#545b58",
+          fontFamily: "system-ui, sans-serif",
+        }}
+      >
+        ×
+      </button>
     </div>
   );
 }

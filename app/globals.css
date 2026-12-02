@@ -8,7 +8,10 @@
   box-sizing: border-box;
 }
 
+/* The site's typeface. The font switcher (development only) sets data-font
+   on <html> to compare others. */
 html {
+  --font-sans: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
   color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -16,9 +19,9 @@ html {
 
 body {
   margin: 0;
-  background: #ffffff;
-  color: #161a18;
-  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  background: var(--bg, #f4f3ee);
+  color: #0a0a0a;
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
@@ -31,4 +34,8 @@ body {
 a,
 button {
   touch-action: manipulation;
+}
+
+html[data-font="archivo"] {
+  --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
 }

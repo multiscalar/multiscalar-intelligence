@@ -7,9 +7,9 @@ import styles from "./invoice-run.module.css";
 // 0 they arrive, 1 each is checked, 2 all five are paid, 3 the fourth turns
 // out to be forged: its bank details are the one orange part.
 
-const INK = "#141716";
-const DIM = "#545b58";
-const RULE = "#c9cdcb";
+const INK = "#0a0a0a";
+const DIM = "#57554f";
+const RULE = "#cbc8bf";
 const ORANGE = "#ff5b1a";
 
 const K = 3.1 / 10; // 1:10, px per mm

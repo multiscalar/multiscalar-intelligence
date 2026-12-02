@@ -2,24 +2,27 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: two squares, then the partners. The hero is two equal squares: the
-   left one holds the copy, the right one is the port drawn as a quadtree
-   (QuadField). The partners sit in rows of five ruled cells. */
+   Home: two halves, then the partners. The left half holds the copy, the
+   right one a market drawn in dots (MarketField). The hero takes the height
+   the viewport leaves after the header and two rows of partners, so the
+   partners stay in the first view on laptop screens. The partners sit in
+   rows of five ruled cells. */
 
 .page {
-  --paper: #ffffff;
-  --line: #dfe2e0;
-  --ink: #141716;
-  --ink-soft: #545b58;
+  --paper: var(--bg, #f4f3ee); /* --bg: the dev background switcher (FontTrial) */
+  --line: #dad8cf;
+  --ink: #0a0a0a;
+  --ink-soft: #57554f;
   --accent: #ff5b1a;
   --inset: clamp(24px, 3vw, 48px);
   --bar-h: 64px;
+  --logo-h: clamp(60px, 8.5vh, 88px); /* one row of partners */
 
   min-height: 100vh;
   min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 .frame {
@@ -111,16 +114,18 @@
   height: 17px;
 }
 
-/* ---------- Hero: two squares ---------- */
+/* ---------- Hero: two halves ---------- */
 
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  /* The viewport, less the header and two partner rows (and their rules). */
+  height: clamp(440px, calc(100svh - var(--bar-h) - 2 * var(--logo-h) - 3px), 820px);
   border-bottom: 1px solid var(--line);
 }
 
 .copy {
-  aspect-ratio: 1;
+  min-width: 0;
   padding: var(--inset);
   display: flex;
   flex-direction: column;
@@ -132,9 +137,9 @@
 
 .copy h1 {
   margin: 0;
-  /* Sized so "economic intelligence" holds one line across the column: two
-     lines, not three. */
-  font-size: clamp(38px, 3.9vw, 64px);
+  /* Sized so "economic intelligence" holds one line across the column (two
+     lines, not three), and by height so short screens shrink it too. */
+  font-size: clamp(36px, min(3.9vw, 7.4vh), 64px);
   line-height: 0.98;
   font-weight: 500;
   font-stretch: 112%;
@@ -252,7 +257,7 @@
 
 .port {
   position: relative;
-  aspect-ratio: 1;
+  min-width: 0;
   cursor: crosshair;
 }
 
@@ -281,10 +286,10 @@
 }
 
 .logos li {
-  aspect-ratio: 5 / 2;
+  height: var(--logo-h);
   display: grid;
   place-items: center;
-  padding: 0 14%;
+  padding: 0 9%;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -321,13 +326,17 @@
 
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    height: auto;
   }
 
   .copy {
-    aspect-ratio: auto;
     padding-top: calc(var(--inset) * 2);
     border-right: 0;
     border-bottom: 1px solid var(--line);
+  }
+
+  .port {
+    aspect-ratio: 1;
   }
 
   .logos {

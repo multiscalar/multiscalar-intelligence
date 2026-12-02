@@ -1,4 +1,4 @@
-import QuadField from "@/components/QuadField";
+import MarketField from "@/components/MarketField";
 import SiteHeader from "@/components/SiteHeader";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
@@ -16,7 +16,7 @@ export default function Home() {
         <main>
           <section className={styles.hero}>
             <div className={styles.copy}>
-              <h1>Applied AI lab for economic intelligence</h1>
+              <h1>The Applied AI Lab for economic intelligence</h1>
               <p className={styles.lead}>
                 We test whether AI agents can be trusted with money, then train models that
                 companies own and run themselves.
@@ -31,7 +31,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <QuadField className={styles.field} />
+              <MarketField className={styles.field} span={0.85} />
             </div>
           </section>
 
