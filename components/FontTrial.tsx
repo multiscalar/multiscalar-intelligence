@@ -2,9 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-// Development only: switch the page between Space Grotesk (the site's
-// typeface), Archivo, and trial fonts kept in public/_trial-fonts/
-// (git-ignored). Renders nothing in production.
+// Development only: switch the page between fonts. Renders nothing in
+// production.
+//
+// Diatype is the chosen typeface and the default here, but only its trial
+// files exist (public/_trial-fonts/, git-ignored, never deployed), so
+// production stays in Space Grotesk until a web licence is bought. Without
+// the trial files, the Diatype setting falls back to Space Grotesk.
 //
 // The swatches set the page background (the --bg variable read by
 // site.module.css and globals.css); the choice goes in the URL as ?bg=.
@@ -13,9 +17,9 @@ import { useEffect, useState } from "react";
 // tab opens it again. The choice is remembered (localStorage) across reloads.
 
 const FONTS = [
+  { id: "diatype", label: "Diatype" },
   { id: "space-grotesk", label: "Space Grotesk" },
   { id: "archivo", label: "Archivo" },
-  { id: "diatype", label: "Diatype" },
   { id: "gt-standard", label: "GT Standard" },
   // Free
   { id: "switzer", label: "Switzer" },
@@ -27,7 +31,7 @@ const FONTS = [
 // Background candidates. The first is the site's paper colour.
 const BGS = ["#f6f6f4", "#f4f3ee", "#f1f2ef", "#ffffff"];
 
-const DEFAULT = "space-grotesk";
+const DEFAULT = "diatype";
 const HIDDEN_KEY = "font-trial-hidden";
 const DEV = process.env.NODE_ENV === "development";
 
