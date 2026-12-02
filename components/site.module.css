@@ -3,7 +3,7 @@
    only in the drawings.
 
    Home: the hero, then the partners. The hero is two halves, the copy and a
-   zoom through every scale (Zoom), as tall as the window less both rows of
+   gray placeholder for the drawing, as tall as the window less both rows of
    partners. The partners sit in rows of five ruled cells. */
 
 .page {
@@ -357,6 +357,13 @@
   min-width: 0;
 }
 
+/* Holds the place of the hero's drawing until there is one. */
+.placeholder {
+  position: absolute;
+  inset: 0;
+  background: #e9e9e5;
+}
+
 .field {
   position: absolute;
   inset: 0;
@@ -369,121 +376,6 @@
 
 .field[data-ready] {
   opacity: 1;
-}
-
-/* ---------- The hero drawing: one zoom through every scale (Zoom) ---------- */
-
-.zoom {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.world {
-  position: relative;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.world[data-ready] {
-  opacity: 1;
-}
-
-.world svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-/* The drawing's pens. Strokes keep their width however far the view zooms. */
-.world svg :global(*) {
-  vector-effect: non-scaling-stroke;
-}
-
-.world svg :global(.k),
-.world svg :global(.d),
-.world svg :global(.r),
-.world svg :global(.s) {
-  fill: none;
-  stroke: #c9c6bd;
-  stroke-width: 0.5;
-}
-
-.world svg :global(.h) {
-  fill: none;
-  stroke: var(--ink);
-}
-
-.world svg :global(.k) {
-  stroke-width: 1.2;
-}
-
-.world svg :global(.d) {
-  stroke-width: 0.6;
-}
-
-.world svg :global(.r) {
-  stroke: #9d9a91;
-  stroke-width: 0.5;
-}
-
-.world svg :global(.h) {
-  stroke: var(--ink-soft);
-  stroke-width: 0.6;
-  stroke-dasharray: 4 3;
-}
-
-.world svg :global(.f) {
-  fill: var(--ink);
-}
-
-.world svg :global(.o) {
-  fill: var(--accent);
-}
-
-.world svg text {
-  fill: var(--ink-soft);
-  font-size: 11px;
-  font-family: inherit;
-  font-variant-numeric: tabular-nums;
-}
-
-.ladder {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 14px var(--inset);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
-}
-
-.measure {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-/* The scale bar: its length is the distance in its label, on screen. */
-.scaleBar {
-  height: 5px;
-  border: 1px solid var(--ink);
-  border-top: 0;
-}
-
-.ratio {
-  min-width: 6.5em;
-  text-align: right;
-  color: var(--ink);
 }
 
 /* ---------- Partners: rows of five ---------- */

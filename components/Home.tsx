@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import Zoom from "@/components/Zoom";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
@@ -37,7 +36,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <Zoom />
+              <div className={styles.placeholder} aria-hidden />
             </div>
           </section>
 
