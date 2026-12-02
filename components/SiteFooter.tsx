@@ -63,7 +63,8 @@ export default function SiteFooter() {
         <div className={styles.footerMain}>
           <div className={styles.footerLab}>
             <Link className={styles.brand} href="/">
-              Multiscalar Intelligence
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
             </Link>
             <p>The applied AI lab for economic intelligence.</p>
           </div>

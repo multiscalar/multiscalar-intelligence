@@ -634,8 +634,9 @@
   grid-column: span 2;
 }
 
-.footer .brand {
-  color: var(--paper);
+/* The header's wordmark, inverted to paper on the ink. */
+.footer .brand img {
+  filter: invert(1);
 }
 
 .footerLab p {
