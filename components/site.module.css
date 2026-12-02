@@ -515,9 +515,30 @@
   text-wrap: pretty;
 }
 
+/* Who said it: a small square portrait in black and white, then the name
+   over the role. */
 .quoteBy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
+  line-height: 1.35;
   color: #a3a29c;
+}
+
+.quoteName {
+  display: block;
+  color: var(--paper);
+}
+
+.photo {
+  flex: none;
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  background: #3a3a37;
+  filter: grayscale(1);
 }
 
 /* ---------- Narrower screens: copy above, drawing below ---------- */

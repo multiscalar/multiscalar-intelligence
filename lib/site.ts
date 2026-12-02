@@ -4,7 +4,9 @@ export const EMAIL = "info@multiscalar.ai";
 // founders). "background": where the founding team worked before Multiscalar.
 // Fulcrum has no group yet: its relationship isn't recorded, so the company
 // page leaves it out until it's confirmed.
-export type Quote = { text: string; name: string; role: string };
+// photo: a square portrait in public/ (shown in black and white), or
+// "placeholder" for a gray square until there is one. Leave it out for none.
+export type Quote = { text: string; name: string; role: string; photo?: string };
 
 export type Logo = {
   name: string;
@@ -22,6 +24,7 @@ const placeholder = (org: string): Quote => ({
   text: `Placeholder. A sentence or two from someone at ${org} about working with Multiscalar goes here.`,
   name: "Name Surname",
   role: `Role, ${org}`,
+  photo: "placeholder",
 });
 
 // Logos in public/logos/. Heights balance wide wordmarks against compact marks.

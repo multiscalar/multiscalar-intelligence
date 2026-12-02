@@ -65,7 +65,16 @@ export default function LogoQuote({ quote, org }: { quote: Quote; org: string })
       <span id={id} role="note" className={styles.quote} onPointerEnter={enter} onPointerLeave={exit}>
         <span className={styles.quoteText}>{quote.text}</span>
         <span className={styles.quoteBy}>
-          {quote.name}, {quote.role}
+          {quote.photo === "placeholder" ? (
+            <span className={styles.photo} aria-hidden />
+          ) : quote.photo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={styles.photo} src={quote.photo} alt="" width={40} height={40} />
+          ) : null}
+          <span>
+            <span className={styles.quoteName}>{quote.name}</span>
+            {quote.role}
+          </span>
         </span>
       </span>
     </span>
