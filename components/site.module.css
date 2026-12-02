@@ -541,6 +541,64 @@
   filter: grayscale(1);
 }
 
+/* ---------- Footer: the lab, its links, and a title block ---------- */
+
+.footer {
+  border-top: 1px solid var(--line);
+  margin-top: -1px; /* sits on a rule above it rather than doubling it */
+}
+
+.footerMain {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: var(--inset);
+  padding: calc(var(--inset) * 1.5) var(--inset) calc(var(--inset) * 2);
+}
+
+.footerLab p {
+  max-width: 22em;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.footerCol h2 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.footerCol ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 15px;
+}
+
+.footerCol a:hover,
+.legal a:hover {
+  color: var(--ink-soft);
+}
+
+/* The last line: copyright on the left, legal links on the right. */
+.footerBase {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 var(--inset) calc(var(--inset) * 1.25);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.legal {
+  display: flex;
+  gap: 18px;
+}
+
 /* ---------- Narrower screens: copy above, drawing below ---------- */
 
 @media (max-width: 900px) {
@@ -597,6 +655,15 @@
 
   .logos img {
     height: calc(var(--h) * 0.8);
+  }
+
+  .footerMain {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: calc(var(--inset) * 1.25);
+  }
+
+  .footerLab {
+    grid-column: 1 / -1;
   }
 }
 
