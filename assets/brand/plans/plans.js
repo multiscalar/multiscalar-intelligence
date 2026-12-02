@@ -5,7 +5,7 @@
    note, and one part in orange: where the money moves. */
 
 const W = 480, H = 360;
-const INK = "#141716", DIM = "#545b58", RULE = "#c9cdcb", ORANGE = "#ff5b1a";
+const INK = "#0a0a0a", DIM = "#57554f", RULE = "#cbc8bf", ORANGE = "#ff5b1a";
 const NS = "http://www.w3.org/2000/svg";
 
 function svg() {

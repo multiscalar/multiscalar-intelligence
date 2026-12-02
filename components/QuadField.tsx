@@ -23,7 +23,7 @@ const FILL = 0.32; // mean brightness a square needs to be filled
 
 const ORANGE = "255,91,26";
 const INK = "#141716";
-const LINE = "#d8dbd7"; // matches --line in site.module.css
+const LINE = "#dfe2e0";
 const BUCKETS = 10;
 
 type Grid = {

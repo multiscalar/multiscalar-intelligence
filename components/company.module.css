@@ -37,7 +37,7 @@
   position: relative;
   aspect-ratio: 3 / 1;
   overflow: hidden;
-  background: #e4e6e2;
+  background: #e8e6df;
   border-bottom: 1px solid var(--line);
 }
 
@@ -118,7 +118,7 @@
 }
 
 .roles a:hover {
-  background: #f6f7f6;
+  background: #eceae3;
 }
 
 .roleTitle {
