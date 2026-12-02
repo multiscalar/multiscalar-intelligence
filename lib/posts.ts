@@ -12,8 +12,6 @@ export type Post = {
   // The post's lead figure (a chart, a diagram, a screenshot), shown as its
   // cover. Without one, the cover is typographic: the title, set large.
   cover?: string;
-  // The lead figure at its own shape, preferred where there's room for it.
-  lead?: string;
 };
 
 export const POSTS: Post[] = [
@@ -25,7 +23,6 @@ export const POSTS: Post[] = [
     kind: "Post",
     href: "/research/trusted-with-money/",
     cover: "/research/trusted-with-money/cover.svg",
-    lead: "/research/trusted-with-money/lead.svg",
   },
   {
     slug: "own-your-models",
