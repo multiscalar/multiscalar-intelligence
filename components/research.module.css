@@ -1,128 +1,42 @@
-/* Research: a header, the newest post as a feature, then a ruled index of the
-   rest. Hairlines are the structure, as on the home page: the header and the
-   feature split in two halves on the same centre line, and the index runs
-   full width beneath, one post per row. */
+/* Research: an index, not a grid of cards. The page opens straight onto the
+   posts, set large, one per row and grouped by year, beside a square that
+   shows the cover of the post you're on: the home page's two squares, with the
+   list where the copy was. The lit post is ink, the rest wait in gray.
 
-/* ---------- Header: the page's name, and what the research is about ---------- */
+   Covers scale to any number of posts: a post's lead figure when it has one,
+   otherwise a typographic cover (its title, white on ink), made from the post
+   itself. */
 
-.head {
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.index {
   display: grid;
   grid-template-columns: 1fr 1fr;
   border-bottom: 1px solid var(--line);
 }
 
-.head h1 {
-  margin: 0;
-  padding: calc(var(--inset) * 1.6) var(--inset) var(--inset);
-  border-right: 1px solid var(--line);
-  font-size: clamp(44px, 5.4vw, 88px);
-  line-height: 0.95;
-  font-weight: 500;
-  font-stretch: 112%;
-  letter-spacing: -0.04em;
-}
+/* ---------- The list ---------- */
 
-.head p {
-  align-self: end;
-  max-width: 30em;
-  margin: 0;
-  padding: var(--inset);
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.45;
-  color: var(--ink-soft);
-  text-wrap: pretty;
-}
-
-/* ---------- Feature: the newest post ---------- */
-
-.feature {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--line);
-}
-
-/* The drawing, whole, on paper; the half holds its shape however tall the
-   text beside it runs. */
-.figure {
-  display: grid;
-  place-items: center;
-  min-height: clamp(320px, 34vw, 520px);
-  padding: calc(var(--inset) * 1.5);
-  border-right: 1px solid var(--line);
-}
-
-.figureImg {
-  display: block;
-  width: 100%;
-  max-width: 600px;
-  height: auto;
-}
-
-/* No drawing yet: the post's kind, large, on ink, filling the half. */
-.figureType {
-  align-self: stretch;
-  justify-self: stretch;
-  display: flex;
-  align-items: flex-end;
-  margin: calc(var(--inset) * -1.5);
-  padding: var(--inset);
-  background: var(--ink);
-  color: var(--paper);
-  font-size: clamp(32px, 3.6vw, 56px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.featureText {
+/* Rows gather at the bottom of the column, where the home page's copy sits;
+   a long list simply runs down the page beside the pinned square. */
+.list {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  align-items: flex-start;
-  gap: 20px;
-  padding: var(--inset);
+  border-right: 1px solid var(--line);
 }
-
-.meta {
-  display: flex;
-  gap: 16px;
-  margin: 0;
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.meta span {
-  color: var(--ink);
-}
-
-.featureText h2 {
-  max-width: 14em;
-  margin: 0;
-  font-size: clamp(32px, 3.4vw, 54px);
-  line-height: 1.02;
-  font-weight: 500;
-  font-stretch: 112%;
-  letter-spacing: -0.035em;
-  text-wrap: balance;
-}
-
-.featureText h2 a:hover {
-  color: var(--ink-soft);
-}
-
-.featureCopy {
-  max-width: 30em;
-  margin: 0 0 8px;
-  font-size: clamp(17px, 1.35vw, 20px);
-  line-height: 1.45;
-  color: var(--ink-soft);
-}
-
-/* ---------- Index: every other post, by year ---------- */
 
 .year h2 {
   margin: 0;
-  padding: 14px var(--inset);
-  border-bottom: 1px solid var(--line);
+  padding: 12px var(--inset);
+  border-top: 1px solid var(--line);
   font-size: 14px;
   font-weight: 400;
   color: var(--ink-soft);
@@ -135,22 +49,15 @@
 }
 
 .year li {
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line);
 }
 
-/* Date, title, summary, kind: the title takes the left half's measure, so the
-   summaries line up on the page's centre line. */
 .year a {
   display: grid;
-  grid-template-columns: 9em minmax(0, 1fr) minmax(0, 1fr) 7em;
+  grid-template-columns: 7em minmax(0, 1fr) auto;
   column-gap: 24px;
   align-items: baseline;
-  padding: 24px var(--inset);
-  transition: background-color 0.2s ease;
-}
-
-.year a:hover {
-  background: #eeeeeb;
+  padding: 26px var(--inset);
 }
 
 .year time,
@@ -159,63 +66,125 @@
   color: var(--ink-soft);
 }
 
-.kind {
-  text-align: right;
+.title {
+  font-size: clamp(24px, 2.3vw, 36px);
+  line-height: 1.08;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+  color: #a19f97;
+  transition: color 0.25s ease;
 }
 
-.title {
-  font-size: clamp(22px, 1.9vw, 30px);
-  line-height: 1.12;
+li[data-active] .title {
+  color: var(--ink);
+}
+
+/* Nothing in the list moves: pointing at a row only changes its colour and
+   the cover beside it. Summaries stay in the page for screen readers and show
+   on narrow screens, where there's no cover. */
+.copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The square ---------- */
+
+.preview {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  aspect-ratio: 1;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  animation: reveal 0.3s ease;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A lead figure sits on paper, whole. */
+.figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: var(--inset);
+  background: var(--paper);
+}
+
+/* No figure: the title, white on ink. */
+.typeCover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--inset);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.coverKind {
+  font-size: 14px;
+  color: #a19f97;
+}
+
+.coverText {
+  display: grid;
+  gap: 20px;
+}
+
+.coverCopy {
+  max-width: 28em;
+  font-size: 17px;
+  line-height: 1.45;
+  color: #a19f97;
+}
+
+.coverTitle {
+  max-width: 11em;
+  font-size: clamp(32px, 3.6vw, 60px);
+  line-height: 1;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.copy {
-  max-width: 32em;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--ink-soft);
-}
-
-/* ---------- Narrower screens: everything in one column ---------- */
+/* ---------- Phones and narrow screens: just the list ---------- */
 
 @media (max-width: 900px) {
-  .head,
-  .feature {
+  .index {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .head h1 {
-    padding-top: calc(var(--inset) * 2);
-    padding-bottom: 12px;
+  .preview {
+    display: none;
+  }
+
+  .list {
     border-right: 0;
   }
 
-  .head p {
-    padding-top: 0;
-  }
-
-  .figure {
-    min-height: 0;
-    aspect-ratio: 16 / 10;
-    padding: var(--inset);
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .figureType {
-    margin: calc(var(--inset) * -1);
-  }
-
-  .featureText {
-    padding-block: var(--inset) calc(var(--inset) * 1.25);
+  .year:first-child h2 {
+    border-top: 0;
   }
 
   .year a {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 8px;
-    padding-block: 20px;
   }
 
   .year time {
@@ -232,10 +201,30 @@
   .copy {
     grid-column: 1 / -1;
   }
+
+  .title {
+    color: var(--ink);
+  }
+
+  .copy {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .year a {
+  .title {
     transition: none;
+  }
+
+  .cover {
+    animation: none;
   }
 }
