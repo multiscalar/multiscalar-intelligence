@@ -230,8 +230,8 @@ a:hover .plate img {
     gap: 18px;
   }
 
+  /* The highlight's edge, not the word, lines up with the page's edge. */
   .filters {
-    margin-left: -12px;
     flex-wrap: wrap;
   }
 
