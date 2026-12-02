@@ -1,5 +1,6 @@
-import Scales from "@/components/Scales";
+import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import Zoom from "@/components/Zoom";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
@@ -16,10 +17,15 @@ export default function Home() {
         <main>
           <section className={styles.hero}>
             <div className={styles.copy}>
+              {/* PLACEHOLDER: what the pill points to. */}
+              <Link className={styles.pill} href="/research/trusted-with-money/">
+                <span className={styles.pixel} aria-hidden />
+                Introducing EconSec Bench
+              </Link>
               <h1>The Applied AI Lab for economic intelligence</h1>
               <p className={styles.lead}>
-                We test whether AI agents can be trusted with money, then train models that
-                companies own and run themselves.
+                We test whether AI agents can be trusted with money, then train models that companies own and
+                run themselves.
               </p>
               <div className={styles.actions}>
                 <a className={styles.button} href="/research/">
@@ -31,7 +37,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <Scales />
+              <Zoom />
             </div>
           </section>
 

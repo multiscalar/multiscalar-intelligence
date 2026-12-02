@@ -2,9 +2,9 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: the hero, then the partners. The hero is two halves, the copy and
-   plans of real objects at every scale (Scales), as tall as the window less
-   one row of partners. The partners sit in rows of five ruled cells. */
+   Home: the hero, then the partners. The hero is two halves, the copy and a
+   zoom through every scale (Zoom), as tall as the window less both rows of
+   partners. The partners sit in rows of five ruled cells. */
 
 .page {
   --paper: var(--bg, #f6f6f4); /* --bg: the dev background switcher (FontTrial) */
@@ -15,6 +15,7 @@
   --inset: clamp(24px, 3vw, 48px);
   --bar-h: 64px;
   --logo-h: clamp(60px, 8.5vh, 88px); /* one row of partners */
+  --ann-h: 36px; /* the announcement bar; 0 once closed */
 
   min-height: 100vh;
   min-height: 100dvh;
@@ -55,6 +56,73 @@
 .page :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+/* ---------- Announcement ---------- */
+
+/* An ink bar above the header, running edge to edge however wide the window. */
+.announcement {
+  position: relative;
+  height: var(--ann-h);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 calc(var(--inset) + 28px);
+  background: var(--ink);
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 0 0 100vmax var(--ink);
+  clip-path: inset(0 -100vmax);
+}
+
+:global(html[data-ann-closed]) .page {
+  --ann-h: 0px;
+}
+
+:global(html[data-ann-closed]) .announcement {
+  display: none;
+}
+
+.announcement p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.announcement a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 1px !important;
+  text-underline-offset: 3px;
+}
+
+.announcement a:hover {
+  color: #cfcdc6;
+}
+
+.annShort {
+  display: none;
+}
+
+.annClose {
+  all: unset;
+  position: absolute;
+  right: calc(var(--inset) - 6px);
+  top: 50%;
+  translate: 0 -50%;
+  padding: 6px;
+  line-height: 0;
+  cursor: pointer;
+  color: #cfcdc6;
+}
+
+.annClose:hover {
+  color: #fff;
+}
+
+.annClose:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
 }
 
 /* ---------- Header ---------- */
@@ -118,12 +186,12 @@
 
 /* ---------- Hero: two halves ---------- */
 
-/* Two halves, as tall as the window less the header and one row of
-   partners, so the first row sits on the fold. */
+/* Two halves, as tall as the window less the announcement, the header and
+   both rows of partners, so the partners sit above the fold. */
 .hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  height: clamp(440px, calc(100svh - var(--bar-h) - var(--logo-h) - 2px), 960px);
+  height: clamp(440px, calc(100svh - var(--ann-h) - var(--bar-h) - 2 * var(--logo-h) - 3px), 820px);
   border-bottom: 1px solid var(--line);
 }
 
@@ -148,6 +216,32 @@
   font-stretch: 112%;
   letter-spacing: -0.035em;
   text-wrap: balance;
+}
+
+/* The pill above the title: what's new, with the logo's orange square. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: -6px;
+  padding: 6px 14px 6px 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 14px;
+  line-height: 1.2;
+  transition: border-color 0.2s ease;
+}
+
+.pill:hover,
+.pill:focus-visible {
+  border-color: var(--ink);
+}
+
+.pixel {
+  width: 7px;
+  height: 7px;
+  background: var(--accent);
 }
 
 .lead {
@@ -277,9 +371,9 @@
   opacity: 1;
 }
 
-/* ---------- The hero drawing: plans at every scale (Scales) ---------- */
+/* ---------- The hero drawing: one zoom through every scale (Zoom) ---------- */
 
-.scales {
+.zoom {
   position: absolute;
   inset: 0;
   margin: 0;
@@ -287,29 +381,84 @@
   flex-direction: column;
 }
 
-.plan {
+.world {
+  position: relative;
   flex: 1;
   min-height: 0;
-  display: grid;
-  place-items: center;
-  padding: calc(var(--inset) * 1.5);
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
 
-/* One zoom for every plan (--w, set by Scales), shrinking only to fit. */
-.plan svg {
+.world[data-ready] {
+  opacity: 1;
+}
+
+.world svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   display: block;
-  width: min(var(--w), 100%);
-  max-height: 100%;
-  overflow: visible;
 }
 
-.plan svg text {
+/* The drawing's pens. Strokes keep their width however far the view zooms. */
+.world svg :global(*) {
+  vector-effect: non-scaling-stroke;
+}
+
+.world svg :global(.k),
+.world svg :global(.d),
+.world svg :global(.r),
+.world svg :global(.s) {
+  fill: none;
+  stroke: #c9c6bd;
+  stroke-width: 0.5;
+}
+
+.world svg :global(.h) {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.world svg :global(.k) {
+  stroke-width: 1.2;
+}
+
+.world svg :global(.d) {
+  stroke-width: 0.6;
+}
+
+.world svg :global(.r) {
+  stroke: #9d9a91;
+  stroke-width: 0.5;
+}
+
+.world svg :global(.h) {
+  stroke: var(--ink-soft);
+  stroke-width: 0.6;
+  stroke-dasharray: 4 3;
+}
+
+.world svg :global(.f) {
+  fill: var(--ink);
+}
+
+.world svg :global(.o) {
+  fill: var(--accent);
+}
+
+.world svg text {
+  fill: var(--ink-soft);
+  font-size: 11px;
   font-family: inherit;
+  font-variant-numeric: tabular-nums;
 }
 
 .ladder {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 16px;
   padding: 14px var(--inset);
   border-top: 1px solid var(--line);
@@ -318,68 +467,23 @@
   font-variant-numeric: tabular-nums;
 }
 
-.rungs {
+.measure {
   display: flex;
-  gap: 14px;
+  align-items: center;
+  gap: 10px;
 }
 
-.rungs span {
-  color: #b3b0a6;
-  transition: color 0.3s ease;
+/* The scale bar: its length is the distance in its label, on screen. */
+.scaleBar {
+  height: 5px;
+  border: 1px solid var(--ink);
+  border-top: 0;
 }
 
-.rungs [data-current] {
+.ratio {
+  min-width: 6.5em;
+  text-align: right;
   color: var(--ink);
-}
-
-/* Lines draw themselves, then fills, labels and hidden lines come in; the
-   plan fades before the next one (HOLD in Scales.tsx, less the fade). */
-@media (prefers-reduced-motion: no-preference) {
-  .plan {
-    animation: plan-out 0.4s ease 3.4s forwards;
-  }
-
-  .plan svg [pathLength] {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: plan-draw 1.2s cubic-bezier(0.5, 0, 0.2, 1) forwards;
-  }
-
-  .plan svg :is([fill="#ff5b1a"], [fill="#0a0a0a"]) {
-    fill-opacity: 0;
-    animation:
-      plan-draw 1.2s cubic-bezier(0.5, 0, 0.2, 1) forwards,
-      plan-fill 0.35s ease 1s forwards;
-  }
-
-  .plan svg :is(text, [stroke-dasharray]) {
-    opacity: 0;
-    animation: plan-in 0.4s ease 0.9s forwards;
-  }
-}
-
-@keyframes plan-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes plan-fill {
-  to {
-    fill-opacity: 1;
-  }
-}
-
-@keyframes plan-in {
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes plan-out {
-  to {
-    opacity: 0;
-  }
 }
 
 /* ---------- Partners: rows of five ---------- */
@@ -471,6 +575,14 @@
 
 /* Phones: the nav folds into the menu (MobileMenu). */
 @media (max-width: 560px) {
+  .annLong {
+    display: none;
+  }
+
+  .annShort {
+    display: inline;
+  }
+
   .nav {
     display: none;
   }

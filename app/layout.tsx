@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { ANNOUNCEMENT, ANNOUNCEMENT_KEY } from "@/lib/announcement";
 import FontTrial from "@/components/FontTrial";
 import "./globals.css";
 
@@ -69,7 +70,20 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${archivo.variable} ${montserrat.variable}`}>
+    // The script marks a closed announcement before the first paint, so the bar
+    // never flashes in; the mark lands before hydration, hence the warning off.
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${archivo.variable} ${montserrat.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem(${JSON.stringify(ANNOUNCEMENT_KEY)})===${JSON.stringify(ANNOUNCEMENT.id)})document.documentElement.dataset.annClosed=""}catch(e){}`,
+          }}
+        />
+      </head>
       {/* Browser extensions add attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
         {children}
