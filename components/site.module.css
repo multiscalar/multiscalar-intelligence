@@ -430,6 +430,7 @@
 
 /* A + in the cell's corner marks a quote. Hovering the cell, or opening the +,
    shows it in a ruled panel just above the cell, two cells wide. */
+/* The +: on a small gray square, which turns ink while the quote is open. */
 .more {
   all: unset;
   position: absolute;
@@ -437,16 +438,28 @@
   right: 8px;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
+  background: #e6e5e0;
   color: var(--ink-soft);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
 }
 
 .more svg {
   display: block;
+  width: 8px;
+  height: 8px;
   transition: transform 0.2s ease;
+}
+
+.logos li:hover .more,
+.quoteWrap[data-open] .more {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .more:focus-visible {
@@ -584,6 +597,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .quote,
+  .more,
   .more svg,
   .field,
   .button::before,
