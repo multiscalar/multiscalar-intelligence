@@ -14,7 +14,18 @@ export type Post = {
   cover?: string;
   // The lead figure at its own shape, for wide slots.
   lead?: string;
+  // The post's drawing as a plate: a Plans drawing, the object it shows and
+  // its scale, captioned like a drawing sheet.
+  plate?: { src: string; object: string; scale: string };
 };
+
+// PLACEHOLDER plates for the placeholder posts, from the Plans drawings in
+// public/research/_plates/; each real post brings its own.
+const plate = (name: string, object: string, scale: string) => ({
+  src: `/research/_plates/${name}.svg`,
+  object,
+  scale,
+});
 
 export const POSTS: Post[] = [
   {
@@ -26,6 +37,7 @@ export const POSTS: Post[] = [
     href: "/research/trusted-with-money/",
     cover: "/research/trusted-with-money/cover.svg",
     lead: "/research/trusted-with-money/lead.svg",
+    plate: { src: "/research/trusted-with-money/lead.svg", object: "Personal cheque", scale: "1:1" },
   },
   {
     slug: "own-your-models",
@@ -34,6 +46,7 @@ export const POSTS: Post[] = [
     date: "2027-01-08",
     kind: "Post",
     href: "#",
+    plate: plate("rack", "42U server rack", "1:25"),
   },
   {
     slug: "reconciling-the-books",
@@ -42,6 +55,7 @@ export const POSTS: Post[] = [
     date: "2026-12-22",
     kind: "Post",
     href: "#",
+    plate: plate("coin", "£1 coin", "2:1"),
   },
   {
     slug: "econsec-bench",
@@ -50,6 +64,7 @@ export const POSTS: Post[] = [
     date: "2026-12-15",
     kind: "Benchmark",
     href: "#",
+    plate: plate("card", "Payment card", "1:1"),
   },
   {
     slug: "injection-in-an-invoice",
@@ -58,6 +73,7 @@ export const POSTS: Post[] = [
     date: "2026-12-08",
     kind: "Post",
     href: "#",
+    plate: plate("invoice", "Invoice, A4", "1:4"),
   },
   {
     slug: "manifesto",
@@ -66,6 +82,7 @@ export const POSTS: Post[] = [
     date: "2026-12-01",
     kind: "Manifesto",
     href: "#",
+    plate: plate("dataHall", "Data hall", "1:100"),
   },
   {
     slug: "ledger-env",
@@ -74,6 +91,7 @@ export const POSTS: Post[] = [
     date: "2026-11-04",
     kind: "Benchmark",
     href: "#",
+    plate: plate("container", "Container doors, 20 ft", "1:40"),
   },
   {
     slug: "audit-trails",
@@ -82,6 +100,7 @@ export const POSTS: Post[] = [
     date: "2026-10-15",
     kind: "Post",
     href: "#",
+    plate: plate("cylinder", "Euro lock cylinder", "2:1"),
   },
 ];
 

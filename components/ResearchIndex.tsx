@@ -5,17 +5,17 @@ import { POSTS, formatDate, formatDay, type Post } from "@/lib/posts";
 import styles from "./research.module.css";
 
 // The research index, in four layouts to compare (?layout= in the URL; a
-// switcher shows in development, or whenever ?layout= is set). "list" is the
+// switcher shows in development, or whenever ?layout= is set). "grid" is the
 // default; once one is chosen, the others can go.
 //
 // list:     posts in large type, one per row, grouped by year, beside a
 //           square that shows the cover of the post you're on.
-// grid:     the newest post large, the next three small beside it, then the
-//           rest three to a row, each under its cover.
+// grid:     plates: each post under its drawing, captioned with the object
+//           and its scale; the newest large with its words beside it.
 // index:    one full-width row per post, by year: date, title, summary, kind.
 // magazine: two columns of posts under large covers.
 
-const LAYOUTS = ["list", "grid", "index", "magazine"] as const;
+const LAYOUTS = ["grid", "list", "index", "magazine"] as const;
 type Layout = (typeof LAYOUTS)[number];
 
 const YEARS = [...new Set(POSTS.map((p) => p.date.slice(0, 4)))];
@@ -23,10 +23,11 @@ const YEARS = [...new Set(POSTS.map((p) => p.date.slice(0, 4)))];
 // ---------- List (the original) ----------
 
 function Cover({ post }: { post: Post }) {
-  if (post.cover) {
+  const src = post.cover ?? post.plate?.src;
+  if (src) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
-      <img className={styles.figure} src={post.cover} alt="" />
+      <img className={styles.figure} src={src} alt="" />
     );
   }
   return (
@@ -80,81 +81,89 @@ function List() {
   );
 }
 
-// ---------- Shared by grid and magazine: a post under its cover ----------
+// ---------- Shared by grid and magazine: a post under its plate ----------
 
-// A post's picture: its lead drawing on paper, or a gray placeholder until it
-// has one.
-function Picture({ post }: { post: Post }) {
+// A post's plate: its drawing on a tile, captioned like a drawing sheet with
+// the object and its scale. Gray, uncaptioned, until the post has one.
+function Plate({ post }: { post: Post }) {
+  const p = post.plate;
   return (
-    <span className={styles.picture}>
-      {(post.lead ?? post.cover) && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={post.lead ?? post.cover} alt="" />
+    <span className={styles.plate}>
+      {p && (
+        <>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={p.src} alt="" />
+          <span className={styles.plateNote} aria-hidden>
+            <span>{p.object}</span>
+            <span>{p.scale}</span>
+          </span>
+        </>
       )}
     </span>
   );
 }
 
-function CardLink({ post }: { post: Post }) {
+function Meta({ post }: { post: Post }) {
   return (
-    <a href={post.href} className={styles.card}>
-      <Picture post={post} />
-      <span className={styles.cardMeta}>
-        <span>{post.kind}</span>
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-      </span>
-      <span className={styles.cardTitle}>{post.title}</span>
-      <span className={styles.cardCopy}>{post.copy}</span>
-    </a>
+    <span className={styles.cardMeta}>
+      <span>{post.kind}</span>
+      <time dateTime={post.date}>{formatDate(post.date)}</time>
+    </span>
   );
 }
 
 function Card({ post }: { post: Post }) {
   return (
     <li>
-      <CardLink post={post} />
+      <a href={post.href} className={styles.card}>
+        <Plate post={post} />
+        <Meta post={post} />
+        <span className={styles.cardTitle}>{post.title}</span>
+        <span className={styles.cardCopy}>{post.copy}</span>
+      </a>
     </li>
   );
 }
 
-// The newest post large across two columns, the next three stacked small in
-// the third, together exactly as tall as its picture; then the rest, three to
-// a row on the same columns.
+// ---------- Grid: plates ----------
+
+const KINDS = ["All", ...new Set(POSTS.map((p) => p.kind))] as const;
+const plural = (k: string) => (k === "All" || k === "Manifesto" ? k : `${k}s`);
+
+// A header (the page's name, and filters by kind), the newest post as a
+// large plate with its words beside it, then the rest three to a row, all on
+// the same three columns.
 function Grid() {
-  const [lead, ...others] = POSTS;
+  const [kind, setKind] = useState<string>("All");
+  const posts = kind === "All" ? POSTS : POSTS.filter((p) => p.kind === kind);
+  const [lead, ...rest] = posts;
   return (
     <>
-      <div className={styles.gridTop}>
-        {/* The lead's picture and text sit in separate rows, so the side
-            column shares the picture's row and matches its height. */}
-        <a href={lead.href} className={styles.leadPicture} tabIndex={-1} aria-hidden>
-          <Picture post={lead} />
-        </a>
-        <a href={lead.href} className={styles.leadText}>
-          <span className={styles.cardMeta}>
-            <span>{lead.kind}</span>
-            <time dateTime={lead.date}>{formatDate(lead.date)}</time>
-          </span>
-          <span className={styles.leadTitle}>{lead.title}</span>
-          <span className={styles.cardCopy}>{lead.copy}</span>
-        </a>
-        <ol className={styles.side}>
-          {others.slice(0, 3).map((post) => (
-            <li key={post.slug}>
-              <a href={post.href} className={styles.sideItem}>
-                <span className={styles.cardMeta}>
-                  <span>{post.kind}</span>
-                  <time dateTime={post.date}>{formatDate(post.date)}</time>
-                </span>
-                <span className={styles.sideTitle}>{post.title}</span>
-                <span className={styles.cardCopy}>{post.copy}</span>
-              </a>
-            </li>
+      <header className={styles.plates}>
+        <h1>Research</h1>
+        <div className={styles.filters} role="group" aria-label="Show">
+          {KINDS.map((k) => (
+            <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>
+              {plural(k)}
+            </button>
           ))}
-        </ol>
-      </div>
+        </div>
+      </header>
+
+      {lead && (
+        <a href={lead.href} className={styles.leadPlate}>
+          <Plate post={lead} />
+          <span className={styles.leadWords}>
+            <Meta post={lead} />
+            <span className={styles.leadTitle}>{lead.title}</span>
+            <span className={styles.leadCopy}>{lead.copy}</span>
+            <span className={styles.leadMore}>Read the {lead.kind.toLowerCase()}</span>
+          </span>
+        </a>
+      )}
+
       <ol className={styles.grid}>
-        {others.slice(3).map((post) => (
+        {rest.map((post) => (
           <Card key={post.slug} post={post} />
         ))}
       </ol>
@@ -201,7 +210,7 @@ function Index() {
 // ---------- The page ----------
 
 export default function ResearchIndex() {
-  const [layout, setLayout] = useState<Layout>("list");
+  const [layout, setLayout] = useState<Layout>("grid");
   const [switcher, setSwitcher] = useState(false);
 
   useEffect(() => {
@@ -218,10 +227,12 @@ export default function ResearchIndex() {
   };
 
   return (
-    <section aria-labelledby="research-title">
-      <h1 id="research-title" className={styles.hidden}>
-        Research
-      </h1>
+    <section aria-label="Research">
+      {layout !== "grid" && (
+        <h1 id="research-title" className={styles.hidden}>
+          Research
+        </h1>
+      )}
 
       {switcher && (
         <div className={styles.switcher} role="group" aria-label="Layout">
