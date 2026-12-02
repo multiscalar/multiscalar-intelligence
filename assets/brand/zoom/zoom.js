@@ -512,18 +512,26 @@ const STILL = 4; // the stop shown with reduced motion
 const MIN_LABEL = 7; // px: the label's smallest size on screen
 
 // The pens, set inside the drawing so it needs no stylesheet. Strokes keep
-// their width however far the view zooms.
-const PENS = `
-.zoom-world * { vector-effect: non-scaling-stroke; }
-.zoom-world .k, .zoom-world .d, .zoom-world .r, .zoom-world .h { fill: none; stroke: #141413; }
-.zoom-world .k { stroke-width: 1.2; }
-.zoom-world .d { stroke-width: 0.6; }
-.zoom-world .r { stroke: #9d9a91; stroke-width: 0.5; }
-.zoom-world .h { stroke: #57554f; stroke-width: 0.6; stroke-dasharray: 4 3; }
-.zoom-world .f { fill: #141413; }
-.zoom-world .o { fill: #ff5b1a; }
-.zoom-world text { fill: #57554f; font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
+// their width however far the view zooms. Each set is scoped to its class:
+// ink on paper, or (inverted) paper on ink. Orange is orange on both.
+const pens = (c        , ink        , rule        , soft        ) => `
+.${c} * { vector-effect: non-scaling-stroke; }
+.${c} .k, .${c} .d, .${c} .r, .${c} .h { fill: none; stroke: ${ink}; }
+.${c} .k { stroke-width: 1.2; }
+.${c} .d { stroke-width: 0.6; }
+.${c} .r { stroke: ${rule}; stroke-width: 0.5; }
+.${c} .h { stroke: ${soft}; stroke-width: 0.6; stroke-dasharray: 4 3; }
+.${c} .f { fill: ${ink}; }
+.${c} .o { fill: #ff5b1a; }
+.${c} text { fill: ${soft}; font-size: 11px; font-family: inherit; font-variant-numeric: tabular-nums; }
 `;
+const PENS = {
+  paper: pens("zoom-world", "#141413", "#9d9a91", "#57554f"),
+  // On ink, only outlines are full white; detail recedes behind them.
+  ink:
+    pens("zoom-world-inverted", "#f6f6f4", "#4a4945", "#7a7872") +
+    ".zoom-world-inverted .d { stroke: #9a9892; } .zoom-world-inverted .f { fill: #c9c7c0; }",
+};
 
 const U = STOPS.map((s) => Math.log10(s.w));
 const ease = (t        ) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -586,16 +594,22 @@ function ratio(ppm        ) {
 
 // Draws the zoom into `box` (which sets its size) and runs it. Returns a
 // function that stops it and removes the drawing.
-function mountZoom(box             , caption          = {})             {
+// The stops are framed for a box about 720 × 600. A wider, shorter box (a
+// band) keeps the same height in view and shows more to either side.
+const FRAME = 720 / 600;
+
+                                             
+
+function mountZoom(box             , caption          = {}, options          = {})             {
   const layers = buildLayers();
   const svgNS = "http://www.w3.org/2000/svg";
   const svg = document.createElementNS(svgNS, "svg");
-  svg.setAttribute("class", "zoom-world");
+  svg.setAttribute("class", options.inverted ? "zoom-world-inverted" : "zoom-world");
   svg.setAttribute("aria-hidden", "true");
   svg.style.cssText = "position:absolute;inset:0;width:100%;height:100%;display:block";
-  const pens = document.createElementNS(svgNS, "style");
-  pens.textContent = PENS;
-  svg.appendChild(pens);
+  const sheet = document.createElementNS(svgNS, "style");
+  sheet.textContent = options.inverted ? PENS.ink : PENS.paper;
+  svg.appendChild(sheet);
   // Coarse layers first; the label sits under the finest, its own face.
   const groups = layers.map((l) => {
     const g = document.createElementNS(svgNS, "g");
@@ -626,9 +640,10 @@ function mountZoom(box             , caption          = {})             {
   const draw = () => {
     if (!wpx || !hpx) return;
     const cam = camera(u);
-    const h = (cam.w * hpx) / wpx;
-    svg.setAttribute("viewBox", `${cam.x - cam.w / 2} ${cam.y - h / 2} ${cam.w} ${h}`);
-    const ppm = wpx / cam.w;
+    const w = cam.w * Math.max(1, wpx / hpx / FRAME);
+    const h = (w * hpx) / wpx;
+    svg.setAttribute("viewBox", `${cam.x - w / 2} ${cam.y - h / 2} ${w} ${h}`);
+    const ppm = wpx / w;
 
     layers.forEach((l, i) => {
       const o = clamp((l.detail * ppm - 1.5) / 3);

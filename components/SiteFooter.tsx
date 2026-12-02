@@ -2,8 +2,9 @@ import Link from "next/link";
 import { EMAIL } from "@/lib/site";
 import styles from "./site.module.css";
 
-// The footer: the lab in a line, its links in three columns, and a quiet
-// last line: the copyright, and the legal links.
+// The footer, on ink: the lab's line set large with the email beside it,
+// then the lab and its links on the partner grid's five columns, then the
+// copyright and legal links.
 //
 // PLACEHOLDER links: Posts and Benchmarks point at the research page,
 // Careers, Privacy and Terms at nothing yet.
@@ -44,6 +45,21 @@ export default function SiteFooter() {
           at the window's foot. */}
       <div className={styles.footerGap} aria-hidden />
       <footer className={styles.footer}>
+        {/* The lab's line, and the one thing to do. */}
+        <div className={styles.footerLead}>
+          <p className={styles.footerLine}>
+            <span className={styles.pixel} aria-hidden />
+            One economy,
+            <br />
+            seen at every scale.
+          </p>
+          <div className={styles.footerWrite}>
+            <span>Write to us</span>
+            <a className={styles.plain} href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+          </div>
+        </div>
         <div className={styles.footerMain}>
           <div className={styles.footerLab}>
             <Link className={styles.brand} href="/">
@@ -72,7 +88,7 @@ export default function SiteFooter() {
         </div>
 
         <div className={styles.footerBase}>
-          <span>© {new Date().getFullYear()} Multiscalar Intelligence</span>
+          <span>© {new Date().getFullYear()} Multiscalar Intelligence, London</span>
           <span className={styles.legal}>
             <Link href="#">Privacy</Link>
             <Link href="#">Terms</Link>
