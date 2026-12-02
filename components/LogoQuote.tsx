@@ -5,8 +5,8 @@ import type { Quote } from "@/lib/site";
 import styles from "./site.module.css";
 
 // A partner's quote, behind a + in the corner of its logo cell. Hovering the
-// cell shows it (CSS, in site.module.css); on touch, or from the keyboard,
-// the + opens and closes it. Esc or a tap elsewhere closes it.
+// + shows it (CSS, in site.module.css); on touch, or from the keyboard, the +
+// opens and closes it. Esc or a tap elsewhere closes it.
 export default function LogoQuote({ quote, org }: { quote: Quote; org: string }) {
   const [open, setOpen] = useState(false);
   const id = useId();
