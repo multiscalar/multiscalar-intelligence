@@ -18,7 +18,7 @@ export default function Home() {
             <div className={styles.copy}>
               {/* PLACEHOLDER: what the tag points to. */}
               <Link className={styles.tag} href="/research/trusted-with-money/">
-                Introducing EconSec Bench
+                Introducing Blacksmith
               </Link>
               <h1>The Applied AI Lab for economic intelligence</h1>
               <p className={styles.lead}>
