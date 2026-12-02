@@ -7,7 +7,7 @@
    one row of partners. The partners sit in rows of five ruled cells. */
 
 .page {
-  --paper: var(--bg, #f4f3ee); /* --bg: the dev background switcher (FontTrial) */
+  --paper: var(--bg, #f6f6f4); /* --bg: the dev background switcher (FontTrial) */
   --line: #dad8cf;
   --ink: #0a0a0a;
   --ink-soft: #57554f;

@@ -25,7 +25,7 @@ const FONTS = [
 ];
 
 // Background candidates. The first is the site's paper colour.
-const BGS = ["#f4f3ee", "#f1f2ef", "#f6f6f4", "#ffffff"];
+const BGS = ["#f6f6f4", "#f4f3ee", "#f1f2ef", "#ffffff"];
 
 const DEFAULT = "space-grotesk";
 const HIDDEN_KEY = "font-trial-hidden";
