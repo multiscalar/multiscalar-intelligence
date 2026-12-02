@@ -1,5 +1,4 @@
 import MarketField from "@/components/MarketField";
-import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
@@ -52,7 +51,6 @@ export default function Home() {
             ))}
           </ul>
         </main>
-        <SiteFooter />
       </div>
     </div>
   );

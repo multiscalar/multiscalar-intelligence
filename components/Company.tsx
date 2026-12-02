@@ -1,5 +1,4 @@
 import Image from "next/image";
-import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { EMAIL, LOGOS } from "@/lib/site";
 import site from "./site.module.css";
@@ -89,7 +88,6 @@ export default function Company() {
             </ul>
           </section>
         </main>
-        <SiteFooter />
       </div>
     </div>
   );

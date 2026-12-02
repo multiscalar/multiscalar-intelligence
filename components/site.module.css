@@ -118,11 +118,6 @@
   height: 17px;
 }
 
-/* The footer: phones only (see SiteFooter). */
-.foot {
-  display: none;
-}
-
 /* ---------- Hero: two halves ---------- */
 
 .hero {
@@ -371,32 +366,10 @@
   }
 }
 
-/* Phones: the wordmark stacks and the social icons go, so both links fit. */
+/* Phones: the nav folds into the menu (MobileMenu). */
 @media (max-width: 560px) {
-  .brand {
-    line-height: 1.25;
-  }
-
-  .brand span {
-    display: block;
-  }
-
   .nav {
-    gap: 24px;
-  }
-
-  .bar .socials {
     display: none;
-  }
-
-  .foot {
-    display: flex;
-    justify-content: center;
-    padding: 28px var(--inset) 36px;
-  }
-
-  .foot .socials {
-    gap: 28px;
   }
 }
 
