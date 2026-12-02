@@ -186,10 +186,6 @@ li[data-active] .title {
 
 /* ---------- Grid and magazine: posts under their covers ---------- */
 
-.clip {
-  overflow-x: clip;
-}
-
 /* No rules between posts: whitespace does the separating. */
 .grid,
 .magazine {
@@ -209,8 +205,72 @@ li[data-active] .title {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.grid .wide {
+/* The top of the grid: the newest post over two columns, three small posts
+   stacked in the third, spread to its height. Same columns as the rows
+   below, so the edges line up. */
+.gridTop {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--inset);
+  padding: var(--inset);
+}
+
+.lead {
   grid-column: span 2;
+}
+
+.lead .picture {
+  aspect-ratio: 16 / 9;
+}
+
+.lead .cardTitle {
+  font-size: clamp(28px, 2.6vw, 42px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.side {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--inset);
+}
+
+.sideItem {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.sideItem .picture {
+  margin: 0;
+}
+
+.sideText {
+  display: grid;
+  gap: 8px;
+}
+
+.sideTitle {
+  font-size: clamp(17px, 1.3vw, 20px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.sideItem:hover .sideTitle {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.grid {
+  padding-top: calc(var(--inset) * 0.75);
 }
 
 .card {
@@ -227,12 +287,6 @@ li[data-active] .title {
   margin-bottom: 14px;
   background: #e9e9e5;
   overflow: hidden;
-}
-
-/* The wide card's cover is twice as wide at the same height, so the row
-   stays level. */
-.wide .picture {
-  aspect-ratio: 32 / 10;
 }
 
 .magazine .picture {
@@ -271,7 +325,6 @@ li[data-active] .title {
   text-wrap: balance;
 }
 
-.wide .cardTitle,
 .magazine .cardTitle {
   font-size: clamp(26px, 2.4vw, 38px);
   line-height: 1.06;
@@ -414,12 +467,13 @@ li[data-active] .title {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .grid .wide {
-    grid-column: auto;
+  .gridTop {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: calc(var(--inset) * 1.5);
   }
 
-  .wide .picture {
-    aspect-ratio: 16 / 10;
+  .lead {
+    grid-column: auto;
   }
 
   .table a {
@@ -443,11 +497,7 @@ li[data-active] .title {
   }
 }
 
-@media (min-width: 901px) and (max-width: 1200px) {
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   .title,

@@ -10,8 +10,8 @@ import styles from "./research.module.css";
 //
 // list:     posts in large type, one per row, grouped by year, beside a
 //           square that shows the cover of the post you're on.
-// grid:     a ruled grid of posts, each with its cover on top; the newest
-//           takes two columns.
+// grid:     the newest post large, the next three small beside it, then the
+//           rest three to a row, each under its cover.
 // index:    one full-width row per post, by year: date, title, summary, kind.
 // magazine: two columns of posts under large covers.
 
@@ -95,43 +95,71 @@ function Picture({ post }: { post: Post }) {
   );
 }
 
-function Card({ post, className }: { post: Post; className?: string }) {
+function CardLink({ post }: { post: Post }) {
   return (
-    <li className={className}>
-      <a href={post.href} className={styles.card}>
-        <Picture post={post} />
-        <span className={styles.cardMeta}>
-          <span>{post.kind}</span>
-          <time dateTime={post.date}>{formatDate(post.date)}</time>
-        </span>
-        <span className={styles.cardTitle}>{post.title}</span>
-        <span className={styles.cardCopy}>{post.copy}</span>
-      </a>
+    <a href={post.href} className={styles.card}>
+      <Picture post={post} />
+      <span className={styles.cardMeta}>
+        <span>{post.kind}</span>
+        <time dateTime={post.date}>{formatDate(post.date)}</time>
+      </span>
+      <span className={styles.cardTitle}>{post.title}</span>
+      <span className={styles.cardCopy}>{post.copy}</span>
+    </a>
+  );
+}
+
+function Card({ post }: { post: Post }) {
+  return (
+    <li>
+      <CardLink post={post} />
     </li>
   );
 }
 
+// The newest post large across two columns, the next three stacked small in
+// the third, as tall as it; then the rest, three to a row on the same columns.
 function Grid() {
+  const [lead, ...others] = POSTS;
   return (
-    <div className={styles.clip}>
+    <>
+      <div className={styles.gridTop}>
+        <div className={styles.lead}>
+          <CardLink post={lead} />
+        </div>
+        <ol className={styles.side}>
+          {others.slice(0, 3).map((post) => (
+            <li key={post.slug}>
+              <a href={post.href} className={styles.sideItem}>
+                <Picture post={post} />
+                <span className={styles.sideText}>
+                  <span className={styles.cardMeta}>
+                    <span>{post.kind}</span>
+                    <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  </span>
+                  <span className={styles.sideTitle}>{post.title}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
       <ol className={styles.grid}>
-        {POSTS.map((post, i) => (
-          <Card key={post.slug} post={post} className={i === 0 ? styles.wide : undefined} />
+        {others.slice(3).map((post) => (
+          <Card key={post.slug} post={post} />
         ))}
       </ol>
-    </div>
+    </>
   );
 }
 
 function Magazine() {
   return (
-    <div className={styles.clip}>
-      <ol className={styles.magazine}>
-        {POSTS.map((post) => (
-          <Card key={post.slug} post={post} />
-        ))}
-      </ol>
-    </div>
+    <ol className={styles.magazine}>
+      {POSTS.map((post) => (
+        <Card key={post.slug} post={post} />
+      ))}
+    </ol>
   );
 }
 
