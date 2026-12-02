@@ -19,6 +19,9 @@ export default function Home() {
               {/* PLACEHOLDER: what the tag points to. */}
               <Link className={styles.tag} href="/research/trusted-with-money/">
                 Introducing Blacksmith
+                <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
+                  <path d="M1 6h9.5M6.5 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
+                </svg>
               </Link>
               <h1>The Applied AI Lab for economic intelligence</h1>
               <p className={styles.lead}>
