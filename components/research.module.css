@@ -1,127 +1,136 @@
-/* Research: an index, not a grid of cards. The page opens straight onto the
-   posts, set large, one per row and grouped by year, beside a square that
-   shows the cover of the post you're on: the home page's two squares, with the
-   list where the copy was. The lit post is ink, the rest wait in gray.
+/* Research: three ruled bands, each the frame's full width, so nothing waits
+   beside an empty column.
 
-   Covers scale to any number of posts: a post's lead figure when it has one,
-   otherwise a typographic cover (its title, white on ink), made from the post
-   itself. */
+   1. The header: the page's name and one line on what we publish, split into
+      the home page's two halves.
+   2. The newest post, featured: its cover in one half, its title and summary
+      in the other. The cover is wide rather than square, so the band stays
+      shorter than the window.
+   3. Everything older, newest first: one post per row, with its full date,
+      title, summary and kind. Only a hairline between rows; no year groups.
 
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
+   Covers: a post's lead figure when it has one, otherwise typographic (its
+   title, white on ink), made from the post itself. */
 
-.index {
+/* ---------- 1. Header ---------- */
+
+.head {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: end;
+  column-gap: var(--inset);
+  padding: calc(var(--inset) * 1.75) var(--inset) var(--inset);
   border-bottom: 1px solid var(--line);
 }
 
-/* ---------- The list ---------- */
-
-/* Rows gather at the bottom of the column, where the home page's copy sits;
-   a long list simply runs down the page beside the pinned square. */
-.list {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border-right: 1px solid var(--line);
-}
-
-.year h2 {
+.head h1 {
   margin: 0;
-  padding: 12px var(--inset);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.year ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.year li {
-  border-top: 1px solid var(--line);
-}
-
-.year a {
-  display: grid;
-  grid-template-columns: 7em minmax(0, 1fr) auto;
-  column-gap: 24px;
-  align-items: baseline;
-  padding: 26px var(--inset);
-}
-
-.year time,
-.kind {
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.title {
-  font-size: clamp(24px, 2.3vw, 36px);
-  line-height: 1.08;
+  font-size: clamp(44px, 6vw, 96px);
+  line-height: 0.92;
   font-weight: 500;
   font-stretch: 112%;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  color: #a19f97;
-  transition: color 0.25s ease;
+  letter-spacing: -0.045em;
 }
 
-li[data-active] .title {
-  color: var(--ink);
+.head p {
+  margin: 0;
+  max-width: 30em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
 }
 
-/* Nothing in the list moves: pointing at a row only changes its colour and
-   the cover beside it. Summaries stay in the page for screen readers and show
-   on narrow screens, where there's no cover. */
-.copy {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+/* ---------- 2. The newest post ---------- */
+
+.featured {
+  border-bottom: 1px solid var(--line);
+}
+
+.featuredLink {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.featuredCover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-right: 1px solid var(--line);
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 
-/* ---------- The square ---------- */
-
-.preview {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  aspect-ratio: 1;
+.featuredText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 18px;
+  padding: var(--inset);
 }
 
-.cover {
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.featuredTitle {
+  max-width: 14em;
+  font-size: clamp(32px, 3.4vw, 56px);
+  line-height: 1;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.featuredCopy {
+  max-width: 30em;
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.read {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid currentColor;
+  font-size: 16px;
+}
+
+.read svg,
+.go svg {
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.featuredLink:hover .read svg,
+.featuredLink:focus-visible .read svg {
+  transform: translateX(3px);
+}
+
+.featuredLink:hover .figure {
+  transform: scale(1.015);
+}
+
+/* A lead figure fills the frame on paper. Covers are drawn with margin to
+   spare (the cheque is a square with the drawing across its middle), so
+   cropping to the wide frame trims only blank paper. */
+.figure {
   position: absolute;
   inset: 0;
-  animation: reveal 0.3s ease;
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-  }
-}
-
-/* A lead figure sits on paper, whole. */
-.figure {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  padding: var(--inset);
+  object-fit: cover;
   background: var(--paper);
+  transition: transform 0.4s ease;
 }
 
 /* No figure: the title, white on ink. */
@@ -141,21 +150,9 @@ li[data-active] .title {
   color: #a19f97;
 }
 
-.coverText {
-  display: grid;
-  gap: 20px;
-}
-
-.coverCopy {
-  max-width: 28em;
-  font-size: 17px;
-  line-height: 1.45;
-  color: #a19f97;
-}
-
 .coverTitle {
   max-width: 11em;
-  font-size: clamp(32px, 3.6vw, 60px);
+  font-size: clamp(28px, 3vw, 52px);
   line-height: 1;
   font-weight: 500;
   font-stretch: 112%;
@@ -163,31 +160,132 @@ li[data-active] .title {
   text-wrap: balance;
 }
 
-/* ---------- Phones and narrow screens: just the list ---------- */
+/* ---------- 3. Everything older ---------- */
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--inset) clamp(48px, 6vw, 96px);
+}
+
+.list li + li {
+  border-top: 1px solid var(--line);
+}
+
+/* date | title | summary | kind | arrow */
+.list a {
+  display: grid;
+  grid-template-columns: 10em minmax(0, 1.1fr) minmax(0, 1fr) 7em 14px;
+  column-gap: clamp(20px, 2.5vw, 40px);
+  align-items: baseline;
+  padding: clamp(24px, 2.6vw, 36px) 0;
+}
+
+.list time,
+.kind {
+  font-size: 14px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.15;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  transition: color 0.2s ease;
+}
+
+.copy {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.kind {
+  justify-self: end;
+}
+
+.go {
+  align-self: center;
+  color: var(--ink-soft);
+}
+
+/* Hover: the other rows step back, the arrow steps forward. */
+.list:has(a:hover) a:not(:hover) .title {
+  color: #a19f97;
+}
+
+.list a:hover .go svg,
+.list a:focus-visible .go svg {
+  transform: translateX(3px);
+}
+
+/* ---------- Tablets: the summary drops under the title ---------- */
+
+@media (max-width: 1100px) {
+  .list a {
+    grid-template-columns: 9em minmax(0, 1fr) auto 14px;
+    row-gap: 6px;
+  }
+
+  .list time {
+    grid-row: 1 / span 2;
+  }
+
+  .title {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .copy {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .kind {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .go {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* ---------- Phones and narrow screens: one column ---------- */
 
 @media (max-width: 900px) {
-  .index {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 16px;
+    padding-top: calc(var(--inset) * 2);
+  }
+
+  .featuredLink {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .preview {
-    display: none;
-  }
-
-  .list {
+  .featuredCover {
     border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
-  .year:first-child h2 {
-    border-top: 0;
+  .featuredText {
+    gap: 14px;
   }
 
-  .year a {
+  .list a {
     grid-template-columns: minmax(0, 1fr) auto;
     row-gap: 8px;
+    padding-block: 22px;
   }
 
-  .year time {
+  .list time {
     grid-column: 1;
     grid-row: 1;
   }
@@ -197,34 +295,27 @@ li[data-active] .title {
     grid-row: 1;
   }
 
-  .title,
+  .title {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
   .copy {
     grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 15px;
   }
 
-  .title {
-    color: var(--ink);
-  }
-
-  .copy {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--ink-soft);
+  .go {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .figure,
+  .read svg,
+  .go svg,
   .title {
     transition: none;
-  }
-
-  .cover {
-    animation: none;
   }
 }
