@@ -1,14 +1,11 @@
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
-import { POSTS, formatDate } from "@/lib/posts";
 import { EMAIL, LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
 // The logos sit five to a row; empty cells fill out a short last row so the
 // grid stays whole.
 const SLOTS = Math.ceil(LOGOS.length / 5) * 5;
-
-const latest = POSTS[0];
 
 export default function Home() {
   return (
@@ -19,13 +16,10 @@ export default function Home() {
         <main>
           <section className={styles.hero}>
             <div className={styles.copy}>
-              {/* The latest post, as a line of type: its date, then its title. */}
-              <p className={styles.latest}>
-                <time dateTime={latest.date}>{formatDate(latest.date)}</time>
-                <Link className={styles.plain} href={latest.href}>
-                  {latest.title}
-                </Link>
-              </p>
+              {/* PLACEHOLDER: what the tag points to. */}
+              <Link className={styles.tag} href="/research/trusted-with-money/">
+                Introducing EconSec Bench
+              </Link>
               <h1>The Applied AI Lab for economic intelligence</h1>
               <p className={styles.lead}>
                 We test whether AI agents can be trusted with money, then train models that companies own and

@@ -218,19 +218,20 @@
   text-wrap: balance;
 }
 
-/* Above the title, the latest post: its date, then its title as a link. */
-.latest {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  margin: 0 0 -4px;
-  font-size: 15px;
+/* Above the title, what's new: a ruled cell like the rest of the page,
+   square, with no fill; the rule darkens to ink on hover. */
+.tag {
+  margin-bottom: -4px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.2;
+  transition: border-color 0.2s ease;
 }
 
-.latest time {
-  color: var(--ink-soft);
-  font-variant-numeric: tabular-nums;
+.tag:hover,
+.tag:focus-visible {
+  border-color: var(--ink);
 }
 
 .lead {
