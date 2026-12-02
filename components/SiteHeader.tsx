@@ -20,9 +20,9 @@ const SOCIALS = [
 export default function SiteHeader() {
   return (
     <header className={styles.bar}>
+      {/* The wordmark, set in the site's typeface (Space Grotesk). */}
       <Link className={styles.brand} href="/">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/wordmark-black.svg" alt="Multiscalar Intelligence" width={18489} height={720} />
+        Multiscalar Intelligence
       </Link>
       <nav className={styles.nav} aria-label="Main">
         <ResearchMenu />
