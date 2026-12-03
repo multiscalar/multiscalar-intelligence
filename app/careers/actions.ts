@@ -5,7 +5,8 @@ import { CAREERS_EMAIL } from "@/lib/site";
 import { findRole } from "@/lib/roles";
 import { normaliseLink, readApplication, validateApplication, type ApplyState } from "@/lib/apply";
 
-// Sends an application to the careers inbox through Resend, the CV attached.
+// Sends an application to the careers inbox (info@ for now) through Resend,
+// the CV attached; the subject starts "Application for", to filter on.
 // The applicant's address goes in Reply-To, so replying answers them.
 //
 // RESEND_API_KEY  the Resend key (required; shared with the contact form)
@@ -43,7 +44,7 @@ export async function sendApplication(_prev: ApplyState, data: FormData): Promis
       from,
       to: process.env.CAREERS_TO || CAREERS_EMAIL,
       replyTo: fields.email,
-      subject: `${role.title}: ${fields.name}`,
+      subject: `Application for ${role.title}: ${fields.name}`,
       text: body,
       attachments: [{ filename: file, content: Buffer.from(await cv.arrayBuffer()) }],
     });

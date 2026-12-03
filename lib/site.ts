@@ -1,6 +1,7 @@
 export const EMAIL = "info@multiscalar.ai";
-// Where applications go (a Google Group, like info@).
-export const CAREERS_EMAIL = "careers@multiscalar.ai";
+// Where applications go: info@ for now. Point it at its own address (a
+// Google Group, like info@) when hiring outgrows the shared inbox.
+export const CAREERS_EMAIL = EMAIL;
 
 // "partner": a current research partner or affiliation (confirmed by the
 // founders). "background": where the founding team worked before Multiscalar.
