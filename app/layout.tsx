@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ANNOUNCEMENT, ANNOUNCEMENT_KEY } from "@/lib/announcement";
+import CookieConsent from "@/components/CookieConsent";
 import FontTrial from "@/components/FontTrial";
 import "./globals.css";
 
@@ -87,6 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       {/* Browser extensions add attributes to <body> before hydration. */}
       <body suppressHydrationWarning>
         {children}
+        <CookieConsent />
         {/* Development only: compares trial fonts. Renders nothing in production. */}
         <FontTrial />
       </body>
