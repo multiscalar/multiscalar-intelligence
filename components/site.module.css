@@ -178,9 +178,11 @@
   color: var(--ink-soft);
 }
 
-/* The page you're on: underlined in the nav. */
+/* The page you're on: orange, a weight heavier, underlined in the nav. */
 .nav [aria-current="page"],
 .nav [data-current] {
+  color: var(--accent);
+  font-weight: 600;
   border-bottom: 1px solid currentColor;
   padding-bottom: 1px;
 }
