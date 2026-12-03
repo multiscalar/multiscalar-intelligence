@@ -2,13 +2,12 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 // Sections of the previous site that no longer exist send visitors home
-// instead of to a 404. /research/ is live again (the research page).
+// instead of to a 404. /research/ and /contact/ are live again.
 const OLD_SECTIONS = [
   "evals",
   "open-science",
   "blacksmith",
   "work-with-us",
-  "contact",
   "data",
   "privacy",
   "terms",

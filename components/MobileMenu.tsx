@@ -10,7 +10,7 @@ import styles from "./mobile-menu.module.css";
 // Phones only: the header's links fold into a menu (burger) button that opens a
 // full screen panel: Research and Open source, which start folded and slide
 // open to show what the desktop Research panel holds (the latest
-// posts, the repositories), then Company. The page
+// posts, the repositories), then Company and Contact. The page
 // behind stops scrolling; Esc, the close button or following a link closes it,
 // and Tab stays inside while it is open.
 
@@ -194,6 +194,12 @@ export default function MobileMenu() {
           <section className={styles.section} style={{ "--i": 2 } as React.CSSProperties}>
             <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab} onClick={go}>
               Company
+            </Link>
+          </section>
+
+          <section className={styles.section} style={{ "--i": 3 } as React.CSSProperties}>
+            <Link className={styles.head} href="/contact/" aria-current={current("/contact")} tabIndex={tab} onClick={go}>
+              Contact
             </Link>
           </section>
         </div>

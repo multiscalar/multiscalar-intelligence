@@ -21,6 +21,7 @@ export default function SiteHeader() {
         <nav className={styles.nav} aria-label="Main">
           <ResearchMenu />
           <NavLink href="/company/">Company</NavLink>
+          <NavLink href="/contact/">Contact</NavLink>
           <Socials className={styles.socials} />
         </nav>
         <MobileMenu />

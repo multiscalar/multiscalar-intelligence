@@ -1,7 +1,7 @@
 import Link from "next/link";
 import LogoQuote from "@/components/LogoQuote";
 import SiteHeader from "@/components/SiteHeader";
-import { EMAIL, LOGOS } from "@/lib/site";
+import { LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
 // The logos sit five to a row; empty cells fill out a short last row so the
@@ -33,9 +33,9 @@ export default function Home() {
                 <a className={styles.button} href="/research/">
                   <span>Read the research</span>
                 </a>
-                <a className={styles.plain} href={`mailto:${EMAIL}`}>
+                <Link className={styles.plain} href="/contact/">
                   Talk to us
-                </a>
+                </Link>
               </div>
             </div>
             <div className={styles.port}>
