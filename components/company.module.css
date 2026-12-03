@@ -31,8 +31,9 @@
   color: var(--ink-soft);
 }
 
-/* London, far off under a wide sky. Photographs on inner pages run in black
-   and white; orange stays with the home page's drawing. */
+/* A container port from directly above, mirrored so the stacks come first and
+   the sea is on the right. The file is toned from ink to paper with a quarter
+   of its own colour kept, so it sits in the palette without a filter. */
 .heroImage {
   position: relative;
   aspect-ratio: 3 / 1;
@@ -43,8 +44,7 @@
 
 .heroImage img {
   object-fit: cover;
-  object-position: 50% 60%;
-  filter: grayscale(1) contrast(0.92) brightness(1.02);
+  object-position: 50% 50%;
 }
 
 /* ---------- Sections ---------- */

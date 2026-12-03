@@ -34,12 +34,13 @@ export default function Company() {
             </p>
           </section>
 
-          {/* Photo: Robert Bye, Unsplash (free under the Unsplash License).
-              https://unsplash.com/photos/baXtWXiXvaM */}
+          {/* PLACEHOLDER credit: the port photo's original, from the old landing
+              page (assets/photos/port-source.png on port-photo-recipe). Source
+              and licence still to add. */}
           <div className={styles.heroImage}>
             <Image
-              src="/images/company-london.jpg"
-              alt="The City of London on the horizon under a wide, overcast sky"
+              src="/images/company-port-ink.jpg"
+              alt="A container port from directly above: the quay, its cranes and rows of stacked containers beside the sea"
               fill
               sizes="(min-width: 1600px) 1600px, 100vw"
               loading="eager"
