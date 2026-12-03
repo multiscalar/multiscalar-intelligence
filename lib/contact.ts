@@ -1,3 +1,5 @@
+import { isPersonalEmail } from "@/lib/personal-email";
+
 // The contact form's topics and rules, shared by the form (components/ContactForm.tsx)
 // and the server action that sends it (app/contact/actions.ts).
 
@@ -83,6 +85,7 @@ export function validateContact(f: ContactFields): ContactErrors {
 
   if (!f.email) errors.email = "We need an email to reply to.";
   else if (f.email.length > LIMITS.email || !EMAIL_RE.test(f.email)) errors.email = "That email doesn't look right.";
+  else if (isPersonalEmail(f.email)) errors.email = "Use your work email, not a personal one like Gmail or Outlook.";
 
   if (f.company.length > LIMITS.company) errors.company = `Keep it under ${LIMITS.company} characters.`;
 

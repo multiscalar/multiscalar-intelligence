@@ -99,14 +99,14 @@ function Form({ again }: { again: () => void }) {
           {error("name")}
         </div>
         <div className={styles.cell}>
-          <label htmlFor="ct-email">Email</label>
+          <label htmlFor="ct-email">Work email</label>
           <input
             {...field("email")}
             type="email"
             defaultValue={values?.email}
             required
             maxLength={LIMITS.email}
-            autoComplete="email"
+            autoComplete="work email"
             spellCheck={false}
           />
           {error("email")}
