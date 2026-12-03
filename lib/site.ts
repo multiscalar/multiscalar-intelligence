@@ -1,4 +1,6 @@
 export const EMAIL = "info@multiscalar.ai";
+// Where applications go (a Google Group, like info@).
+export const CAREERS_EMAIL = "careers@multiscalar.ai";
 
 // "partner": a current research partner or affiliation (confirmed by the
 // founders). "background": where the founding team worked before Multiscalar.

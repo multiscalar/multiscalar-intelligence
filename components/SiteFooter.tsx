@@ -9,7 +9,7 @@ import styles from "./site.module.css";
 // legal links.
 //
 // PLACEHOLDER links: Posts and Benchmarks point at the research page,
-// Careers, Privacy and Terms at nothing yet.
+// Privacy and Terms at nothing yet.
 
 const COLUMNS = [
   {
@@ -24,7 +24,7 @@ const COLUMNS = [
     title: "Company",
     links: [
       { label: "About", href: "/company/" },
-      { label: "Careers", href: "#" },
+      { label: "Careers", href: "/careers/" },
       { label: "Contact", href: "/contact/" },
     ],
   },
