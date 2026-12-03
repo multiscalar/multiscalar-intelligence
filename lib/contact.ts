@@ -24,6 +24,24 @@ export const CONTACT_ROLES = [
   { key: "other", label: "Other" },
 ] as const;
 
+// How they heard about the lab: optional, picked from a short list.
+export const CONTACT_SOURCES = [
+  { key: "search", label: "Search" },
+  { key: "linkedin", label: "LinkedIn" },
+  { key: "x", label: "X" },
+  { key: "referral", label: "A colleague or friend" },
+  { key: "event", label: "An event or talk" },
+  { key: "research", label: "Our research" },
+  { key: "press", label: "Press or a newsletter" },
+  { key: "other", label: "Other" },
+] as const;
+
+export type ContactSource = (typeof CONTACT_SOURCES)[number]["key"];
+
+export const isSource = (value: unknown): value is ContactSource => CONTACT_SOURCES.some((s) => s.key === value);
+
+export const sourceLabel = (key: ContactSource) => CONTACT_SOURCES.find((s) => s.key === key)!.label;
+
 export type ContactRole = (typeof CONTACT_ROLES)[number]["key"];
 
 export const isRole = (value: unknown): value is ContactRole => CONTACT_ROLES.some((r) => r.key === value);
@@ -47,6 +65,7 @@ export type ContactFields = {
   company: string;
   role: ContactRole | "";
   topic: ContactTopic;
+  source: ContactSource | "";
   message: string;
 };
 
@@ -68,12 +87,14 @@ const text = (data: FormData, key: string) => {
 export function readContact(data: FormData): ContactFields {
   const topic = text(data, "topic");
   const role = text(data, "role");
+  const source = text(data, "source");
   return {
     name: text(data, "name"),
     email: text(data, "email"),
     company: text(data, "company"),
     role: isRole(role) ? role : "",
     topic: isTopic(topic) ? topic : "general",
+    source: isSource(source) ? source : "",
     message: text(data, "message"),
   };
 }
@@ -85,7 +106,7 @@ export function validateContact(f: ContactFields): ContactErrors {
 
   if (!f.email) errors.email = "We need an email to reply to.";
   else if (f.email.length > LIMITS.email || !EMAIL_RE.test(f.email)) errors.email = "That email doesn't look right.";
-  else if (isPersonalEmail(f.email)) errors.email = "Use your work email, not a personal one like Gmail or Outlook.";
+  else if (isPersonalEmail(f.email)) errors.email = "Please use your work email.";
 
   if (f.company.length > LIMITS.company) errors.company = `Keep it under ${LIMITS.company} characters.`;
 

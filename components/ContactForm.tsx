@@ -6,6 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { sendContact } from "@/app/contact/actions";
 import {
   CONTACT_ROLES,
+  CONTACT_SOURCES,
   CONTACT_TOPICS,
   LIMITS,
   isTopic,
@@ -148,6 +149,19 @@ function Form({ again }: { again: () => void }) {
             {CONTACT_TOPICS.map((t) => (
               <option key={t.key} value={t.key}>
                 {t.label}
+              </option>
+            ))}
+          </Select>
+        </div>
+        <div className={styles.cell}>
+          <label htmlFor="ct-source">
+            How did you hear about us? <span className={styles.optional}>(optional)</span>
+          </label>
+          <Select id="ct-source" name="source" defaultValue={values?.source ?? ""}>
+            <option value="">Choose one</option>
+            {CONTACT_SOURCES.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.label}
               </option>
             ))}
           </Select>
