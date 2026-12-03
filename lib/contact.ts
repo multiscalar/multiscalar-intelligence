@@ -27,8 +27,11 @@ export const CONTACT_ROLES = [
 // How they heard about the lab: optional, picked from a short list.
 export const CONTACT_SOURCES = [
   { key: "search", label: "Search" },
+  { key: "chatgpt", label: "ChatGPT" },
+  { key: "claude", label: "Claude" },
   { key: "linkedin", label: "LinkedIn" },
   { key: "x", label: "X" },
+  { key: "reddit", label: "Reddit" },
   { key: "referral", label: "A colleague or friend" },
   { key: "event", label: "An event or talk" },
   { key: "research", label: "Our research" },
