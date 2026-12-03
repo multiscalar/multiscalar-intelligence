@@ -6,9 +6,27 @@ export const CONTACT_TOPICS = [
   { key: "general", label: "General enquiry" },
   { key: "research", label: "Research collaboration" },
   { key: "partnership", label: "Partnerships" },
+  { key: "investment", label: "Investment" },
   { key: "careers", label: "Join the team" },
   { key: "press", label: "Press" },
 ] as const;
+
+// Who is writing: optional, picked from a short list.
+export const CONTACT_ROLES = [
+  { key: "founder", label: "Founder or executive" },
+  { key: "engineer", label: "Engineer" },
+  { key: "researcher", label: "Researcher or academic" },
+  { key: "investor", label: "Investor" },
+  { key: "student", label: "Student" },
+  { key: "press", label: "Journalist or analyst" },
+  { key: "other", label: "Other" },
+] as const;
+
+export type ContactRole = (typeof CONTACT_ROLES)[number]["key"];
+
+export const isRole = (value: unknown): value is ContactRole => CONTACT_ROLES.some((r) => r.key === value);
+
+export const roleLabel = (key: ContactRole) => CONTACT_ROLES.find((r) => r.key === key)!.label;
 
 export type ContactTopic = (typeof CONTACT_TOPICS)[number]["key"];
 
@@ -19,13 +37,13 @@ export const topicLabel = (key: ContactTopic) => CONTACT_TOPICS.find((t) => t.ke
 
 export const contactHref = (topic?: ContactTopic) => (topic ? `/contact/?topic=${topic}` : "/contact/");
 
-export const LIMITS = { name: 120, email: 254, company: 160, role: 120, message: 5000 } as const;
+export const LIMITS = { name: 120, email: 254, company: 160, message: 5000 } as const;
 
 export type ContactFields = {
   name: string;
   email: string;
   company: string;
-  role: string;
+  role: ContactRole | "";
   topic: ContactTopic;
   message: string;
 };
@@ -47,11 +65,12 @@ const text = (data: FormData, key: string) => {
 
 export function readContact(data: FormData): ContactFields {
   const topic = text(data, "topic");
+  const role = text(data, "role");
   return {
     name: text(data, "name"),
     email: text(data, "email"),
     company: text(data, "company"),
-    role: text(data, "role"),
+    role: isRole(role) ? role : "",
     topic: isTopic(topic) ? topic : "general",
     message: text(data, "message"),
   };
@@ -66,8 +85,6 @@ export function validateContact(f: ContactFields): ContactErrors {
   else if (f.email.length > LIMITS.email || !EMAIL_RE.test(f.email)) errors.email = "That email doesn't look right.";
 
   if (f.company.length > LIMITS.company) errors.company = `Keep it under ${LIMITS.company} characters.`;
-
-  if (f.role.length > LIMITS.role) errors.role = `Keep it under ${LIMITS.role} characters.`;
 
   if (!f.message) errors.message = "Write a few lines about what you're working on.";
   else if (f.message.length > LIMITS.message) errors.message = `Keep it under ${LIMITS.message} characters.`;
