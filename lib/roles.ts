@@ -68,14 +68,22 @@ function read(file: string): Role {
   };
 }
 
-// Newest first; on the same day, by title.
-export const ROLES: Role[] = fs
-  .readdirSync(DIR)
-  .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
-  .map(read)
-  .sort((a, b) => b.posted.localeCompare(a.posted) || a.title.localeCompare(b.title));
+// Newest first; on the same day, by title. Read once for a build; read afresh
+// on every request in development, so an edited file shows on reload.
+let cache: Role[] | undefined;
 
-export const findRole = (slug: string) => ROLES.find((r) => r.slug === slug);
+export function getRoles(): Role[] {
+  if (cache) return cache;
+  const roles = fs
+    .readdirSync(DIR)
+    .filter((f) => f.endsWith(".md") && !f.startsWith("_"))
+    .map(read)
+    .sort((a, b) => b.posted.localeCompare(a.posted) || a.title.localeCompare(b.title));
+  if (process.env.NODE_ENV === "production") cache = roles;
+  return roles;
+}
+
+export const findRole = (slug: string) => getRoles().find((r) => r.slug === slug);
 
 export const roleHref = (role: Role) => `/careers/${role.slug}/`;
 

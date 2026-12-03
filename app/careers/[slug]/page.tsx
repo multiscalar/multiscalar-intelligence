@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import ApplyForm from "@/components/ApplyForm";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { ROLES, findRole, roleHref, type Role } from "@/lib/roles";
+import { getRoles, findRole, roleHref, type Role } from "@/lib/roles";
 import site from "@/components/site.module.css";
 import post from "@/components/post/post.module.css";
 import styles from "@/components/careers.module.css";
@@ -20,7 +20,7 @@ const SITE_URL = "https://multiscalar.ai";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return ROLES.map((r) => ({ slug: r.slug }));
+  return getRoles().map((r) => ({ slug: r.slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };

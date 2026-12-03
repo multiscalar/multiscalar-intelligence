@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ROLES, roleHref } from "@/lib/roles";
+import { getRoles, roleHref } from "@/lib/roles";
 import styles from "./company.module.css";
 
 // The open roles as ruled rows (title, team, place), each opening its page;
@@ -7,7 +7,7 @@ import styles from "./company.module.css";
 export default function RoleList() {
   return (
     <ul className={styles.roles}>
-      {ROLES.map((role) => (
+      {getRoles().map((role) => (
         <li key={role.slug}>
           <Link href={roleHref(role)}>
             <span className={styles.roleTitle}>{role.title}</span>
