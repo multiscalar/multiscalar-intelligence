@@ -12,7 +12,7 @@ import styles from "./cookie-consent.module.css";
 // PLACEHOLDER: the privacy policy link points at nothing yet.
 
 const KINDS: { key: ConsentCategory; title: string; text: string }[] = [
-  { key: "analytics", title: "Analytics", text: "Count visits and see which pages people read." },
+  { key: "analytics", title: "Analytics", text: "Google Analytics: counts visits and which pages people read." },
 ];
 
 type Choices = Record<ConsentCategory, boolean>;
@@ -87,7 +87,7 @@ export default function CookieConsent() {
         </ul>
       ) : (
         <p id="cookies-title" className={styles.ask}>
-          We&apos;d like to use analytics cookies to see which pages people read.{" "}
+          We&apos;d like to use Google Analytics cookies to see which pages people read.{" "}
           <a href="#">Privacy policy</a>
         </p>
       )}
