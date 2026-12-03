@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EconomyField from "@/components/EconomyField";
 import LogoQuote from "@/components/LogoQuote";
 import SiteHeader from "@/components/SiteHeader";
 import { LOGOS } from "@/lib/site";
@@ -39,7 +40,7 @@ export default function Home() {
               </div>
             </div>
             <div className={styles.port}>
-              <div className={styles.placeholder} aria-hidden />
+              <EconomyField />
             </div>
           </section>
 

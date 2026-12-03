@@ -2,8 +2,8 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: the hero, then the partners. The hero is two halves, the copy and a
-   gray placeholder for the drawing, as tall as the window less both rows of
+   Home: the hero, then the partners. The hero is two halves, the copy and
+   the drawing (EconomyField), as tall as the window less both rows of
    partners. The partners sit in rows of five ruled cells. */
 
 .page {
@@ -377,13 +377,7 @@
 .port {
   position: relative;
   min-width: 0;
-}
-
-/* Holds the place of the hero's drawing until there is one. */
-.placeholder {
-  position: absolute;
-  inset: 0;
-  background: #e9e9e5;
+  overflow: hidden;
 }
 
 .field {
