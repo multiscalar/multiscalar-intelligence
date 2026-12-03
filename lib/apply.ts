@@ -3,7 +3,6 @@
 // (app/careers/actions.ts). Unlike the contact form, personal emails are fine.
 
 import { EMAIL_RE } from "@/lib/contact";
-import { findRole } from "@/lib/roles";
 
 export const APPLY_LIMITS = { name: 120, email: 254, link: 300, note: 3000 } as const;
 
@@ -54,7 +53,9 @@ export function normaliseLink(link: string): string {
 
 export function validateApplication(f: ApplyFields, cv: File | null): ApplyErrors {
   const errors: ApplyErrors = {};
-  if (!findRole(f.role)) errors.role = "Pick a role to apply for.";
+  // Whether the role exists is the server's check (app/careers/actions.ts):
+  // the roles are files, which the browser can't read.
+  if (!f.role) errors.role = "Pick a role to apply for.";
 
   if (!f.name) errors.name = "Tell us your name.";
   else if (f.name.length > APPLY_LIMITS.name) errors.name = `Keep it under ${APPLY_LIMITS.name} characters.`;

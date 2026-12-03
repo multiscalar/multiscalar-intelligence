@@ -19,6 +19,7 @@ export async function sendApplication(_prev: ApplyState, data: FormData): Promis
   const { fields, cv } = readApplication(data);
   const errors = validateApplication(fields, cv);
   const role = findRole(fields.role);
+  if (!role) errors.role = "This role is no longer open.";
   if (Object.keys(errors).length || !role || !cv) return { status: "invalid", values: fields, errors };
 
   const key = process.env.RESEND_API_KEY;

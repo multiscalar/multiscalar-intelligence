@@ -162,7 +162,7 @@ export default function ApplyForm({ role }: { role: string }) {
           <span>{pending ? "Sending…" : "Send application"}</span>
         </button>
         <p className={styles.status} role="status" aria-live="polite">
-          {server?.message}
+          {server?.message ?? errors.role}
         </p>
       </div>
     </form>

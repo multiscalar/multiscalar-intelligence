@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Fragment } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ApplyForm from "@/components/ApplyForm";
@@ -10,8 +9,9 @@ import site from "@/components/site.module.css";
 import post from "@/components/post/post.module.css";
 import styles from "@/components/careers.module.css";
 
-// A role's page: the role in the research post's reading column (the way back,
-// the title, what the job is, team and place), its sections, then the
+// A role's page, from its markdown file (content/careers/, read by
+// lib/roles.ts): the role in the research post's reading column (the way back,
+// the title, what the job is, team and place), its text, then the
 // application. It also carries the JobPosting data that lists it in Google's
 // job search.
 
@@ -40,15 +40,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // The role as Google reads it: https://developers.google.com/search/docs/appearance/structured-data/job-posting
 function jobPosting(role: Role) {
-  const html = [
-    `<p>${role.summary}</p>`,
-    ...role.sections.map((s) => `<h3>${s.heading}</h3><ul>${s.items.map((i) => `<li>${i}</li>`).join("")}</ul>`),
-  ].join("");
   return {
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: role.title,
-    description: html,
+    description: `<p>${role.summary}</p>${role.html}`,
     datePosted: role.posted,
     employmentType: "FULL_TIME",
     directApply: true,
@@ -121,18 +117,8 @@ export default async function Page({ params }: Props) {
               </p>
             </header>
 
-            <div className={`${post.body} ${styles.roleBody}`}>
-              {role.sections.map((s) => (
-                <Fragment key={s.heading}>
-                  <h2>{s.heading}</h2>
-                  <ul>
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </Fragment>
-              ))}
-            </div>
+            {/* The role's text, from its markdown file. */}
+            <div className={`${post.body} ${styles.roleBody}`} dangerouslySetInnerHTML={{ __html: role.html }} />
           </article>
 
           <section id="apply" className={styles.apply} aria-labelledby="apply-title">
