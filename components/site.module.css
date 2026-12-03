@@ -221,7 +221,6 @@
   justify-content: flex-end;
   align-items: flex-start;
   gap: 28px;
-  border-right: 1px solid var(--line);
 }
 
 .copy h1 {
@@ -282,9 +281,10 @@
   font-size: 16px;
 }
 
-/* Both ways the colour wipes in from the left: white on hover, black again on
-   leave. ::before is the white wipe, ::after the black one; the label is set
-   in difference, so it inverts exactly where each edge has passed. */
+/* Both ways the colour wipes in from the left: orange on hover, black again
+   on leave. ::before is the orange wipe, ::after the black one. The label turns
+   from white to ink as the wipe passes its middle (white on this orange is too
+   faint to read). */
 .button {
   position: relative;
   isolation: isolate;
@@ -292,6 +292,13 @@
   background: var(--ink);
   border: 1px solid var(--ink);
   padding: 12px 19px;
+  transition: border-color 0s 0.4s;
+}
+
+.button:hover,
+.button:focus-visible {
+  border-color: var(--accent);
+  transition: border-color 0.2s 0.1s;
 }
 
 .button::before,
@@ -304,9 +311,9 @@
 }
 
 .button::before {
-  background: var(--paper);
+  background: var(--accent);
   transform: scaleX(0);
-  /* On leave the white stays put under the black wipe, then resets. */
+  /* On leave the orange stays put under the black wipe, then resets. */
   transition: transform 0s 0.4s;
 }
 
@@ -330,7 +337,23 @@
 
 .button span {
   color: #fff;
-  mix-blend-mode: difference;
+  transition: color 0.12s 0.14s;
+}
+
+.button:hover span,
+.button:focus-visible span {
+  color: var(--ink);
+}
+
+/* The hero's second action: a plain link whose label and underline turn
+   orange on hover, answering the button beside it. */
+.warm {
+  transition: color 0.2s ease;
+}
+
+.warm:hover,
+.warm:focus-visible {
+  color: var(--accent);
 }
 
 /* The underline answers the hover with the button's motion: it runs off to the
@@ -378,6 +401,11 @@
   position: relative;
   min-width: 0;
   overflow: hidden;
+  /* No rule between the halves: the drawing's paper fades in from the copy's
+     side, so the two read as one surface. */
+  --fade: linear-gradient(to right, transparent, #000 28%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
 .field {
@@ -680,12 +708,11 @@
 
   .copy {
     padding-top: calc(var(--inset) * 2);
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
   }
 
   .port {
     aspect-ratio: 1;
+    --fade: linear-gradient(to bottom, transparent, #000 22%);
   }
 
   .logos {
@@ -756,6 +783,7 @@
   .field,
   .button::before,
   .button::after,
+  .warm,
   .logos img {
     transition: none;
   }

@@ -34,7 +34,7 @@ export default function Home() {
                 <a className={styles.button} href="/research/">
                   <span>Read the research</span>
                 </a>
-                <Link className={styles.plain} href="/contact/">
+                <Link className={`${styles.plain} ${styles.warm}`} href="/contact/">
                   Talk to us
                 </Link>
               </div>
