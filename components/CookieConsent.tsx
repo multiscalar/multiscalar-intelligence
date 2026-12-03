@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { OPEN_CONSENT_EVENT, readConsent, saveConsent, type ConsentCategory } from "@/lib/consent";
 import styles from "./cookie-consent.module.css";
 
-// The cookie notice: a ruled panel in the window's corner, on every page,
-// until the visitor chooses. Reject and accept sit side by side at the same
-// weight, as the ICO asks; "Choose" opens a switch per kind of cookie. The
-// footer's Cookies link reopens it on those switches.
+// The cookie notice: a small ink card in the window's corner, on every page,
+// until the visitor chooses. One question; reject and accept side by side at
+// the same weight, as the ICO asks; Settings opens a switch per kind of
+// cookie. The footer's Cookies link reopens it on those switches.
 //
 // PLACEHOLDER: the privacy policy link points at nothing yet.
 
@@ -62,58 +62,56 @@ export default function CookieConsent() {
       tabIndex={-1}
       data-choosing={choosing ? "" : undefined}
     >
-      <div className={styles.body}>
-        <h2 id="cookies-title">Cookies</h2>
-        {choosing ? (
-          <ul className={styles.kinds}>
-            <li>
+      {choosing ? (
+        <ul className={styles.kinds} aria-label="Cookies">
+          <li>
+            <span>
+              <strong id="cookies-title">Necessary</strong>
+              Keep the site working and remember this choice. Always on.
+            </span>
+            <Switch checked disabled label="Necessary cookies" />
+          </li>
+          {KINDS.map((k) => (
+            <li key={k.key}>
               <span>
-                <strong>Necessary</strong>
-                Keep the site working and remember this choice. Always on.
+                <strong>{k.title}</strong>
+                {k.text}
               </span>
-              <Switch checked disabled label="Necessary cookies" />
+              <Switch
+                checked={choices[k.key]}
+                label={`${k.title} cookies`}
+                onChange={(on) => setChoices((c) => ({ ...c, [k.key]: on }))}
+              />
             </li>
-            {KINDS.map((k) => (
-              <li key={k.key}>
-                <span>
-                  <strong>{k.title}</strong>
-                  {k.text}
-                </span>
-                <Switch
-                  checked={choices[k.key]}
-                  label={`${k.title} cookies`}
-                  onChange={(on) => setChoices((c) => ({ ...c, [k.key]: on }))}
-                />
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p>
-            We use the cookies the site needs to work. With your permission, we&apos;d also use analytics
-            cookies to see which pages people read.
-          </p>
-        )}
-        <p className={styles.links}>
+          ))}
+        </ul>
+      ) : (
+        <p id="cookies-title" className={styles.ask}>
+          We&apos;d like to use analytics cookies to see which pages people read.{" "}
           <a href="#">Privacy policy</a>
-          {!choosing && (
-            <button type="button" onClick={() => setChoosing(true)}>
-              Choose
-            </button>
-          )}
         </p>
-      </div>
+      )}
 
       <div className={styles.actions}>
-        <button type="button" onClick={() => decide(NONE)}>
-          Reject all
+        {choosing ? (
+          <a className={styles.quiet} href="#">
+            Privacy policy
+          </a>
+        ) : (
+          <button type="button" className={styles.quiet} onClick={() => setChoosing(true)}>
+            Settings
+          </button>
+        )}
+        <button type="button" className={styles.answer} onClick={() => decide(NONE)}>
+          Reject
         </button>
         {choosing ? (
-          <button type="button" onClick={() => decide(choices)}>
-            Save choices
+          <button type="button" className={styles.answer} onClick={() => decide(choices)}>
+            Save
           </button>
         ) : (
-          <button type="button" onClick={() => decide(ALL)}>
-            Accept all
+          <button type="button" className={styles.answer} onClick={() => decide(ALL)}>
+            Accept
           </button>
         )}
       </div>
