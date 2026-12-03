@@ -659,6 +659,22 @@
   gap: 20px;
 }
 
+/* The Cookies link reopens the notice: a button, set as a link. */
+.legal button {
+  all: unset;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.legal button:hover {
+  color: var(--f-soft);
+}
+
+.legal button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* ---------- Narrower screens: copy above, drawing below ---------- */
 
 @media (max-width: 900px) {
