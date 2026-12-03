@@ -74,13 +74,13 @@
 .mark {
   display: block;
   flex: none;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 .brand img {
   display: block;
-  width: 180px;
+  width: min(208px, calc(100vw - 132px));
   height: auto;
 }
 

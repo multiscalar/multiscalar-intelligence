@@ -686,13 +686,15 @@
     gap: 10px;
   }
 
+  /* A little larger than the letters' 7px at 180px wide; narrow phones
+     shrink it, clear of the menu button. */
   .brand img {
-    width: 180px;
+    width: min(208px, calc(100vw - 132px));
   }
 
   .mark {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .hero {
