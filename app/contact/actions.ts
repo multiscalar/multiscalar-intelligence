@@ -2,7 +2,7 @@
 
 import { Resend } from "resend";
 import { EMAIL } from "@/lib/site";
-import { readContact, topicLabel, validateContact, type ContactState } from "@/lib/contact";
+import { readContact, roleLabel, topicLabel, validateContact, type ContactState } from "@/lib/contact";
 
 // Sends the contact form to the team inbox through Resend. The sender's
 // address goes in Reply-To, so replying from the inbox answers them directly.
@@ -30,7 +30,7 @@ export async function sendContact(_prev: ContactState, data: FormData): Promise<
     `Name: ${values.name}`,
     `Email: ${values.email}`,
     ...(values.company ? [`Company: ${values.company}`] : []),
-    ...(values.role ? [`Role: ${values.role}`] : []),
+    ...(values.role ? [`Role: ${roleLabel(values.role)}`] : []),
     `Topic: ${topicLabel(values.topic)}`,
     "",
     values.message,

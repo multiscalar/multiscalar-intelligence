@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { sendContact } from "@/app/contact/actions";
 import {
+  CONTACT_ROLES,
   CONTACT_TOPICS,
   LIMITS,
   isTopic,
@@ -129,31 +130,27 @@ function Form({ again }: { again: () => void }) {
           <label htmlFor="ct-role">
             Role <span className={styles.optional}>(optional)</span>
           </label>
-          <input {...field("role")} defaultValue={values?.role} maxLength={LIMITS.role} autoComplete="organization-title" />
-          {error("role")}
+          <Select id="ct-role" name="role" defaultValue={values?.role ?? ""}>
+            <option value="">Choose one</option>
+            {CONTACT_ROLES.map((r) => (
+              <option key={r.key} value={r.key}>
+                {r.label}
+              </option>
+            ))}
+          </Select>
         </div>
       </div>
 
       <div className={styles.row}>
         <div className={styles.cell}>
           <label htmlFor="ct-topic">Topic</label>
-          <div className={styles.select}>
-            <select
-              id="ct-topic"
-              name="topic"
-              value={topic}
-              onChange={(e) => setTopic(e.target.value as ContactTopic)}
-            >
-              {CONTACT_TOPICS.map((t) => (
-                <option key={t.key} value={t.key}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-            <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
-              <path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
-            </svg>
-          </div>
+          <Select id="ct-topic" name="topic" value={topic} onChange={(e) => setTopic(e.target.value as ContactTopic)}>
+            {CONTACT_TOPICS.map((t) => (
+              <option key={t.key} value={t.key}>
+                {t.label}
+              </option>
+            ))}
+          </Select>
         </div>
       </div>
 
@@ -225,7 +222,19 @@ function Sent({ email, again }: { email?: string; again: () => void }) {
   );
 }
 
+// A native select with the site's chevron in place of the browser's arrows.
+function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return (
+    <div className={styles.select}>
+      <select {...props} />
+      <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
+        <path d="M2.5 4.5l3.5 3.5 3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.2" />
+      </svg>
+    </div>
+  );
+}
+
 function focusFirst(form: HTMLFormElement | null, errors: ContactErrors) {
-  const first = (["name", "email", "company", "role", "message"] as const).find((k) => errors[k]);
+  const first = (["name", "email", "company", "message"] as const).find((k) => errors[k]);
   if (first) form?.querySelector<HTMLElement>(`#ct-${first}`)?.focus();
 }
