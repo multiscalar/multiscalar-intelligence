@@ -1,7 +1,7 @@
-// Cookie consent, kept in the visitor's browser. The site sets no optional
-// cookies today; anything added later (analytics, embeds) checks
-// `hasConsent` before it loads, and listens for CONSENT_EVENT to start or
-// stop when the visitor changes their mind.
+// Cookie consent, kept in the visitor's browser. Anything optional
+// (Google Analytics: components/Analytics.tsx) checks `hasConsent` before it
+// loads, and listens for CONSENT_EVENT to start or stop when the visitor
+// changes their mind.
 
 export type ConsentCategory = "analytics";
 
