@@ -34,7 +34,7 @@ export type ContactErrors = Partial<Record<keyof ContactFields, string>>;
 
 export type ContactState =
   | { status: "idle" }
-  | { status: "sent" }
+  | { status: "sent"; email?: string }
   | { status: "invalid" | "failed"; values: ContactFields; errors: ContactErrors; message?: string };
 
 // A practical check, not RFC 5322: something@something.tld, no spaces.

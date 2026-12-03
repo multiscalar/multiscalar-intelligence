@@ -53,7 +53,7 @@ export async function sendContact(_prev: ContactState, data: FormData): Promise<
     return failed(values);
   }
 
-  return { status: "sent" };
+  return { status: "sent", email: values.email };
 }
 
 const failed = (values: ReturnType<typeof readContact>): ContactState => ({

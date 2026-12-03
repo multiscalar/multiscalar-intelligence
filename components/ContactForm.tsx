@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { sendContact } from "@/app/contact/actions";
 import {
@@ -22,7 +23,13 @@ import styles from "./contact.module.css";
 
 const INITIAL: ContactState = { status: "idle" };
 
+// "Send another message" starts over with a fresh form: a new key remounts it.
 export default function ContactForm() {
+  const [round, setRound] = useState(0);
+  return <Form key={round} again={() => setRound((r) => r + 1)} />;
+}
+
+function Form({ again }: { again: () => void }) {
   const [state, action, pending] = useActionState(sendContact, INITIAL);
   const params = useSearchParams();
   const asked = params.get("topic");
@@ -44,14 +51,7 @@ export default function ContactForm() {
     if (server?.status === "invalid") focusFirst(form.current, server.errors);
   }, [server]);
 
-  if (state.status === "sent") {
-    return (
-      <div className={styles.sent} role="status">
-        <h2>Thank you. Your message is with us.</h2>
-        <p>We read everything that comes in and reply within a few working days.</p>
-      </div>
-    );
-  }
+  if (state.status === "sent") return <Sent email={state.email} again={again} />;
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     const found = validateContact(readContact(new FormData(e.currentTarget)));
@@ -185,6 +185,43 @@ export default function ContactForm() {
         </p>
       </div>
     </form>
+  );
+}
+
+// The thank-you: a check that draws itself, then the words rising in one by
+// one. Focus moves to the heading so screen readers announce it.
+function Sent({ email, again }: { email?: string; again: () => void }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => heading.current?.focus(), []);
+
+  return (
+    <div className={styles.sent}>
+      <svg className={styles.check} viewBox="0 0 56 56" width="56" height="56" aria-hidden>
+        <circle cx="28" cy="28" r="27" pathLength={1} />
+        <path d="M17 29l7.5 7.5L39.5 21" pathLength={1} />
+      </svg>
+      <h2 ref={heading} tabIndex={-1} className={styles.sentStep} style={{ "--step": 0 } as React.CSSProperties}>
+        Thank you. Your message is with us.
+      </h2>
+      <p className={styles.sentStep} style={{ "--step": 1 } as React.CSSProperties}>
+        We read everything that comes in and reply within a few working days
+        {email ? (
+          <>
+            , to <strong>{email}</strong>.
+          </>
+        ) : (
+          "."
+        )}
+      </p>
+      <div className={`${styles.sentActions} ${styles.sentStep}`} style={{ "--step": 2 } as React.CSSProperties}>
+        <button type="button" className={styles.submit} onClick={again}>
+          <span>Send another message</span>
+        </button>
+        <Link className={styles.sentLink} href="/research/">
+          Read the research
+        </Link>
+      </div>
+    </div>
   );
 }
 

@@ -216,25 +216,116 @@
 
 /* ---------- Sent ---------- */
 
+/* The form gives way to this. The check draws its circle, then its tick; the
+   heading, the line under it and the ways on rise in after it, one by one. */
 .sent {
-  padding: 24px 0;
-  border-top: 1px solid var(--ink);
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: 8px 0 var(--inset);
+}
+
+.check {
+  display: block;
+  margin-bottom: 8px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check circle {
+  /* Drawn from the top, clockwise. */
+  transform: rotate(-90deg);
+  transform-origin: center;
+  transform-box: fill-box;
+  stroke: var(--line);
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.7s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.check path {
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.4s cubic-bezier(0.65, 0, 0.35, 1) 0.55s forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.sentStep {
+  opacity: 0;
+  animation: rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  animation-delay: calc(0.75s + var(--step) * 0.12s);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .sent h2 {
   margin: 0;
-  font-size: clamp(24px, 2.2vw, 32px);
-  line-height: 1.1;
+  max-width: 16em;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.05;
   font-weight: 500;
   font-stretch: 112%;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.sent h2:focus {
+  outline: none;
 }
 
 .sent p {
-  margin: 12px 0 0;
+  margin: 0;
+  max-width: 30em;
   font-size: 17px;
   line-height: 1.5;
   color: var(--ink-soft);
+}
+
+.sent strong {
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.sentActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 12px;
+}
+
+/* The site's underlined link, with its redraw on hover. */
+.sentLink {
+  composes: plain from "./site.module.css";
+  font-size: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check circle,
+  .check path,
+  .sentStep {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
 }
 
 /* ---------- Narrower screens ---------- */
