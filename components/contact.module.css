@@ -1,0 +1,279 @@
+/* Contact: two halves split at the home hero's line. The title on the
+   left, the form on the right. Fields are square
+   ruled cells like the rest of the site; no fills, no radii. */
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------- Left: title ---------- */
+
+.side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(var(--inset) * 1.5);
+  border-right: 1px solid var(--line);
+}
+
+.side h1 {
+  margin: 0;
+  padding: 0 var(--inset);
+  font-size: clamp(38px, 3.9vw, 64px);
+  line-height: 0.98;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 28px 0 0;
+  padding: 0 var(--inset);
+  max-width: calc(26em + 2 * var(--inset));
+  font-size: clamp(17px, 1.35vw, 20px);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* The other ways to reach us, ruled rows right under the lead: a label on
+   the left, the value on the right, as on the company page's roles. */
+.details {
+  margin: calc(var(--inset) * 1.5) 0 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.details div {
+  display: grid;
+  grid-template-columns: 9em minmax(0, 1fr);
+  gap: var(--inset);
+  align-items: baseline;
+  padding: 18px var(--inset);
+  border-top: 1px solid var(--line);
+}
+
+.details dt {
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.details dd {
+  margin: 0;
+  font-size: 17px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+/* ---------- Right: the form ---------- */
+
+.formSide {
+  min-width: 0;
+  padding: calc(var(--inset) * 1.5) var(--inset) var(--inset);
+}
+
+.form {
+  display: grid;
+  gap: 24px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cell {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cell label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.cell input,
+.cell textarea,
+.cell select {
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  font: inherit;
+  font-size: 16px; /* 16px keeps iOS from zooming in on focus */
+  line-height: 1.4;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cell input:hover,
+.cell textarea:hover,
+.cell select:hover {
+  border-color: #b9b6ab;
+}
+
+.cell input:focus-visible,
+.cell textarea:focus-visible,
+.cell select:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  background: #fbfbf9;
+}
+
+.cell textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.cell ::placeholder {
+  color: #9a978e;
+}
+
+.cell [aria-invalid] {
+  border-color: #c2410c;
+}
+
+.error {
+  margin: 0;
+  font-size: 14px;
+  color: #b23a0a;
+}
+
+/* A native select with the site's chevron in place of the browser's. */
+.select {
+  position: relative;
+}
+
+.select select {
+  appearance: none;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.select svg {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  color: var(--ink-soft);
+}
+
+/* The bots' field: off screen rather than display:none, which some skip. */
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+  margin-top: 8px;
+}
+
+/* The site's ink button, with its wipe (site.module.css). */
+.submit {
+  composes: button from "./site.module.css";
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.status {
+  margin: 0;
+  font-size: 15px;
+  color: #b23a0a;
+}
+
+.status:empty {
+  display: none;
+}
+
+/* ---------- Sent ---------- */
+
+.sent {
+  padding: 24px 0;
+  border-top: 1px solid var(--ink);
+}
+
+.sent h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.1;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+}
+
+.sent p {
+  margin: 12px 0 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .side {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* The column's own rule closes the list here. */
+  .details {
+    border-bottom: 0;
+  }
+
+  .formSide {
+    padding-top: var(--inset);
+  }
+}
+
+@media (max-width: 560px) {
+  .details div {
+    grid-template-columns: 6.5em minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell input,
+  .cell textarea,
+  .cell select {
+    transition: none;
+  }
+}
