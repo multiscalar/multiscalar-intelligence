@@ -34,7 +34,6 @@ export const CONTACT_SOURCES = [
   { key: "reddit", label: "Reddit" },
   { key: "referral", label: "A colleague or friend" },
   { key: "event", label: "An event or talk" },
-  { key: "research", label: "Our research" },
   { key: "press", label: "Press or a newsletter" },
   { key: "other", label: "Other" },
 ] as const;
