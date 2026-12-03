@@ -1,230 +1,278 @@
-/* Research: an index, not a grid of cards. The page opens straight onto the
-   posts, set large, one per row and grouped by year, beside a square that
-   shows the cover of the post you're on: the home page's two squares, with the
-   list where the copy was. The lit post is ink, the rest wait in gray.
+/* Research: plates. Each post sits under its drawing, in the site's Plans
+   style, on a tile captioned along the foot with the object and its scale,
+   like a sheet in a drawing set. The page's name and filters by kind head
+   it; the newest post's plate spans two columns with its words in the
+   third; the rest follow three to a row on the same columns, with space
+   rather than rules between. */
 
-   Covers scale to any number of posts: a post's lead figure when it has one,
-   otherwise a typographic cover (its title, white on ink), made from the post
-   itself. */
-
-.hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.index {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-bottom: 1px solid var(--line);
-}
-
-/* ---------- The list ---------- */
-
-/* Rows gather at the bottom of the column, where the home page's copy sits;
-   a long list simply runs down the page beside the pinned square. */
-.list {
+/* The page's name and the filters, on one line. */
+.plates {
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  border-right: 1px solid var(--line);
-}
-
-.year h2 {
-  margin: 0;
-  padding: 12px var(--inset);
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.year ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.year li {
-  border-top: 1px solid var(--line);
-}
-
-.year a {
-  display: grid;
-  grid-template-columns: 7em minmax(0, 1fr) auto;
-  column-gap: 24px;
   align-items: baseline;
-  padding: 26px var(--inset);
-}
-
-.year time,
-.kind {
-  font-size: 14px;
-  color: var(--ink-soft);
-}
-
-.title {
-  font-size: clamp(24px, 2.3vw, 36px);
-  line-height: 1.08;
-  font-weight: 500;
-  font-stretch: 112%;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  color: #a19f97;
-  transition: color 0.25s ease;
-}
-
-li[data-active] .title {
-  color: var(--ink);
-}
-
-/* Nothing in the list moves: pointing at a row only changes its colour and
-   the cover beside it. Summaries stay in the page for screen readers and show
-   on narrow screens, where there's no cover. */
-.copy {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-/* ---------- The square ---------- */
-
-.preview {
-  position: sticky;
-  top: 0;
-  align-self: start;
-  aspect-ratio: 1;
-}
-
-.cover {
-  position: absolute;
-  inset: 0;
-  animation: reveal 0.3s ease;
-}
-
-@keyframes reveal {
-  from {
-    opacity: 0;
-  }
-}
-
-/* A lead figure sits on paper, whole. */
-.figure {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  padding: var(--inset);
-  background: var(--paper);
-}
-
-/* No figure: the title, white on ink. */
-.typeCover {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
-  padding: var(--inset);
-  background: var(--ink);
-  color: var(--paper);
+  gap: 24px;
+  padding: calc(var(--inset) * 1.4) var(--inset) var(--inset);
 }
 
-.coverKind {
-  font-size: 14px;
-  color: #a19f97;
-}
-
-.coverText {
-  display: grid;
-  gap: 20px;
-}
-
-.coverCopy {
-  max-width: 28em;
-  font-size: 17px;
-  line-height: 1.45;
-  color: #a19f97;
-}
-
-.coverTitle {
-  max-width: 11em;
-  font-size: clamp(32px, 3.6vw, 60px);
+.plates h1 {
+  margin: 0;
+  font-size: clamp(36px, 3.6vw, 56px);
   line-height: 1;
   font-weight: 500;
   font-stretch: 112%;
   letter-spacing: -0.035em;
+}
+
+.filters {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+/* The ink highlight behind the chosen filter; it slides between them. */
+.filterMark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  background: var(--ink);
+}
+
+/* It slides only once placed, so it doesn't sweep in on load. */
+.filters[data-ready] .filterMark {
+  transition:
+    transform 0.35s cubic-bezier(0.65, 0, 0.35, 1),
+    width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Before the script places it, the chosen filter carries its own ink. */
+.filters:not([data-ready]) button[aria-pressed="true"] {
+  background: var(--ink);
+}
+
+.filters button {
+  all: unset;
+  position: relative; /* above the highlight */
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+.filters button:hover {
+  color: var(--ink);
+}
+
+.filters button[aria-pressed="true"] {
+  color: var(--paper);
+  transition: color 0.2s ease 0.1s;
+}
+
+.filters button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* A plate: the drawing, whole, on a tile a shade darker than the page, with
+   the object and its scale along the foot like a drawing sheet. */
+.plate {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  background: #ebebe7;
+  overflow: hidden;
+  transition: background-color 0.25s ease;
+}
+
+.plate img {
+  position: absolute;
+  inset: 14% 12% 18%;
+  width: 76%;
+  height: 68%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plateNote {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+a:hover .plate {
+  background: #e4e4df;
+}
+
+a:hover .plate img {
+  transform: scale(1.03);
+}
+
+/* The newest post: its plate over two columns, its words in the third,
+   sitting on the plate's foot. */
+.leadPlate {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--inset);
+  padding: 0 var(--inset);
+}
+
+.leadPlate .plate {
+  grid-column: 1 / 3;
+  aspect-ratio: 16 / 9;
+}
+
+.leadWords {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 14px;
+}
+
+.leadTitle {
+  font-size: clamp(28px, 2.5vw, 40px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
-/* ---------- Phones and narrow screens: just the list ---------- */
+.leadCopy {
+  font-size: clamp(16px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+/* "Read the post": underlined like the site's other plain links, and
+   redrawn on hover the same way (site.module.css .plain). */
+.leadMore {
+  align-self: flex-start;
+  margin-top: 6px;
+  font-size: 15px;
+}
+
+
+/* A title underlines only under the pointer; the whole post stays a link. */
+.leadTitle:hover,
+.cardTitle:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* The rest, three to a row on the same columns; space, not rules, between. */
+.grid {
+  list-style: none;
+  margin: 0;
+  display: grid;
+  column-gap: var(--inset);
+  row-gap: calc(var(--inset) * 1.4);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: calc(var(--inset) * 1.6) var(--inset) calc(var(--inset) * 2);
+}
+
+/* Each post moves as one in a filter's transition (globals.css). */
+.item,
+.leadPlate {
+  view-transition-class: research-post;
+}
+
+/* Filtered: the grid straight under the header. */
+.grid[data-alone] {
+  padding-top: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card .plate {
+  margin-bottom: 8px;
+}
+
+.cardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.cardMeta span {
+  color: var(--ink);
+}
+
+.cardMeta time {
+  white-space: nowrap;
+}
+
+.cardTitle {
+  font-size: clamp(20px, 1.55vw, 24px);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cardCopy {
+  max-width: 34em;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Narrower screens: one column ---------- */
 
 @media (max-width: 900px) {
-  .index {
-    grid-template-columns: minmax(0, 1fr);
+  .plates {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 
-  .preview {
+  /* The highlight's edge, not the word, lines up with the page's edge. */
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .leadPlate {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 18px;
+  }
+
+  .leadPlate .plate {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+
+  /* On a phone the whole post is the tap target; the link line would only
+     repeat it. */
+  .leadMore {
     display: none;
   }
 
-  .list {
-    border-right: 0;
-  }
-
-  .year:first-child h2 {
-    border-top: 0;
-  }
-
-  .year a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    row-gap: 8px;
-  }
-
-  .year time {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .kind {
-    grid-column: 2;
-    grid-row: 1;
-  }
-
-  .title,
-  .copy {
-    grid-column: 1 / -1;
-  }
-
-  .title {
-    color: var(--ink);
-  }
-
-  .copy {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
-    white-space: normal;
-    font-size: 16px;
-    line-height: 1.5;
-    color: var(--ink-soft);
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .title {
+  .filterMark,
+  .filters button,
+  .plate,
+  .plate img {
     transition: none;
   }
 
-  .cover {
-    animation: none;
-  }
 }

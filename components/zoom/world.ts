@@ -1,8 +1,10 @@
-// The world the zoom runs through (engine.ts): one parcel's label,
-// on a carton, on a pallet, in a 40 ft container, in a yard block, on a
+import type { Layer, Stop, World } from "./engine";
+
+// The port world the zoom runs through (engine.ts): the RFID chip in one parcel's
+// label, on a carton, on a pallet, in a 40 ft container, in a yard block, on a
 // container terminal, in a port. Everything is drawn once, in metres, at true
 // size and in true position, in the Plans style: ink lines, dashed hidden
-// lines, one orange part (the label).
+// lines, one orange part (the chip).
 //
 // The drawing is split into layers by the size of their finest detail, so the
 // camera can fade a layer out once its lines would crowd closer than a couple
@@ -38,36 +40,57 @@ const LH = 0.1;
 const lx = kx + 0.36;
 const ly = ky + 0.33;
 
-export const LABEL = { x: lx, y: ly, w: LW, h: LH };
+// The RFID inlay laminated under the label's print: a dipole antenna 70 mm by
+// 14 mm, its matching loop, and the chip, 0.5 mm square, at the loop's foot.
+const IW = 0.07;
+const IH = 0.014;
+const ix = lx + (LW - IW) / 2;
+const iy = ly + 0.037;
+const CHIP = 0.0005;
+const chx = ix + IW / 2 - CHIP / 2;
+const chy = iy + IH - 0.0032 - CHIP / 2;
+
+// The drawing's origin is the chip: SVG renders in single precision, which
+// can't place micrometres on numbers in the hundreds of metres, so the finest
+// detail gets the smallest numbers. Everything is placed in metres above and
+// moved here, at output.
+const OX = chx;
+const OY = chy;
+const X = (v: number) => n(v - OX);
+const Y = (v: number) => n(v - OY);
+
+const MARK = { d: `M0 0h${CHIP}v${CHIP}h${-CHIP}Z`, cx: CHIP / 2, cy: CHIP / 2, size: CHIP };
 
 // ---------- The stops the camera rests at ----------
 
-export type Stop = { name: string; x: number; y: number; w: number };
-
-export const STOPS: Stop[] = [
-  { name: "Shipping label", x: kx + 0.3, y: ky + 0.27, w: 0.9 },
+const STOPS_AT: Stop[] = [
+  { name: "RFID chip", x: chx + CHIP / 2, y: chy - 0.0012, w: 0.0085 },
+  { name: "Shipping label", x: lx + LW / 2, y: ly + LH / 2, w: 0.24 },
+  { name: "Carton", x: kx + 0.3, y: ky + 0.27, w: 0.9 },
   { name: "Pallet", x: px + 0.6, y: py + 0.5, w: 2.6 },
-  { name: "40 ft container", x: cx + CW / 2, y: cy + CH / 2, w: 17 },
+  { name: "Container", x: cx + CW / 2, y: cy + CH / 2, w: 17 },
   { name: "Container yard", x: cx + CW / 2, y: cy + CH / 2, w: 180 },
   { name: "Terminal", x: 700, y: 300, w: 1600 },
   { name: "Port", x: 300, y: -1500, w: 19000 },
 ];
 
-// ---------- Drawing helpers: markup strings, numbers rounded to the mm ----------
+const STOPS: Stop[] = STOPS_AT.map((s) => ({ ...s, x: s.x - OX, y: s.y - OY }));
 
-const n = (v: number) => Math.round(v * 1000) / 1000;
+// ---------- Drawing helpers: markup strings, numbers rounded to the µm ----------
+
+const n = (v: number) => Math.round(v * 1e6) / 1e6;
 type Cls = "k" | "d" | "r" | "h" | "f" | "o";
 
 const line = (x1: number, y1: number, x2: number, y2: number, c: Cls = "d") =>
-  `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${c}"/>`;
+  `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" class="${c}"/>`;
 const rect = (x: number, y: number, w: number, h: number, c: Cls = "d") =>
-  `<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" class="${c}"/>`;
+  `<rect x="${X(x)}" y="${Y(y)}" width="${n(w)}" height="${n(h)}" class="${c}"/>`;
 const poly = (pts: [number, number][], c: Cls = "d", closed = false) =>
-  `<${closed ? "polygon" : "polyline"} points="${pts.map(([x, y]) => `${n(x)},${n(y)}`).join(" ")}" class="${c}"/>`;
+  `<${closed ? "polygon" : "polyline"} points="${pts.map(([x, y]) => `${X(x)},${Y(y)}`).join(" ")}" class="${c}"/>`;
 const arc = (x1: number, y1: number, r: number, x2: number, y2: number, sweep: 0 | 1) =>
-  `<path d="M${n(x1)} ${n(y1)}A${n(r)} ${n(r)} 0 0 ${sweep} ${n(x2)} ${n(y2)}" class="h"/>`;
+  `<path d="M${X(x1)} ${Y(y1)}A${n(r)} ${n(r)} 0 0 ${sweep} ${X(x2)} ${Y(y2)}" class="h"/>`;
 const circle = (x: number, y: number, r: number, c: Cls = "d") =>
-  `<circle cx="${n(x)}" cy="${n(y)}" r="${n(r)}" class="${c}"/>`;
+  `<circle cx="${X(x)}" cy="${Y(y)}" r="${n(r)}" class="${c}"/>`;
 
 // Text at a stop: set at 11px on a 720px-wide view of that stop, so it reads at
 // one size whatever the scale.
@@ -80,7 +103,7 @@ function text(
 ) {
   const k = STOPS[stop].w / 720;
   const rot = opts.rotate ? " rotate(-90)" : "";
-  return `<text data-stop="${stop}" transform="translate(${n(x)} ${n(y)}) scale(${k})${rot}" text-anchor="${opts.anchor ?? "middle"}">${s}</text>`;
+  return `<text data-stop="${stop}" transform="translate(${X(x)} ${Y(y)}) scale(${k})${rot}" text-anchor="${opts.anchor ?? "middle"}">${s}</text>`;
 }
 
 // Dimensions belong to their stop, like text: shown only near it.
@@ -120,7 +143,6 @@ function seeded(seed: number) {
 
 // ---------- The layers, finest first ----------
 
-export type Layer = { detail: number; svg: string };
 
 // The carton top and the label's face: tape, seam, address lines, barcode.
 function carton(): string {
@@ -135,28 +157,96 @@ function carton(): string {
   return s;
 }
 
-function labelFace(): string {
+// The label's print: sender and recipient, the 2D code, the barcode.
+function labelPrint(): string {
   const rnd = seeded(7);
   let s = "";
   const x = lx;
   const y = ly;
   // Sender and recipient, as bars.
-  [0.052, 0.04, 0.046].forEach((w, i) => (s += rect(x + 0.008, y + 0.009 + i * 0.0075, w, 0.0032)));
-  [0.034, 0.028].forEach((w, i) => (s += rect(x + 0.07, y + 0.009 + i * 0.0075, w, 0.0032)));
+  [0.052, 0.04, 0.046].forEach((w, i) => (s += rect(x + 0.008, y + 0.008 + i * 0.0068, w, 0.003)));
+  [0.034, 0.028].forEach((w, i) => (s += rect(x + 0.07, y + 0.008 + i * 0.0068, w, 0.003)));
   // A 2D code in the corner.
-  s += rect(x + 0.118, y + 0.008, 0.024, 0.024, "d");
+  s += rect(x + 0.118, y + 0.006, 0.024, 0.024, "d");
   for (let i = 0; i < 6; i++)
     for (let j = 0; j < 6; j++)
-      if (rnd() > 0.52) s += rect(x + 0.12 + i * 0.0033, y + 0.01 + j * 0.0033, 0.0033, 0.0033, "f");
-  s += line(x + 0.006, y + 0.04, x + LW - 0.006, y + 0.04, "d");
+      if (rnd() > 0.52) s += rect(x + 0.12 + i * 0.0033, y + 0.008 + j * 0.0033, 0.0033, 0.0033, "f");
+  s += line(x + 0.006, y + 0.033, x + LW - 0.006, y + 0.033, "d");
   // The barcode: ink bars, in proportion.
   let bxp = x + 0.014;
   while (bxp < x + LW - 0.016) {
     const w = 0.0006 + Math.floor(rnd() * 3) * 0.0007;
-    s += rect(bxp, y + 0.05, w, 0.03, "f");
+    s += rect(bxp, y + 0.058, w, 0.026, "f");
     bxp += w + 0.0006 + Math.floor(rnd() * 3) * 0.0006;
   }
-  s += rect(x + 0.045, y + 0.086, 0.06, 0.0032);
+  s += rect(x + 0.045, y + 0.089, 0.06, 0.003);
+  return s;
+}
+
+// The inlay under the print: its film, and the antenna's meander arms either
+// side of the matching loop.
+function labelInlay(): string {
+  let s = "";
+  s += rect(ix, iy, IW, IH, "h");
+  const mid = iy + IH / 2;
+  const loopW = 0.006;
+  const loopH = 0.0056;
+  const lx0 = ix + IW / 2 - loopW / 2;
+  const ly0 = mid - loopH / 2 + 0.0012;
+  s += rect(lx0, ly0, loopW, loopH, "d");
+  const top = iy + 0.002;
+  const bottom = iy + IH - 0.002;
+  for (const side of [-1, 1]) {
+    // A square wave out from the loop's top corners, then a straight arm to
+    // an end pad.
+    let xx = ix + IW / 2 + (side * loopW) / 2;
+    let yy = ly0;
+    const pts: [number, number][] = [[xx, yy]];
+    for (let k = 0; k < 6; k++) {
+      yy = k % 2 ? bottom : top;
+      pts.push([xx, yy]);
+      xx += side * 0.0034;
+      pts.push([xx, yy]);
+    }
+    const end = side < 0 ? ix + 0.009 : ix + IW - 0.009;
+    pts.push([end, yy]);
+    s += poly(pts, "d");
+    s += rect(side < 0 ? ix + 0.003 : ix + IW - 0.009, top, 0.006, bottom - top, "d");
+  }
+  return s;
+}
+
+// The chip: its die, the four bond pads, the logic as a grid of cells, and
+// the two bumps that join it to the loop.
+function chip(): string {
+  let s = "";
+  const x = chx;
+  const y = chy;
+  const c = CHIP;
+  s += rect(x, y, c, c, "k");
+  const p = c * 0.16;
+  for (const [ox, oy] of [
+    [0.06, 0.06],
+    [0.78, 0.06],
+    [0.06, 0.78],
+    [0.78, 0.78],
+  ])
+    s += rect(x + ox * c, y + oy * c, p, p, "d");
+  // Logic: rows of cells between the pads.
+  const g = c * 0.05;
+  for (let r = 0; r < 8; r++) {
+    const yy = y + c * 0.3 + r * g;
+    s += line(x + c * 0.26, yy, x + c * 0.74, yy, "r");
+  }
+  for (let k = 0; k < 6; k++) {
+    const xx = x + c * 0.26 + k * c * 0.096;
+    s += line(xx, y + c * 0.3, xx, y + c * 0.65, "r");
+  }
+  // Bumps out to the loop's two ends.
+  const loopY = iy + IH / 2 + 0.0012 + 0.0028;
+  s += line(x + c * 0.14, y + c * 0.86, x - 0.0004, loopY, "d");
+  s += line(x + c * 0.86, y + c * 0.86, x + c + 0.0004, loopY, "d");
+  s += dim(0, x, y - 0.00025, x + c, "0.5 mm");
   return s;
 }
 
@@ -179,8 +269,10 @@ function pallets(): string {
       if (i === 6 && j === 1)
         for (let b = 0; b < 7; b++) s += line(x, y + 0.07 + b * 0.143, x + 1.2, y + 0.07 + b * 0.143, "h");
     }
-  s += dim(1, px, py - 0.07, px + 1.2, "1 200");
-  s += vdim(1, px + 1.27, py, py + 1.0, "1 000");
+  // The label, as an outline on its carton.
+  s += rect(lx, ly, LW, LH, "k");
+  s += dim(3, px, py - 0.07, px + 1.2, "1 200");
+  s += vdim(3, px + 1.27, py, py + 1.0, "1 000");
   return s;
 }
 
@@ -216,7 +308,7 @@ function container(): string {
       s += line(x + 0.6, y, x + 0.6, y + 1.0, "r");
       s += line(x, y + 0.5, x + 1.2, y + 0.5, "r");
     }
-  s += dim(2, cx, cy - 0.55, cx + CW, "12 192");
+  s += dim(4, cx, cy - 0.55, cx + CW, "12 192");
   return s;
 }
 
@@ -239,7 +331,7 @@ function yard(): string {
     s += line(g, y0, g + 8, y0, "d") + line(g, y1, g + 8, y1, "d");
     s += rect(g + 1.5, by(r) + ((r * 3) % 5) * ROWP, 5, 3.2, "d");
   }
-  s += text(3, bx(HOME.c) - 4, by(HOME.r) + BW / 2 + 1.2, "B4", {
+  s += text(5, bx(HOME.c) - 4, by(HOME.r) + BW / 2 + 1.2, "B4", {
     anchor: "end",
   });
   return s;
@@ -306,7 +398,7 @@ function terminal(): string {
   s += line(0, 626, 1400, 626, "h");
   for (let x = 600; x <= 760; x += 10) s += line(x, 650, x, 690, "d");
   s += rect(596, 648, 168, 44, "d");
-  s += dim(4, 0, -95, 1400, "1 400 m");
+  s += dim(6, 0, -95, 1400, "1 400 m");
   return s;
 }
 
@@ -424,7 +516,7 @@ function port(): string {
   // The dredged channel out to sea, buoyed, and the turning basin.
   s += line(950, -1700, 950, -9800, "h") + line(1550, -1700, 1550, -9800, "h");
   for (let y = -2300; y > -9800; y -= 1300) s += circle(900, y, 40) + circle(1600, y, 40, "f");
-  s += `<circle cx="1200" cy="-700" r="520" class="h"/>`;
+  s += circle(1200, -700, 520, "h");
   // Depth contours.
   for (const [y0, a, p, xEnd] of [
     [-2700, 220, 1900, 8600],
@@ -476,9 +568,14 @@ function port(): string {
 
 // Each layer fades out once its finest detail (metres) would fall below a few
 // pixels; zooming in, coarser layers stay, as the world around.
-export function buildLayers(): Layer[] {
+function buildLayers(): Layer[] {
   return [
-    { detail: 0.004, svg: carton() + labelFace() },
+    { detail: 0.00008, svg: chip() },
+    { detail: 0.002, svg: labelInlay() + dim(1, lx, ly - 0.006, lx + LW, "150") },
+    // The print only once the label reads as a label: close up, its bars and
+    // code would fill the view.
+    { detail: 0.002, near: 0.005, svg: labelPrint() },
+    { detail: 0.004, svg: carton() },
     { detail: 0.05, svg: pallets() },
     { detail: 0.28, svg: container() },
     { detail: 2.8, svg: yard() },
@@ -486,3 +583,14 @@ export function buildLayers(): Layer[] {
     { detail: 150, svg: port() },
   ];
 }
+
+export const PORT: World = {
+  stops: STOPS,
+  layers: buildLayers,
+  mark: MARK,
+  hold: [1300, 900, 750, 750, 900, 900, 900, 2200],
+  move: 1400,
+  still: 4,
+  label:
+    "A zoom out from the RFID chip in a parcel's shipping label, through the label, the carton, its pallet, the container, the container yard and the terminal, to the whole port, all drawn to scale.",
+};

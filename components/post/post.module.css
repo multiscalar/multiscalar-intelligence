@@ -25,8 +25,42 @@
   padding-block: calc(var(--inset) * 1.5) var(--inset);
 }
 
+/* Back to all research, above the post: quiet, its arrow (the tag's, turned)
+   stepping back on hover. */
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 15px;
+  color: var(--ink-soft);
+  transition: color 0.15s ease;
+}
+
+.back svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.back:hover,
+.back:focus-visible {
+  color: var(--ink);
+}
+
+.back:hover svg,
+.back:focus-visible svg {
+  transform: translateX(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back svg {
+    transition: none;
+  }
+}
+
 .meta {
-  margin: 0 0 20px;
+  margin: 28px 0 0;
   display: flex;
   gap: 16px;
   font-size: 15px;

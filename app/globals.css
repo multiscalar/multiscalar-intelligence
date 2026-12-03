@@ -39,3 +39,22 @@ button {
 html[data-font="archivo"] {
   --font-sans: var(--font-archivo), "Archivo", system-ui, sans-serif;
 }
+
+/* The research filters' transition (ResearchIndex.tsx): short, the posts
+   gliding and fading as one; the rest of the page swaps at once, the
+   filter's own highlight sliding as usual. */
+::view-transition-group(.research-post),
+::view-transition-group(site-footer) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+::view-transition-old(.research-post),
+::view-transition-new(.research-post) {
+  animation-duration: 0.24s;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}

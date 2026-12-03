@@ -4,20 +4,44 @@
    the rest. Opening it, the panel wipes down. Gray squares hold the place of
    cover images. */
 
-.trigger {
-  all: unset;
-  cursor: pointer;
-  font: inherit;
+/* "Research" is a link to the research page; the chevron after it opens the
+   panel (hover on either opens it too). */
+.entry {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
 }
 
-.trigger:hover,
-.trigger[aria-expanded="true"] {
+.link[data-open] {
   color: var(--ink-soft);
+}
+
+.trigger {
+  all: unset;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+
+.trigger svg {
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.trigger[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.trigger:hover {
+  color: var(--ink);
 }
 
 .trigger:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 1px;
 }
 
 .panel {
@@ -190,13 +214,14 @@
 }
 
 @media (max-width: 560px) {
-  .trigger,
+  .entry,
   .panel {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .trigger svg,
   .panel,
   .panel[data-open] {
     transition: none;
