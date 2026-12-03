@@ -1,28 +1,28 @@
-/* The cookie notice (CookieConsent.tsx): a ruled panel in the window's
-   bottom-right corner, over the hero's drawing rather than its words. Ink
-   rules, square like the rest of the site; its last row is two equal cells,
-   reject and accept, that fill with ink on hover. */
+/* The cookie notice (CookieConsent.tsx): a small ink card in the window's
+   bottom-right corner, over the hero's drawing rather than its words; ink
+   like the announcement bar and the footer, so it reads as the site's own.
+   Square, no border, no shadow. */
 
 .panel {
   --paper: var(--bg, #f6f6f4);
   --ink: var(--ink-pick, #141413);
-  --ink-soft: #57554f;
-  --line: #dad8cf;
+  --soft: #a9a7a0;
+  --rule: #353532;
   --accent: #ff5b1a;
-  --inset: clamp(16px, 2vw, 32px);
+  --inset: clamp(16px, 2vw, 28px);
 
   position: fixed;
   right: var(--inset);
   bottom: var(--inset);
   z-index: 25; /* over the header (20), under the open mobile menu (30) */
-  width: min(380px, calc(100vw - 2 * var(--inset)));
+  width: min(360px, calc(100vw - 2 * var(--inset)));
   max-height: calc(100dvh - 2 * var(--inset));
   overflow-y: auto;
-  background: var(--paper);
-  color: var(--ink);
-  border: 1px solid var(--ink);
+  padding: 18px 18px 14px 20px;
+  background: var(--ink);
+  color: var(--paper);
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.5;
   animation: arrive 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
@@ -43,49 +43,65 @@
   outline-offset: 2px;
 }
 
-.body {
-  padding: 20px 22px 18px;
-}
-
-.body h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.body p {
+.ask {
   margin: 0;
-  color: var(--ink-soft);
+  padding-right: 8px;
 }
 
-.links {
-  display: flex;
-  gap: 18px;
-  margin-top: 12px !important;
-  font-size: 14px;
-}
-
-.links a,
-.links button {
-  all: unset;
-  cursor: pointer;
-  color: var(--ink);
+.ask a {
+  color: var(--soft);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
+  white-space: nowrap;
   transition: color 0.15s ease;
 }
 
-.links a:hover,
-.links button:hover {
-  color: var(--ink-soft);
+.ask a:hover {
+  color: var(--paper);
 }
 
-/* The switches: one row a kind, on hairlines. */
+/* A quiet link on the left, then the two answers, alike. */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.quiet {
+  all: unset;
+  margin-right: auto;
+  cursor: pointer;
+  color: var(--soft);
+  transition: color 0.15s ease;
+}
+
+.quiet:hover {
+  color: var(--paper);
+}
+
+.answer {
+  all: unset;
+  padding: 6px 14px;
+  border: 1px solid #55534e;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.answer:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
+}
+
+/* Settings: a switch per kind, on the footer's rules. */
 .kinds {
   list-style: none;
-  margin: 4px 0 0;
+  margin: -6px 0 0;
   padding: 0;
 }
 
@@ -94,32 +110,32 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 14px;
-  color: var(--ink-soft);
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--rule);
+  color: var(--soft);
 }
 
 .kinds strong {
   display: block;
   font-weight: 500;
-  font-size: 15px;
-  color: var(--ink);
+  color: var(--paper);
 }
 
-/* A square switch: an ink-ruled slot with a square that crosses it; on, the
-   slot fills with ink and the square turns paper. */
+/* A square switch: a ruled slot with a square that crosses it; on, the slot
+   fills with paper and the square turns ink. */
 .switch {
   appearance: none;
   position: relative;
   flex: none;
-  width: 36px;
-  height: 20px;
-  margin: 2px 0 0;
-  border: 1px solid var(--ink);
-  background: var(--paper);
+  width: 32px;
+  height: 18px;
+  margin: 3px 0 0;
+  border: 1px solid #55534e;
+  background: transparent;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
 }
 
 .switch::before {
@@ -127,57 +143,27 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 12px;
-  height: 12px;
-  background: var(--ink);
+  width: 10px;
+  height: 10px;
+  background: var(--soft);
   transition:
     transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
     background-color 0.18s ease;
 }
 
 .switch:checked {
-  background: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
 }
 
 .switch:checked::before {
-  background: var(--paper);
-  transform: translateX(16px);
+  background: var(--ink);
+  transform: translateX(14px);
 }
 
 .switch:disabled {
-  opacity: 0.4;
+  opacity: 0.45;
   cursor: default;
-}
-
-/* The answer: two equal cells on the panel's last rule. */
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--ink);
-}
-
-.actions button {
-  all: unset;
-  padding: 13px 16px;
-  text-align: center;
-  cursor: pointer;
-  font-size: 15px;
-  transition:
-    background-color 0.15s ease,
-    color 0.15s ease;
-}
-
-.actions button + button {
-  border-left: 1px solid var(--ink);
-}
-
-.actions button:hover {
-  background: var(--ink);
-  color: #fff;
-}
-
-.actions button:focus-visible {
-  outline-offset: -3px;
 }
 
 @media (max-width: 600px) {
