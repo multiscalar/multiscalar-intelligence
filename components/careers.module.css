@@ -48,6 +48,17 @@
 
 /* ---------- A role's page ---------- */
 
+/* Smaller than a post's title: role names are long. The specialism after
+   the comma takes its own line. */
+h1.roleHeading {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.08;
+}
+
+.titleTail {
+  display: block;
+}
+
 .facts {
   margin: 28px 0 0;
   display: flex;

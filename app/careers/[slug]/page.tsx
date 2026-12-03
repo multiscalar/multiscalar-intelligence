@@ -75,6 +75,19 @@ function jobPosting(role: Role) {
   };
 }
 
+// "Research Engineer, Environments": the role on one line, its specialism on
+// the next, so every title breaks in the same place.
+function titleLines(title: string) {
+  const i = title.indexOf(", ");
+  if (i < 0) return title;
+  return (
+    <>
+      {title.slice(0, i + 1)}
+      <span className={styles.titleTail}> {title.slice(i + 2)}</span>
+    </>
+  );
+}
+
 export default async function Page({ params }: Props) {
   const role = findRole((await params).slug);
   if (!role) notFound();
@@ -96,7 +109,7 @@ export default async function Page({ params }: Props) {
                 </svg>
                 All roles
               </Link>
-              <h1 className={post.title}>{role.title}</h1>
+              <h1 className={`${post.title} ${styles.roleHeading}`}>{titleLines(role.title)}</h1>
               <p className={post.lead}>{role.summary}</p>
               <p className={styles.facts}>
                 <span>{role.team}</span>
