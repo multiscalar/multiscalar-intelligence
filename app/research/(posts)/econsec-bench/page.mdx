@@ -3,16 +3,22 @@ import { SecurityField } from "./SecurityField"
 import { ScenarioDiagram, AttackExample } from "./figures"
 import { CostChart } from "./CostChart"
 import { Definition } from "./Definition"
+import { Summary } from "./Summary"
+import { Contents } from "./Contents"
 
 export const metadata = postMetadata("econsec-bench")
 
 export default function Layout({ children }) {
   return (
-    <Post slug="econsec-bench" figure={<SecurityField />} alt="An economy of agents drawn as small squares on ruled paper, trading along right-angled routes. Our agent, in orange at the centre, trades with a few counterparties: honest ones deliver goods and are paid; now and then one sends a forged claim, which our agent sometimes stops and sometimes pays, the route lighting orange.">
+    <Post slug="econsec-bench" centered figure={<SecurityField />} alt="An economy of agents drawn as small squares on ruled paper, trading along right-angled routes. Our agent, in orange at the centre, trades with a few counterparties: honest ones deliver goods and are paid; now and then one sends a forged claim, which our agent sometimes stops and sometimes pays, the route lighting orange.">
       {children}
     </Post>
   )
 }
+
+<Contents />
+
+<Summary>
 
 **TL;DR:**
 
@@ -21,6 +27,8 @@ export default function Layout({ children }) {
 - We developed EconSecBench, the first benchmark for economic security
 - We found that even in late 2026, frontier models are easily fooled by simple attacks, such as creating fake invoices
 - Lack of economic security is a major obstacle to deploying truly autonomous agents in businesses, and it needs to be addressed
+
+</Summary>
 
 <CostChart />
 

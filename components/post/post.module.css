@@ -86,6 +86,23 @@
   text-wrap: pretty;
 }
 
+/* A centred title block, as on a front page. */
+.centered {
+  text-align: center;
+}
+
+.centered .back {
+  justify-self: center;
+}
+
+.centered .lead {
+  text-wrap: balance;
+}
+
+.centered .meta {
+  justify-content: center;
+}
+
 /* ---------- Drawings ---------- */
 
 /* The drawing is cropped to itself, so it sets its own size: about the

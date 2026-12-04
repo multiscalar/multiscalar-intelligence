@@ -1,0 +1,33 @@
+.summary {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 0 24px;
+  margin: 0 0 2.4em !important;
+  padding: 22px 0 20px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 16.5px;
+  line-height: 1.55;
+}
+
+.summary > p {
+  margin: 0;
+}
+
+.summary > ul {
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.summary > ul > li + li {
+  margin-top: 6px;
+}
+
+@media (max-width: 640px) {
+  .summary {
+    grid-template-columns: 1fr;
+  }
+  .summary > ul {
+    margin-top: 10px;
+  }
+}
