@@ -1,8 +1,10 @@
 import Image from "next/image";
+import Link from "next/link";
 import RoleList from "@/components/RoleList";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { CAREERS_EMAIL, LOGOS } from "@/lib/site";
+import { contactHref } from "@/lib/contact";
+import { LOGOS } from "@/lib/site";
 import site from "./site.module.css";
 import styles from "./company.module.css";
 
@@ -57,10 +59,10 @@ export default function Company() {
             <div className={styles.head}>
               <h2 id="roles">Open roles</h2>
               <p>
-                If the role you want isn&rsquo;t listed, write to us at{" "}
-                <a className={site.plain} href={`mailto:${CAREERS_EMAIL}`}>
-                  {CAREERS_EMAIL}
-                </a>
+                If the role you want isn&rsquo;t listed,{" "}
+                <Link className={site.plain} href={contactHref("careers")}>
+                  write to us
+                </Link>
                 .
               </p>
             </div>
