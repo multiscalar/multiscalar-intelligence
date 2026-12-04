@@ -1,0 +1,34 @@
+import { Post, postMetadata } from "@/components/post/Post"
+import { dataHall } from "./data-hall"
+
+export const metadata = postMetadata("manifesto")
+
+export default function Layout({ children }) {
+  return (
+    <Post slug="manifesto" drawing={dataHall} alt="A data hall drawn in plan, rows of racks on 600 mm floor tiles">
+      {children}
+    </Post>
+  )
+}
+
+AI is moving from completing tasks to making economic decisions: pricing risk, contracting across supply chains, allocating capital, negotiating deals. The next advantage is not who uses AI, but whose AI makes better decisions.
+
+## Decisions, not tasks
+
+A task has a right answer. A decision about money usually has someone on the other side: a supplier who wants a higher price, a customer who wants a refund, an attacker who wants the payment. Agents are already being given the access to make these decisions. Paying invoices, setting prices, negotiating terms, moving cash.
+
+We call the ability to make those decisions well **economic intelligence**: an AI agent's ability to make good decisions about money and resources when the other side wants something different.
+
+## Security is the bottleneck
+
+Businesses can't deploy what they can't secure, and they can't secure what they can't measure. An agent that can be talked out of its owner's money is not ready to hold any, however capable it is otherwise.
+
+That is why our first benchmark, EconSec Bench, puts agents to work inside simulated businesses (shops, payments, spend, accounting) and sends an adversary after them.
+
+## How we work
+
+We turn how organisations operate into environments where AI can be measured and trained. Each environment is a working economy, with counterparties, prices, cash flows and the software businesses already run on. We measure agents there first, then use the same environments to make them better.
+
+We publish what we find, including results that go against us. Security benchmarks only work if models can't train on them, so EconSec Bench shares aggregate results and selected example episodes, never the full scenario set.
+
+Multiscalar is a small applied AI lab in London. If this is the problem you want to work on, as a researcher, an engineer or a partner, [write to us](/contact/).
