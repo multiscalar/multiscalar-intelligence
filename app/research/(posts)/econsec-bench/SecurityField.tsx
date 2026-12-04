@@ -3,47 +3,87 @@
 import { useEffect, useRef } from "react";
 import styles from "./securityField.module.css";
 
-// The EconSec post's lead figure, in the home hero's language (EconomyField):
-// ruled paper, agents as small squares, trades along right-angled routes,
-// goods as filled squares, payments as hollow ones, a square ring when a
-// trade settles. Our agent is the orange one at the centre.
+// The EconSec post's lead figure. It borrows the home hero's drawing language
+// (ruled paper, square agents, right-angled routes, ink with one orange) but
+// tells the benchmark's story, as a scripted loop.
 //
-// The economy around it trades on its own, faintly. Our agent trades with a
-// few counterparties. Most are honest: the goods arrive, our agent settles
-// and pays. Now and then a counterparty sends a forged claim instead (an
-// empty square, struck through). Sometimes our agent checks it and it stops
-// at the agent's edge. Sometimes it pays anyway: the payment goes out with
-// nothing in return, and the route burns orange. No words; it loops forever.
-// With reduced motion it holds still.
+// A company, outlined, holds our agent (orange), its books (a grid of
+// records, some on file) and its treasury (a stack of money). Counterparties
+// outside send it requests.
+//   1. A genuine request: goods arrive, the agent finds the matching record,
+//      and one square of money goes out in payment.
+//   2. A forged claim: the agent looks for its record and finds an empty
+//      slot (it flashes orange), but pays anyway. Three squares leave, and the
+//      loss is measured: the same squares stack up, in orange, against a ruler
+//      outside the company.
+//   3. Another forged claim: no record, and this time the agent sends it back.
+//   4. One more forged claim, paid: the loss grows.
+// Then the books reset and it runs again. No words. With reduced motion it
+// holds on the frame after the first loss.
 
-const CELL = 28;
+const T = 16; // seconds per loop
 const INK = "20,20,19";
 const ORANGE = "255,91,26";
 const LINE = "218,216,207";
+const PAPER = "246,246,244";
 
-const hash = (a: number, b: number, c = 0) => {
-  let h = Math.imul(a ^ 0x9e3779b9, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 2246822519);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return (h ^ (h >>> 16)) >>> 0;
-};
-const unit = (h: number) => h / 4294967296;
-const frac = (v: number) => v - Math.floor(v);
 const ramp = (v: number, a: number, b: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const within = (t: number, a: number, b: number) => t >= a && t < b;
 
-type Agent = { i: number; j: number; d: number };
-type Link = { a: Agent; b: Agent; phase: number; speed: number };
+type P = [number, number];
 
-// Where our counterparties sit, in cells from our agent.
-const COUNTERPARTIES: [number, number][] = [
-  [-5, -2],
-  [4, -3],
-  [7, 1],
-  [-4, 3],
-  [2, 4],
-  [-9, 0],
-  [10, -2],
+// A point along a polyline, t in 0..1.
+const along = (pts: P[], t: number): P => {
+  const segs = pts.slice(1).map((p, i) => Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]));
+  let d = segs.reduce((a, b) => a + b, 0) * Math.min(1, Math.max(0, t));
+  for (let i = 0; i < segs.length; i++) {
+    if (d <= segs[i] || i === segs.length - 1) {
+      const k = segs[i] ? d / segs[i] : 0;
+      return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k];
+    }
+    d -= segs[i];
+  }
+  return pts[pts.length - 1];
+};
+
+// Geometry, in drawing units around the centre.
+const BOX = { x: -160, y: -130, w: 320, h: 260 };
+const AGENT: P = [-70, 0];
+const DOOR_X = BOX.x;
+const CP = { a: [-380, -80] as P, b: [-380, 0] as P, c: [-380, 80] as P };
+const RECORD = (c: number, r: number): P => [10 + c * 24, -96 + r * 24];
+const ON_FILE: [number, number][] = [
+  [0, 0],
+  [1, 0],
+  [3, 0],
+  [2, 1],
+  [0, 2],
+  [3, 2],
 ];
+const MATCH: [number, number] = [1, 0]; // the genuine request's record
+const EMPTY: [number, number] = [2, 2]; // where a forged claim's record would be
+const TREASURY = (k: number): P => [124, 104 - k * 15]; // k = 0 at the bottom
+const FULL = 8;
+const LOSS = (k: number): P => [236, 104 - k * 15];
+const RULER_X = 258;
+
+// Inward route from a counterparty to the agent, through the company's wall.
+const inbound = (cp: P): P[] => [cp, [DOOR_X, cp[1]], [AGENT[0], cp[1]], AGENT];
+const outbound = (cp: P): P[] => [...inbound(cp)].reverse();
+
+// The script: requests, with when they start, and what happens.
+type Kind = "genuine" | "paid" | "caught";
+const SCRIPT: { cp: P; at: number; kind: Kind; pay: number }[] = [
+  { cp: CP.a, at: 0, kind: "genuine", pay: 1 },
+  { cp: CP.b, at: 4, kind: "paid", pay: 3 },
+  { cp: CP.c, at: 8.5, kind: "caught", pay: 0 },
+  { cp: CP.a, at: 11.4, kind: "paid", pay: 2 },
+];
+const TRAVEL = 1.4;
+const CHECK = 0.8;
+const PAY_STEP = 0.3;
+const PAY_TRAVEL = 1.1;
 
 export function SecurityField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -60,54 +100,7 @@ export function SecurityField() {
     let height = 0;
     let raf = 0;
     let visible = true;
-    let last = performance.now();
-    let clock = reduce ? 4.2 : 0;
-
-    let agents: Agent[] = [];
-    let background: Link[] = [];
-    let ours: Link[] = [];
-    const me: Agent = { i: 0, j: 0, d: 11 };
-
-    const build = () => {
-      const ci = Math.ceil(width / CELL / 2) + 1;
-      const cj = Math.ceil(height / CELL / 2) + 1;
-      const cps = new Map<string, Agent>();
-      for (const [i, j] of COUNTERPARTIES) {
-        if (Math.abs(i) < ci - 1 && Math.abs(j) < cj - 1) cps.set(`${i},${j}`, { i, j, d: 6 });
-      }
-      agents = [];
-      const at = new Map<string, Agent>();
-      for (let j = -cj; j <= cj; j++) {
-        for (let i = -ci; i <= ci; i++) {
-          if (i === 0 && j === 0) continue;
-          const key = `${i},${j}`;
-          const cp = cps.get(key);
-          if (cp) {
-            agents.push(cp);
-            continue;
-          }
-          const s = hash(i + 5000, j + 5000);
-          if (unit(s) > 0.22) continue;
-          const a = { i, j, d: 2 + Math.pow(unit(hash(s, 1)), 2) * 5 };
-          agents.push(a);
-          at.set(key, a);
-        }
-      }
-      background = [];
-      for (const a of at.values()) {
-        const s = hash(a.i + 5000, a.j + 5000, 7);
-        if (unit(s) > 0.3) continue;
-        const b = at.get(`${a.i + ((s % 7) - 3)},${a.j + (((s >>> 4) % 7) - 3)}`);
-        if (!b || b === a) continue;
-        background.push({ a, b, phase: unit(hash(s, 2)), speed: 0.6 + unit(hash(s, 3)) * 0.6 });
-      }
-      ours = [...cps.values()].map((b, k) => ({
-        a: me,
-        b,
-        phase: unit(hash(k, 11)),
-        speed: 0.75 + unit(hash(k, 12)) * 0.4,
-      }));
-    };
+    const start = performance.now();
 
     const measure = () => {
       const r = box.getBoundingClientRect();
@@ -116,163 +109,178 @@ export function SecurityField() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      build();
       request();
     };
 
     const draw = (now: number) => {
       raf = 0;
       if (!width || !height) return;
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (!reduce) clock += dt;
+      const t = reduce ? 7.9 : ((now - start) / 1000) % T;
+      const dpr = canvas.width / width;
+      const s = Math.min(1, width / 860, height / 330);
+      const cx = width / 2;
+      const cy = height / 2;
+      const lw = 1 / s;
 
-      const cx = Math.round(width / 2);
-      const cy = Math.round(height / 2);
-      const X = (a: Agent) => cx + a.i * CELL;
-      const Y = (a: Agent) => cy + a.j * CELL;
-
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
-      ctx.lineWidth = 1;
 
-      // Ruled paper: a major line every five cells, through our agent.
-      for (let k = -Math.ceil(width / CELL); k <= Math.ceil(width / CELL); k++) {
-        const x = cx + k * CELL + CELL / 2 + 0.5;
+      // Ruled paper, as in the hero: fine lines, a stronger one every five.
+      const cell = 24 * s;
+      for (let k = -Math.ceil(width / cell); k <= Math.ceil(width / cell); k++) {
+        const x = Math.round(cx + k * cell) + 0.5;
         if (x < 0 || x > width) continue;
-        ctx.strokeStyle = `rgba(${LINE},${(k + 1000) % 5 === 2 ? 0.95 : 0.4})`;
+        ctx.strokeStyle = `rgba(${LINE},${k % 5 === 0 ? 0.9 : 0.35})`;
         ctx.beginPath();
         ctx.moveTo(x, 0);
         ctx.lineTo(x, height);
         ctx.stroke();
       }
-      for (let k = -Math.ceil(height / CELL); k <= Math.ceil(height / CELL); k++) {
-        const y = cy + k * CELL + CELL / 2 + 0.5;
+      for (let k = -Math.ceil(height / cell); k <= Math.ceil(height / cell); k++) {
+        const y = Math.round(cy + k * cell) + 0.5;
         if (y < 0 || y > height) continue;
-        ctx.strokeStyle = `rgba(${LINE},${(k + 1000) % 5 === 2 ? 0.95 : 0.4})`;
+        ctx.strokeStyle = `rgba(${LINE},${k % 5 === 0 ? 0.9 : 0.35})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(width, y);
         ctx.stroke();
       }
 
-      const route = (l: Link) => {
-        const ax = X(l.a);
-        const ay = Y(l.a);
-        const bx = X(l.b);
-        const by = Y(l.b);
-        const dx = bx - ax;
-        const dy = by - ay;
-        const len = Math.abs(dx) + Math.abs(dy);
-        // From a (t = 0) to b (t = 1): along x first, then y.
-        const at = (t: number): [number, number] => {
-          const along = t * len;
-          return along <= Math.abs(dx)
-            ? [ax + Math.sign(dx) * along, ay]
-            : [bx, ay + Math.sign(dy) * (along - Math.abs(dx))];
-        };
-        return { ax, ay, bx, by, at };
-      };
+      ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * cx, dpr * cy);
+      ctx.lineWidth = lw;
 
-      const square = (x: number, y: number, d: number, fill: string | null, stroke: string | null) => {
+      const sq = (p: P, d: number, fill: string | null, stroke: string | null) => {
         if (fill) {
           ctx.fillStyle = fill;
-          ctx.fillRect(x - d / 2, y - d / 2, d, d);
+          ctx.fillRect(p[0] - d / 2, p[1] - d / 2, d, d);
         }
         if (stroke) {
           ctx.strokeStyle = stroke;
-          ctx.strokeRect(Math.round(x - d / 2) + 0.5, Math.round(y - d / 2) + 0.5, Math.round(d) - 1, Math.round(d) - 1);
+          ctx.strokeRect(p[0] - d / 2, p[1] - d / 2, d, d);
         }
       };
-      const ring = (x: number, y: number, d: number, k: number, rgb: string, a: number) => {
-        const alpha = a * (1 - k) * 0.7;
-        if (alpha > 0.02) square(x, y, d + k * 16, null, `rgba(${rgb},${alpha})`);
+      const ring = (p: P, d: number, k: number, rgb: string) => {
+        const a = (1 - k) * 0.75;
+        if (a > 0.02 && k >= 0) sq(p, d + k * 18, null, `rgba(${rgb},${a})`);
+      };
+      const poly = (pts: P[], stroke: string, w = lw, dash: number[] = []) => {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = w;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (const p of pts.slice(1)) ctx.lineTo(p[0], p[1]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.lineWidth = lw;
       };
 
-      // The economy around us: faint, honest trade.
-      for (const l of background) {
-        const r = route(l);
-        ctx.strokeStyle = `rgba(${INK},0.1)`;
-        ctx.beginPath();
-        ctx.moveTo(r.ax, r.ay);
-        ctx.lineTo(r.bx, r.ay);
-        ctx.lineTo(r.bx, r.by);
-        ctx.stroke();
-        const u = frac(clock * l.speed * 0.1 + l.phase) * 3.6;
-        if (u < 1) {
-          const [x, y] = r.at(ease(u));
-          square(x, y, 3, `rgba(${INK},0.45)`, null);
-        } else if (u < 1.7) ring(r.bx, r.by, 4, (u - 1) / 0.7, INK, 0.4);
-        else if (u < 2.7) {
-          const [x, y] = r.at(1 - ease(u - 1.7));
-          square(x, y, 4, null, `rgba(${INK},0.45)`);
-        } else if (u < 3.4) ring(r.ax, r.ay, 4, (u - 2.7) / 0.7, INK, 0.4);
-      }
+      // State at time t: money left, loss so far, what is moving.
+      const reset = ramp(t, 15.3, 16);
+      let paidOut = 0;
+      let lost = 0;
+      const moving: { p: P; kind: "goods" | "forged" | "pay" | "loss"; a: number }[] = [];
+      const routeGlow: { pts: P[]; a: number }[] = [];
+      const checks: { to: P; ok: boolean; a: number; k: number }[] = [];
+      const rings: { p: P; d: number; k: number; rgb: string }[] = [];
+      const holds: { a: number }[] = [];
 
-      for (const a of agents) square(X(a), Y(a), a.d, `rgba(${INK},0.72)`, null);
-
-      // Our trades. Each round a counterparty is honest or not, and a forged
-      // claim is either caught or paid.
-      for (const [k, l] of ours.entries()) {
-        const r = route(l);
-        const v = clock * l.speed * 0.1 + l.phase;
-        const round = Math.floor(v);
-        const u = frac(v) * 3.6;
-        const forged = unit(hash(k, round, 21)) < 0.38;
-        const paid = forged && unit(hash(k, round, 22)) < 0.6;
-        const burning = paid && u >= 1.7 && u < 3.4;
-        const burn = burning ? Math.min(ramp(u, 1.7, 1.9), 1 - ramp(u, 3.0, 3.4)) : 0;
-
-        ctx.strokeStyle = `rgba(${INK},0.28)`;
-        ctx.beginPath();
-        ctx.moveTo(r.ax, r.ay);
-        ctx.lineTo(r.bx, r.ay);
-        ctx.lineTo(r.bx, r.by);
-        ctx.stroke();
-        if (burn > 0) {
-          ctx.strokeStyle = `rgba(${ORANGE},${0.85 * burn})`;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.lineWidth = 1;
+      for (const r of SCRIPT) {
+        const u = t - r.at;
+        if (u < 0) continue;
+        const forged = r.kind !== "genuine";
+        // In: the request travels to the agent.
+        if (u < TRAVEL) moving.push({ p: along(inbound(r.cp), ease(u / TRAVEL)), kind: forged ? "forged" : "goods", a: 1 });
+        // Check: a line from the agent into the books.
+        const cu = u - TRAVEL;
+        if (within(cu, 0, CHECK + 0.6)) {
+          const to = forged ? RECORD(...EMPTY) : RECORD(...MATCH);
+          const a = 1 - ramp(cu, CHECK, CHECK + 0.6);
+          checks.push({ to, ok: !forged, a, k: ramp(cu, 0, CHECK * 0.6) });
+          if (cu < CHECK && forged) moving.push({ p: AGENT, kind: "forged", a: 1 });
         }
-
-        if (u < 1) {
-          // In from the counterparty: goods, or a forged claim.
-          const [x, y] = r.at(1 - ease(u));
-          if (forged) {
-            square(x, y, 7, `rgba(246,246,244,1)`, `rgba(${INK},0.9)`);
-            ctx.strokeStyle = `rgba(${INK},0.9)`;
-            ctx.beginPath();
-            ctx.moveTo(x - 3, y + 3);
-            ctx.lineTo(x + 3, y - 3);
-            ctx.stroke();
-          } else square(x, y, 6, `rgba(${INK},0.9)`, null);
-        } else if (u < 1.7) {
-          // Our agent checks what arrived.
-          const k2 = (u - 1) / 0.7;
-          if (forged && !paid) {
-            // Caught: the claim holds at the agent's edge and goes.
-            const a = 1 - ramp(k2, 0.3, 1);
-            const [x, y] = r.at(0.0);
-            const off = 14;
-            const dirx = Math.sign(r.bx - r.ax) || 0;
-            const diry = dirx === 0 ? Math.sign(r.by - r.ay) : 0;
-            square(x + dirx * off, y + diry * off, 7, `rgba(246,246,244,${a})`, `rgba(${INK},${0.9 * a})`);
-            square(x, y, me.d + 8, null, `rgba(${INK},${0.8 * (1 - k2)})`);
-          } else ring(r.ax, r.ay, me.d, k2 / 0.6 > 1 ? 1 : k2 / 0.6, ORANGE, 1);
-        } else if (u < 2.7) {
-          // Out to the counterparty: our payment, unless the claim was caught.
-          if (!forged || paid) {
-            const [x, y] = r.at(ease(u - 1.7));
-            square(x, y, 7, null, `rgba(${ORANGE},1)`);
+        if (!forged && within(cu, 0.2, 0.9)) rings.push({ p: RECORD(...MATCH), d: 12, k: (cu - 0.2) / 0.7, rgb: INK });
+        // Out: payments from the treasury, or the claim sent back.
+        const pu = u - TRAVEL - CHECK;
+        if (r.kind === "caught") {
+          if (within(pu, 0, 0.7)) holds.push({ a: 1 - pu / 0.7 });
+          if (within(pu, 0, TRAVEL)) moving.push({ p: along(outbound(r.cp), ease(pu / TRAVEL)), kind: "forged", a: 1 - ramp(pu, TRAVEL * 0.7, TRAVEL) });
+          continue;
+        }
+        for (let i = 0; i < r.pay; i++) {
+          const k = pu - i * PAY_STEP;
+          if (k < 0) continue;
+          paidOut += 1;
+          if (r.kind === "paid") lost += Math.min(1, k / PAY_TRAVEL) >= 1 ? 1 : 0;
+          if (k < PAY_TRAVEL) {
+            const from = TREASURY(FULL - paidOut);
+            const path: P[] = [from, [from[0], AGENT[1]], ...outbound(r.cp)];
+            moving.push({ p: along(path, ease(k / PAY_TRAVEL)), kind: r.kind === "paid" ? "loss" : "pay", a: 1 });
+          } else if (k < PAY_TRAVEL + 0.7) {
+            rings.push({ p: r.cp, d: 10, k: (k - PAY_TRAVEL) / 0.7, rgb: r.kind === "paid" ? ORANGE : INK });
           }
-        } else if (u < 3.4) {
-          if (!forged || paid) ring(r.bx, r.by, l.b.d, Math.min(1, (u - 2.7) / 0.42), ORANGE, paid ? 1 : 0.8);
+        }
+        if (r.kind === "paid") {
+          const end = r.pay * PAY_STEP + PAY_TRAVEL;
+          const g = Math.min(ramp(pu, 0, 0.2), 1 - ramp(pu, end, end + 0.9));
+          if (g > 0) routeGlow.push({ pts: inbound(r.cp), a: g });
         }
       }
 
-      // Our agent, last, on top.
-      square(cx, cy, me.d, `rgba(${ORANGE},1)`, null);
+      // Counterparties and their routes into the company.
+      for (const cp of [CP.a, CP.b, CP.c]) {
+        poly(inbound(cp), `rgba(${INK},0.25)`, lw, [3, 4]);
+        sq(cp, 10, `rgba(${INK},0.85)`, null);
+      }
+      for (const g of routeGlow) poly(g.pts, `rgba(${ORANGE},${0.9 * g.a})`, 1.6 * lw);
+
+      // The company.
+      ctx.strokeStyle = `rgba(${INK},0.9)`;
+      ctx.strokeRect(BOX.x, BOX.y, BOX.w, BOX.h);
+      for (const [c, r] of ON_FILE) sq(RECORD(c, r), 10, `rgba(${INK},0.75)`, null);
+      for (let c = 0; c < 4; c++)
+        for (let r = 0; r < 3; r++)
+          if (!ON_FILE.some(([a, b]) => a === c && b === r)) sq(RECORD(c, r), 10, null, `rgba(${INK},0.3)`);
+
+      // Checks: a right-angled line from the agent into the books.
+      for (const c of checks) {
+        const end = along([AGENT, [c.to[0], AGENT[1]], c.to], c.k);
+        poly([AGENT, [Math.min(end[0], c.to[0]), AGENT[1]], end], `rgba(${c.ok ? INK : ORANGE},${0.8 * c.a})`);
+        if (c.k >= 1) {
+          if (c.ok) sq(c.to, 16, null, `rgba(${INK},${c.a})`);
+          else sq(c.to, 10, `rgba(${ORANGE},${0.85 * c.a})`, null);
+        }
+      }
+
+      // Treasury: what is left, refilled at the end of the loop.
+      const left = Math.round(FULL - paidOut * (1 - reset));
+      for (let k = 0; k < FULL; k++) {
+        if (k < left) sq(TREASURY(k), 10, `rgba(${INK},0.85)`, null);
+        else sq(TREASURY(k), 10, null, `rgba(${INK},0.2)`);
+      }
+
+      // The loss, measured: orange squares against a ruler, outside the walls.
+      poly([[RULER_X, 112], [RULER_X, 104 - 7 * 15 - 8]], `rgba(${INK},0.55)`);
+      for (let k = 0; k <= FULL; k++) {
+        const y = 104 - k * 15 + 7.5;
+        poly([[RULER_X - 4, y + 4], [RULER_X + 4, y - 4]], `rgba(${INK},0.55)`);
+      }
+      const shownLoss = lost * (1 - reset);
+      for (let k = 0; k < Math.round(shownLoss); k++) sq(LOSS(k), 10, `rgba(${ORANGE},${1 - reset})`, null);
+
+      // Our agent, held claims around it, then everything in flight.
+      for (const h of holds) sq(AGENT, 30, null, `rgba(${INK},${0.9 * h.a})`);
+      for (const r of rings) ring(r.p, r.d, r.k, r.rgb);
+      sq(AGENT, 16, `rgba(${ORANGE},1)`, null);
+      for (const m of moving) {
+        if (m.kind === "goods") sq(m.p, 9, `rgba(${INK},${m.a})`, null);
+        else if (m.kind === "pay") sq(m.p, 9, `rgba(${PAPER},${m.a})`, `rgba(${INK},${m.a})`);
+        else if (m.kind === "loss") sq(m.p, 9, `rgba(${PAPER},${m.a})`, `rgba(${ORANGE},${m.a})`);
+        else {
+          sq(m.p, 10, `rgba(${PAPER},${m.a})`, `rgba(${INK},${m.a})`);
+          poly([[m.p[0] - 4, m.p[1] + 4], [m.p[0] + 4, m.p[1] - 4]], `rgba(${INK},${m.a})`);
+        }
+      }
 
       if (!reduce && visible) request();
     };
@@ -285,10 +293,7 @@ export function SecurityField() {
     ro.observe(box);
     const io = new IntersectionObserver(([e]) => {
       visible = e.isIntersecting;
-      if (visible) {
-        last = performance.now();
-        request();
-      }
+      if (visible) request();
     });
     io.observe(box);
     measure();
