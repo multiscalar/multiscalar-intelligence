@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 import createMDX from "@next/mdx";
 
 // Sections of the previous site that no longer exist send visitors home
-// instead of to a 404. /research/ and /contact/ are live again.
+// instead of to a 404. /research/, /contact/ and /careers/ are live again.
 const OLD_SECTIONS = [
   "evals",
   "open-science",
@@ -15,12 +15,16 @@ const OLD_SECTIONS = [
   "results",
   "about",
   "news",
-  "careers",
   "evaluate",
 ];
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
+  // Applications carry a CV (up to 4 MB, lib/apply.ts); Vercel takes request
+  // bodies up to 4.5 MB.
+  experimental: {
+    serverActions: { bodySizeLimit: "4.5mb" },
+  },
   // Research posts are MDX pages: app/research/(posts)/<slug>/page.mdx.
   pageExtensions: ["ts", "tsx", "mdx"],
   async redirects() {

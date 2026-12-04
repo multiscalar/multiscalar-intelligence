@@ -79,7 +79,7 @@ export type ContactState =
   | { status: "invalid" | "failed"; values: ContactFields; errors: ContactErrors; message?: string };
 
 // A practical check, not RFC 5322: something@something.tld, no spaces.
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const text = (data: FormData, key: string) => {
   const v = data.get(key);

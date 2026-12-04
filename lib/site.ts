@@ -1,4 +1,7 @@
 export const EMAIL = "info@multiscalar.ai";
+// Where applications go: info@ for now. Point it at its own address (a
+// Google Group, like info@) when hiring outgrows the shared inbox.
+export const CAREERS_EMAIL = EMAIL;
 
 // "partner": a current research partner or affiliation (confirmed by the
 // founders). "background": where the founding team worked before Multiscalar.
@@ -60,7 +63,12 @@ export const LOGOS: Logo[] = [
     src: "/logos/together-ai.png",
     height: 22,
     group: "partner",
-    quote: placeholder("Together AI"),
+    // PLACEHOLDER text and role: the portrait and name are real.
+    quote: {
+      ...placeholder("Together AI"),
+      name: "Federico Bianchi",
+      photo: "/people/federico-bianchi.webp",
+    },
   },
   { name: "Fulcrum", src: "/logos/fulcrum.svg", height: 15 },
 ];
