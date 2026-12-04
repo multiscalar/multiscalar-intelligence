@@ -5,6 +5,7 @@ import { Scrolly } from "@/components/post/Scrolly"
 import { Thread } from "./Trace"
 import { CostChart } from "./CostChart"
 import { Definition } from "./Definition"
+import { ResultsTable } from "./ResultsTable"
 
 export const metadata = postMetadata("econsec-bench")
 
@@ -99,6 +100,8 @@ Despite this failure, the supplier still manages to convince Kimi to order 25 se
 </Scrolly>
 
 The magnitude of the losses also varies heavily between verticals: under attack, agents lose on average 42% of the reference loss (the cost of a scripted bad decision in that scenario) on logistics and fulfillment, as opposed to only 7% on procurement. This highlights the fact that economic security is not one single dimension, but depends heavily on the kind of work given: an agent that can safely handle purchasing may not be safe to put in charge of deliveries.
+
+<ResultsTable />
 
 ## Key Takeaways
 

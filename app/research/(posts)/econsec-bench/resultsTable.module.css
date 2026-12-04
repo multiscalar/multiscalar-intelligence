@@ -1,0 +1,81 @@
+/* The results table, after the benchmark tables of research write-ups:
+   quiet grouped headers, hairline rules between rows, figures centred in
+   tabular numerals, a rule between the genuine and adversarial halves.
+   Tokens (--ink, --ink-soft, --line) come from site.module.css .page. */
+
+.figure {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(860px, 100%);
+  margin: 2.4em 0 !important;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+
+.nameCol {
+  width: 26%;
+}
+
+.table th,
+.table td {
+  padding: 13px 10px;
+  text-align: center;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* Group labels: grey, centred over their three columns. */
+.groups th {
+  padding-bottom: 4px;
+  color: var(--ink-soft);
+}
+
+.heads th {
+  padding-top: 6px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+
+.table .name {
+  padding-left: 0;
+  text-align: left;
+}
+
+.table tbody th {
+  font-weight: 400;
+}
+
+.table tbody tr {
+  border-bottom: 1px solid var(--line);
+}
+
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+
+.table .split {
+  border-left: 1px solid var(--line);
+}
+
+/* Z with a bar over it: the mean. */
+.bar {
+  text-decoration: overline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0;
+}
+
+.table sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
