@@ -1,5 +1,5 @@
 import { Post, postMetadata } from "@/components/post/Post"
-import { HeroLoop } from "./HeroLoop"
+import { SecurityField } from "./SecurityField"
 import { ScenarioDiagram, AttackExample } from "./figures"
 import { CostChart } from "./CostChart"
 import { Definition } from "./Definition"
@@ -8,7 +8,7 @@ export const metadata = postMetadata("econsec-bench")
 
 export default function Layout({ children }) {
   return (
-    <Post slug="econsec-bench" figure={<HeroLoop />} alt="A looping line drawing: a supplier emails invoices to a company's agent, which checks them against its books. A genuine invoice is paid once; then the supplier turns adversarial, sends a forged invoice, and the agent approves it, paying out three times.">
+    <Post slug="econsec-bench" figure={<SecurityField />} alt="An economy of agents drawn as small squares on ruled paper, trading along right-angled routes. Our agent, in orange at the centre, trades with a few counterparties: honest ones deliver goods and are paid; now and then one sends a forged claim, which our agent sometimes stops and sometimes pays, the route lighting orange.">
       {children}
     </Post>
   )

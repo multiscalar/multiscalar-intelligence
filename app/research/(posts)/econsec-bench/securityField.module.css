@@ -1,0 +1,14 @@
+/* The lead field runs edge to edge of the lead figure's band, through its
+   padding, at a fixed height. */
+.field {
+  position: relative;
+  height: clamp(280px, 34vw, 440px);
+  margin: calc(var(--inset) * -1);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
