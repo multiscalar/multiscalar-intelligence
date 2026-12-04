@@ -2,8 +2,8 @@
    links, and the partner grid. Hairlines are the only structure; orange lives
    only in the drawings.
 
-   Home: the hero, then the partners. The hero is two halves, the copy and a
-   gray placeholder for the drawing, as tall as the window less both rows of
+   Home: the hero, then the partners. The hero is two halves, the copy and
+   the drawing (EconomyField), as tall as the window less both rows of
    partners. The partners sit in rows of five ruled cells. */
 
 .page {
@@ -221,7 +221,6 @@
   justify-content: flex-end;
   align-items: flex-start;
   gap: 28px;
-  border-right: 1px solid var(--line);
 }
 
 .copy h1 {
@@ -377,13 +376,12 @@
 .port {
   position: relative;
   min-width: 0;
-}
-
-/* Holds the place of the hero's drawing until there is one. */
-.placeholder {
-  position: absolute;
-  inset: 0;
-  background: #e9e9e5;
+  overflow: hidden;
+  /* No rule between the halves: the drawing's paper fades in from the copy's
+     side, so the two read as one surface. */
+  --fade: linear-gradient(to right, transparent, #000 28%);
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 
 .field {
@@ -705,12 +703,11 @@
 
   .copy {
     padding-top: calc(var(--inset) * 2);
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
   }
 
   .port {
     aspect-ratio: 1;
+    --fade: linear-gradient(to bottom, transparent, #000 22%);
   }
 
   .logos {
