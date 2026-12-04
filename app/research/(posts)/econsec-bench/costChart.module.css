@@ -3,9 +3,6 @@
    --ink-soft, --line, --accent, --paper) come from site.module.css .page. */
 
 .figure {
-  grid-column: 1 / -1;
-  justify-self: center;
-  width: min(860px, 100%);
   margin: 2.6em 0 !important;
 }
 

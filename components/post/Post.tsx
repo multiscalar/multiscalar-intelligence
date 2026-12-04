@@ -51,20 +51,18 @@ type Props = {
   drawing?: string;
   // Or a live lead figure (an animated drawing) in its place.
   figure?: ReactNode;
-  // Set the title block centred, as a front page.
-  centered?: boolean;
   alt: string;
   children: ReactNode;
 };
 
-export function Post({ slug, drawing, figure, centered, alt, children }: Props) {
+export function Post({ slug, drawing, figure, alt, children }: Props) {
   const { post, next } = find(slug);
   return (
     <div className={site.page}>
       <div className={site.frame}>
         <SiteHeader />
         <article>
-          <header className={`${styles.head} ${centered ? styles.centered : ""}`}>
+          <header className={styles.head}>
             <Link className={styles.back} href="/research/">
               <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
                 <path d="M11 6H1.5M5.5 2l-4 4 4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
@@ -90,9 +88,7 @@ export function Post({ slug, drawing, figure, centered, alt, children }: Props) 
               dangerouslySetInnerHTML={{ __html: drawing ?? "" }}
             />
           )}
-          <div className={styles.body} data-post-body>
-            {children}
-          </div>
+          <div className={styles.body}>{children}</div>
         </article>
         {next && (
           <nav className={styles.next} aria-label="Next post">
