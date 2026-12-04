@@ -1,0 +1,276 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Space Grotesk"; src: url(space-grotesk-latin.woff2) format("woff2"); }
+html, body { margin: 0; padding: 0; }
+body { background: #f6f6f4; }
+svg { display: block; }
+</style>
+<script src="plates.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const q = new URLSearchParams(location.search);
+const W = +q.get("w"), H = +q.get("h"), P = q.get("p");
+// Where the profile picture / logo sits: bottom-left. Keep the focus out of it.
+const net = q.get("net"); // "li" or "x"
+
+const PAPER = "#f6f6f4", LINE = "#dad8cf", INK = "#141413", SOFT = "#57554f", ORANGE = "#ff5b1a";
+
+// Deterministic randomness, so a proposal renders the same every time.
+let s = 7;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+
+const el = [];
+const add = (x) => el.push(x);
+
+function svg(bg, defs = "") {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+  <defs>${defs}</defs><rect width="${W}" height="${H}" fill="${bg}"/>${el.join("")}</svg>`;
+}
+
+// The wordmark (public/brand/wordmark-black.svg), at a cap size per network.
+const WM_H = net === "li" ? 13 : 21;           // letter height in banner px
+const WM_W = WM_H * (18489 / 720);
+const WM_X = net === "li" ? 40 : 64;
+const WM_Y = net === "li" ? H * 0.42 : H * 0.5; // LinkedIn's logo box rises higher
+function wordmark(color, x = WM_X, y = WM_Y) {
+  const m = WORDMARK.replaceAll("#000000", color).replace("<svg", `<svg x="${x}" y="${y - WM_H / 2}" width="${WM_W}" height="${WM_H}"`);
+  add(m);
+}
+
+// ---------- 1. The economy, pulled back ----------
+// The home hero frozen mid-step: three scales of ruled paper at once, agents
+// in their cells, a few trades in flight, the orange agent where the eye lands.
+// Variants (?v=): a as first proposed; closer; receipts; frame; dark; quiet.
+const V = q.get("v") || "a";
+function economy() {
+  const dark = V === "dark", quiet = V === "quiet";
+  const BG = dark ? INK : PAPER;
+  const FG = dark ? PAPER : INK;
+  const FGS = dark ? "#a8a59c" : SOFT;
+  const L1 = dark ? "#2a2926" : LINE, L2 = dark ? "#34332f" : LINE, L3 = dark ? "#46443f" : "#c9c6bb";
+  const unit = (net === "li" ? 7.6 : 12) * (V === "closer" ? 1.9 : 1); // the finest cell
+  const fx = W * 0.74, fy = H * 0.5;   // the orange agent
+  // Snap the focus to a coarse cell centre so every scale lines up on it.
+  const c1 = unit * 5, c2 = unit * 25;
+  const ox = fx - c2 / 2 - Math.floor((fx - c2 / 2) / c2) * c2;
+  const oy = fy - c2 / 2 - Math.floor((fy - c2 / 2) / c2) * c2;
+  const lines = (step, color, w, op) => {
+    let d = "";
+    for (let x = ox % step; x <= W; x += step) d += `M${x.toFixed(2)} 0V${H}`;
+    for (let y = oy % step; y <= H; y += step) d += `M0 ${y.toFixed(2)}H${W}`;
+    add(`<path d="${d}" stroke="${color}" stroke-width="${w}" opacity="${op}" fill="none"/>`);
+  };
+  add(`<g mask="url(#fade)">`);
+  if (!quiet) lines(unit, L1, 0.5, dark ? 1 : 0.55);
+  lines(c1, L2, 0.8, 1);
+  lines(c2, L3, 1, 1);
+
+  // Agents: one per occupied cell at the middle scale, small ones at the fine scale.
+  const agents = [];
+  for (let x = ox % c1 - c1; x < W + c1; x += c1)
+    for (let y = oy % c1 - c1; y < H + c1; y += c1) {
+      const cx = x + c1 / 2, cy = y + c1 / 2;
+      if (Math.hypot(cx - fx, cy - fy) < 1) continue;
+      if (rnd() < (quiet ? 0.22 : 0.5)) {
+        const d = unit * (0.32 + Math.pow(rnd(), 2.4) * 0.9);
+        agents.push({ x: cx, y: cy, d });
+        add(`<rect x="${cx - d / 2}" y="${cy - d / 2}" width="${d}" height="${d}" fill="${FG}" opacity="${0.55 + rnd() * 0.4}"/>`);
+      }
+      // the next scale down: a few dots inside the cell
+      for (let k = 0; k < 3; k++) if (!quiet && rnd() < 0.35) {
+        const i = Math.floor(rnd() * 5), j = Math.floor(rnd() * 5);
+        if (i === 2 && j === 2) continue;
+        const px = x + (i + 0.5) * unit, py = y + (j + 0.5) * unit, dd = unit * 0.2;
+        add(`<rect x="${px - dd / 2}" y="${py - dd / 2}" width="${dd}" height="${dd}" fill="${FG}" opacity="0.35"/>`);
+      }
+    }
+
+  // Trades: orthogonal routes between agents, goods (filled) going one way,
+  // payment (hollow) coming back.
+  const labels = [];
+  const trade = (a, b, t, strong, label) => {
+    const mx = b.x, my = a.y;
+    add(`<path d="M${a.x} ${a.y}H${mx}V${b.y}" stroke="${strong ? FG : FGS}" stroke-width="${strong ? 0.9 : 0.7}" fill="none" opacity="${strong ? 0.9 : 0.55}"/>`);
+    const len = Math.abs(mx - a.x) + Math.abs(b.y - my);
+    const at = (u) => {
+      const dist = u * len, h = Math.abs(mx - a.x);
+      return dist <= h ? [a.x + Math.sign(mx - a.x) * dist, a.y] : [mx, a.y + Math.sign(b.y - my) * (dist - h)];
+    };
+    const g = at(t), p = at(Math.min(0.92, t + 0.38));
+    const k = unit * 0.62;
+    add(`<rect x="${g[0] - k / 2}" y="${g[1] - k / 2}" width="${k}" height="${k}" fill="${FG}"/>`);
+    add(`<rect x="${p[0] - k / 2 + 0.5}" y="${p[1] - k / 2 + 0.5}" width="${k - 1}" height="${k - 1}" fill="${BG}" stroke="${FG}" stroke-width="1"/>`);
+    if (label) labels.push({ x: g[0], y: g[1], text: label });
+  };
+  const near = (x, y) => agents.filter((a) => Math.hypot(a.x - x, a.y - y) < c2 * 1.2 && Math.hypot(a.x - x, a.y - y) > c1 * 1.5);
+  const F = { x: fx, y: fy };
+  const n = near(fx, fy).sort(() => rnd() - 0.5);
+  const rec = V === "receipts";
+  if (n[0]) trade(F, n[0], 0.3, true, rec && "freight  $320");
+  if (n[1]) trade(n[1], F, 0.55, true, rec && "+$11.42");
+  let named = 0;
+  const others = ["payroll run", "market data  $12.40", "inference  $0.002", "delivery slot  $9.00", "spare parts  $75"];
+  for (let i = 0; i < (quiet ? 0 : net === "li" ? 5 : 8); i++) {
+    const a = agents[Math.floor(rnd() * agents.length)];
+    if (a.x < W * 0.3) continue;
+    const b = near(a.x, a.y)[Math.floor(rnd() * 3)];
+    if (b) trade(a, b, rnd() * 0.5, false, rec && others[named++ % others.length]);
+  }
+  add(`</g>`);
+  // Receipts, set like the hero's: small type on a paper chip beside the goods.
+  const fs = net === "li" ? 8 : 11;
+  // Only where the drawing is fully in, never on the orange agent, never on
+  // each other.
+  const clearX = (WM_X + WM_W) + W * 0.2;
+  const placed = [];
+  for (const l of labels) {
+    const w = l.text.length * fs * 0.56 + 6;
+    if (l.x < clearX || l.x + w > W - 8 || l.y < fs + 6) continue;
+    const box = { x: l.x + 7, y: l.y - fs - 3, w, h: fs + 5 };
+    const pad = net === "li" ? 10 : 22;
+    const hit = (b) => !(box.x > b.x + b.w + pad || box.x + box.w + pad < b.x || box.y > b.y + b.h + pad || box.y + box.h + pad < b.y);
+    const ring = { x: fx - unit * 1.3, y: fy - unit * 1.3, w: unit * 2.6, h: unit * 2.6 };
+    if (placed.some(hit) || hit(ring)) continue;
+    placed.push(box);
+    add(`<rect x="${l.x + 7}" y="${l.y - fs - 3}" width="${w}" height="${fs + 5}" fill="${BG}"/>`);
+    add(`<text x="${l.x + 10}" y="${l.y - 2}" font-family="Space Grotesk" font-size="${fs}" fill="${FGS}">${l.text}</text>`);
+  }
+  // The orange agent's own economy, outlined: one cell of the larger one.
+  if (V === "frame") {
+    add(`<rect x="${fx - c2 / 2}" y="${fy - c2 / 2}" width="${c2}" height="${c2}" fill="none" stroke="${FG}" stroke-width="1.2"/>`);
+    add(`<rect x="${fx - c1 / 2}" y="${fy - c1 / 2}" width="${c1}" height="${c1}" fill="none" stroke="${FG}" stroke-width="1" opacity="0.6"/>`);
+  }
+  // The orange agent, with a settled ring.
+  const d = unit * 1.15;
+  add(`<rect x="${fx - d / 2}" y="${fy - d / 2}" width="${d}" height="${d}" fill="${ORANGE}"/>`);
+  add(`<rect x="${fx - d * 1.1}" y="${fy - d * 1.1}" width="${d * 2.2}" height="${d * 2.2}" fill="none" stroke="${ORANGE}" stroke-width="1" opacity="0.6"/>`);
+  wordmark(FG);
+  return svg(BG, `<linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#000"/><stop offset="${((WM_X + WM_W + 20) / W).toFixed(3)}" stop-color="#000"/><stop offset="${Math.min(0.75, (WM_X + WM_W) / W + 0.22).toFixed(3)}" stop-color="#fff"/></linearGradient><mask id="fade"><rect width="${W}" height="${H}" fill="url(#g)"/></mask>`);
+}
+
+// ---------- 2. The drawing sheet ----------
+// The research drawings laid out on one sheet at a shared height, like a
+// draughtsman's plate of the things an economy runs on. One orange mark only.
+function sheet() {
+  const order = ["coin", "card", "cheque", "dataHall"];
+  const keep = "card"; // the only drawing that keeps its orange
+  const top = net === "li" ? 26 : 120, bottom = net === "li" ? 22 : 105;
+  const rowH = H - top - bottom;
+  const left = WM_X + WM_W + (net === "li" ? 56 : 90), right = W * 0.035;
+  // Natural widths at the row height.
+  const items = order.map((k) => {
+    const vb = PLATES[k].match(/viewBox="([^"]*)"/)[1].split(/\s+/).map(Number);
+    return { k, vb, w: (vb[2] / vb[3]) * rowH };
+  });
+  // Shrink the row until the drawings fit with real air between them.
+  const minGap = net === "li" ? 26 : 44;
+  const avail = W - left - right - minGap * (items.length - 1);
+  const ratio = items.reduce((a, b) => a + b.w / rowH, 0);
+  const h = Math.min(rowH, avail / ratio);
+  items.forEach((it) => (it.w = (it.w / rowH) * h));
+  const total = items.reduce((a, b) => a + b.w, 0);
+  const gap = (W - left - right - total) / (items.length - 1);
+  const y0 = (H - h) / 2;
+  // A sheet border and a datum line the drawings stand on.
+  add(`<rect x="0.5" y="0.5" width="${W - 1}" height="${H - 1}" fill="none" stroke="${LINE}"/>`);
+
+  let x = left;
+  for (const it of items) {
+    let m = PLATES[it.k];
+    if (it.k !== keep) m = m.replaceAll("#ff5b1a", INK);
+    m = m.replace("<svg", `<svg x="${x.toFixed(1)}" y="${y0}" width="${it.w.toFixed(1)}" height="${h}" preserveAspectRatio="xMidYMax meet"`);
+    add(m);
+    x += it.w + gap;
+  }
+  wordmark(INK, WM_X, H / 2);
+  return svg(PAPER);
+}
+
+// ---------- 3. The mark, pulled back ----------
+// The logo at the focus, wrapped in its own corners at ever larger scales
+// until they run off the edges: the hero's zoom, in the mark's own geometry.
+function mark() {
+  const fx = W * (net === "li" ? 0.72 : 0.7), fy = H * 0.5;
+  // In the logo's units: the square's centre, and the two corners' vertices.
+  const sq = { x: 34.31 + 4.775, y: 32.3 + 4.775, s: 9.55 };
+  const corners = [
+    { vx: 2.23, vy: 2.23, ax: 56.41 - 2.23, ay: 56.41 - 2.23 },
+    { vx: 17.68, vy: 17.68, ax: 50.94 - 17.68, ay: 50.94 - 17.68 },
+  ];
+  const base = (net === "li" ? 40 : 84) / 56.41; // the logo's own size on the banner
+  const r = 0.58; // the inner corner is about this much of the outer one
+  const corner = (c, scl, op) => {
+    const vx = fx + (c.vx - sq.x) * scl, vy = fy + (c.vy - sq.y) * scl;
+    add(`<path d="M${vx} ${vy + c.ay * scl}V${vy}H${vx + c.ax * scl}" stroke="${INK}" stroke-width="${4.46 * scl}" fill="none" stroke-miterlimit="6.41" stroke-linecap="butt" opacity="${op}"/>`);
+  };
+  // The logo itself.
+  corner(corners[0], base, 1);
+  corner(corners[1], base, 1);
+  // Its parents: the outer corner again, each one level further out, until
+  // they leave the frame. Each step lighter, so the logo stays the subject.
+  for (let n = 1; n <= 8; n++) {
+    const scl = base / Math.pow(r, n);
+    if (4.46 * scl > (net === "li" ? 18 : 34)) break;
+    if (fy + (corners[0].vy - sq.y) * scl < 4) break;
+    corner(corners[0], scl, Math.max(0.16, 1 - n * 0.2));
+  }
+  const s2 = sq.s * base;
+  add(`<rect x="${fx - s2 / 2}" y="${fy - s2 / 2}" width="${s2}" height="${s2}" fill="${ORANGE}"/>`);
+  wordmark(INK);
+  return svg(PAPER);
+}
+
+// ---------- 4. The trade tape (dark) ----------
+// One line across the whole width: agents on it, goods carried over it,
+// payments carried back under it. A ledger read as a single row.
+function tape() {
+  const BG = "#141413", L = "rgba(246,246,244,";
+  const y = WM_Y;
+  const start = WM_X + WM_W + (net === "li" ? 24 : 36);
+  const span = net === "li" ? 46 : 80;
+  add(`<line x1="${start}" x2="${W}" y1="${y}" y2="${y}" stroke="${L}0.28)" stroke-width="1"/>`);
+  // Agents along the line.
+  const xs = [];
+  for (let x = start + 30; x < W * 0.98; x += 18 + rnd() * (net === "li" ? 34 : 50)) xs.push(x);
+  const focus = xs.reduce((a, b) => (Math.abs(b - W * 0.7) < Math.abs(a - W * 0.7) ? b : a));
+  for (const x of xs) {
+    const d = x === focus ? (net === "li" ? 10 : 15) : 3 + Math.pow(rnd(), 2.4) * (net === "li" ? 8 : 12);
+    const fade = 1;
+    add(`<rect x="${x - d / 2}" y="${y - d / 2}" width="${d}" height="${d}" fill="${x === focus ? ORANGE : `${L}${0.9 * fade})`}"/>`);
+  }
+  // Trades: up, across, down for the goods; down, across, up for the payment.
+  const k = net === "li" ? 5 : 8;
+  const pairs = [];
+  for (let i = 0; i < xs.length - 1; i += 2) if (rnd() < 0.5 && xs[i] > start + 60 && Math.abs(xs[i] - focus) > 120) {
+    const j = Math.min(xs.length - 1, i + 1 + Math.floor(rnd() * 3));
+    if ((xs[i] - focus) * (xs[j] - focus) > 0) pairs.push([xs[i], xs[j]]);
+  }
+  const fi = xs.indexOf(focus);
+  pairs.push([xs[fi - 3] ?? xs[0], focus], [focus, xs[fi + 2] ?? xs[xs.length - 1]]);
+  // Longer trades ride higher, so the routes nest like brackets instead of
+  // crossing. Only the orange agent's own trade carries orange.
+  const longest = Math.max(...pairs.map(([a, b]) => Math.abs(b - a)));
+  pairs.forEach(([a, b]) => {
+    const h = span * (0.3 + 0.7 * Math.abs(b - a) / longest) + rnd() * 4;
+    const hot = a === focus || b === focus;
+    const st = hot ? `${L}0.8)` : `${L}0.3)`;
+    add(`<path d="M${a} ${y}V${y - h}H${b}V${y}" stroke="${st}" fill="none" stroke-width="1"/>`);
+    add(`<path d="M${b} ${y}V${y + h * 0.75}H${a}V${y}" stroke="${st}" fill="none" stroke-width="1" stroke-dasharray="2 3"/>`);
+    const gx = a + (b - a) * (0.3 + rnd() * 0.4), px = a + (b - a) * (0.3 + rnd() * 0.4);
+    const goods = hot && b === focus ? ORANGE : `${L}0.9)`;
+    add(`<rect x="${gx - k / 2}" y="${y - h - k / 2}" width="${k}" height="${k}" fill="${goods}"/>`);
+    add(`<rect x="${px - k / 2 + 0.5}" y="${y + h * 0.75 - k / 2 + 0.5}" width="${k - 1}" height="${k - 1}" fill="${BG}" stroke="${L}0.9)" stroke-width="1"/>`);
+  });
+  wordmark(PAPER);
+  return svg(BG);
+}
+
+document.getElementById("root").innerHTML = { economy, sheet, mark, tape }[P]();
+</script>
+</body>
+</html>

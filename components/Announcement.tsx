@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { ANNOUNCEMENT, ANNOUNCEMENT_KEY } from "@/lib/announcement";
 import styles from "./site.module.css";
 
@@ -19,9 +20,7 @@ export default function Announcement() {
       <p>
         <span className={styles.annLong}>{ANNOUNCEMENT.text}</span>
         <span className={styles.annShort}>{ANNOUNCEMENT.short}</span>{" "}
-        <a href={ANNOUNCEMENT.href} target="_blank" rel="noopener noreferrer">
-          {ANNOUNCEMENT.link}
-        </a>
+        <Link href={ANNOUNCEMENT.href}>{ANNOUNCEMENT.link}</Link>
       </p>
       <button type="button" className={styles.annClose} onClick={close} aria-label="Close the announcement">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden>

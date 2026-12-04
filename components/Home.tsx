@@ -2,6 +2,7 @@ import Link from "next/link";
 import EconomyField from "@/components/EconomyField";
 import LogoQuote from "@/components/LogoQuote";
 import SiteHeader from "@/components/SiteHeader";
+import { postHref } from "@/lib/posts";
 import { LOGOS } from "@/lib/site";
 import styles from "./site.module.css";
 
@@ -18,9 +19,8 @@ export default function Home() {
         <main>
           <section className={styles.hero}>
             <div className={styles.copy}>
-              {/* PLACEHOLDER: what the tag points to. */}
-              <Link className={styles.tag} href="/research/trusted-with-money/">
-                Introducing Blacksmith
+              <Link className={styles.tag} href={postHref("manifesto")}>
+                Read the manifesto
                 <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden>
                   <path d="M1 6h9.5M6.5 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.2" />
                 </svg>

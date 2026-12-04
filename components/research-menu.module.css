@@ -54,7 +54,7 @@
   background: var(--paper);
   border-bottom: 1px solid var(--line);
   font-size: 15px;
-  --placeholder: #e8e6df;
+  --tile: #ebebe7; /* the research page's plate tile */
   visibility: hidden;
   clip-path: inset(0 0 100% 0);
   transition:
@@ -96,7 +96,32 @@
   width: 100%;
   aspect-ratio: 2 / 1;
   margin-bottom: 12px;
-  background: var(--placeholder);
+  background: var(--tile);
+  overflow: hidden;
+}
+
+/* The drawing sits inside its tile with room around it, as on the research
+   page. */
+.cover img,
+.thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.cover img {
+  padding: 8% 12%;
+}
+
+.thumb img {
+  padding: 6px;
+}
+
+.featured:hover .cover img,
+.item:hover .thumb img {
+  transform: scale(1.04);
 }
 
 .featuredTitle {
@@ -159,7 +184,8 @@
   display: block;
   width: 48px;
   height: 48px;
-  background: var(--placeholder);
+  background: var(--tile);
+  overflow: hidden;
 }
 
 .itemTitle {

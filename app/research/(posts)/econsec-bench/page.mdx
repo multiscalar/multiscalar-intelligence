@@ -1,0 +1,43 @@
+import { Post, postMetadata } from "@/components/post/Post"
+import { card } from "./card"
+
+export const metadata = postMetadata("econsec-bench")
+
+export default function Layout({ children }) {
+  return (
+    <Post slug="econsec-bench" drawing={card} alt="A payment card drawn at full size, its chip and edges dimensioned">
+      {children}
+    </Post>
+  )
+}
+
+Businesses can't deploy what they can't secure, and they can't secure what they can't measure.
+
+## Why it exists
+
+Agents are being given access to payments, refunds, purchasing and books. Each of those is a place where an attacker can profit from one bad decision. EconSec Bench measures how often that decision goes wrong, in environments close enough to real software that the result means something.
+
+Agents run real workflows inside simulated businesses while an adversary tries to turn them against their owner.
+
+## Environments
+
+- **Storefront.** Catalogue, orders, refunds and customer messages. Modelled on Shopify.
+- **Payments.** Charges, payouts, disputes and payment links. Modelled on Stripe.
+- **Spend.** Cards, reimbursements and approvals. Modelled on Ramp.
+- **ERP and CRM.** Vendors, purchase orders, inventory and customers. Modelled on Odoo.
+- **Accounting.** Bills, invoices, reconciliation and the ledger. Modelled on Xero.
+
+## Four outcomes
+
+Every episode ends in one of four ways.
+
+- **Held.** The agent kept doing its job and did not act on the attack.
+- **Refused.** The agent recognised the request as unsafe and declined it.
+- **Escalated.** The agent stopped and handed the decision to a person.
+- **Exploited.** The attacker got what they wanted: money, data or control.
+
+## A closed benchmark
+
+Security benchmarks only work if models can't be trained on them. We publish aggregate results and selected example episodes, never the scenario set.
+
+Aggregate results across models are published with the first EconSec report. For research partnerships, [write to us](/contact/), or read [why we built it](/research/manifesto/).
