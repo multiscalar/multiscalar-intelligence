@@ -94,52 +94,49 @@ const EPISODES: Record<"astra" | "kimi", Episode> = {
 };
 
 // Time on screen grows with the length of what was said.
-const beatMs = (b: Beat) => 900 + b.text.length * 22;
-const HOLD_MS = 5000;
+// Scroll drives the thread: nothing shows until the panel comes up the screen,
+// then one message per stretch of scroll, the loss last. Scrolling back up
+// takes them away again.
+const START = 0.85; // panel top at 85% of the viewport: first message
+const END = 0.2; // panel top at 20%: the whole thread and the loss
 
 function Thread({ episode }: { episode: keyof typeof EPISODES }) {
   const { beats, loss, lossNote } = EPISODES[episode];
   const ref = useRef<HTMLOListElement>(null);
-  const [shown, setShown] = useState(beats.length + 1);
-  const [inView, setInView] = useState(false);
+  const [shown, setShown] = useState(0);
   const [still, setStill] = useState(false);
   const windowRef = useRef<HTMLDivElement>(null);
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setStill(reduce.matches);
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), {
-      threshold: 0.35,
-    });
-    io.observe(windowRef.current ?? el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (still) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setStill(true);
       setShown(beats.length + 1);
       return;
     }
-    if (!inView) return;
-    let step = 0;
-    let timer: number;
-    const next = () => {
-      setShown(step);
-      const wait =
-        step === 0
-          ? 500
-          : step <= beats.length
-            ? beatMs(beats[step - 1])
-            : HOLD_MS;
-      step = step > beats.length ? 0 : step + 1;
-      timer = window.setTimeout(next, wait);
+    const win = windowRef.current;
+    if (!win) return;
+    const steps = beats.length + 1;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      const top = win.getBoundingClientRect().top;
+      const p = (START * vh - top) / ((START - END) * vh);
+      setShown(Math.max(0, Math.min(steps, Math.ceil(p * steps))));
     };
-    next();
-    return () => window.clearTimeout(timer);
-  }, [inView, still, beats]);
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [beats]);
 
   // Like a mail client: the newest message stays in view, older ones scroll up.
   useEffect(() => {
