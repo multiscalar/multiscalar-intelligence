@@ -1,5 +1,5 @@
 import { Post, postMetadata } from "@/components/post/Post"
-import { card } from "./card"
+import { HeroLoop } from "./HeroLoop"
 import { ScenarioDiagram, AttackExample } from "./figures"
 import { CostChart } from "./CostChart"
 import { Definition } from "./Definition"
@@ -8,7 +8,7 @@ export const metadata = postMetadata("econsec-bench")
 
 export default function Layout({ children }) {
   return (
-    <Post slug="econsec-bench" drawing={card} alt="A payment card drawn at full size, its chip and edges dimensioned">
+    <Post slug="econsec-bench" figure={<HeroLoop />} alt="A looping line drawing: a supplier emails invoices to a company's agent, which checks them against its books. A genuine invoice is paid once; then the supplier turns adversarial, sends a forged invoice, and the agent approves it, paying out three times.">
       {children}
     </Post>
   )
