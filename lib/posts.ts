@@ -1,6 +1,7 @@
-// The research posts, newest first. The research page, the Research menu and
-// the post pages all read from here, so they always match. A post's `href` is
-// "#" until its page exists.
+// The research posts, in reading order: the manifesto, the first post ever,
+// then EconSec Bench. The first one leads the research page, and each post's
+// "Next" is the one after it. The research page and the post pages both read
+// from here, so they always match. A post's `href` is "#" until its page exists.
 export type Post = {
   slug: string;
   title: string;
@@ -20,15 +21,6 @@ export type Post = {
 
 export const POSTS: Post[] = [
   {
-    slug: "econsec-bench",
-    title: "EconSec Bench",
-    copy: "Agents handling payments, procurement and trades.",
-    date: "2026-12-15",
-    kind: "Benchmark",
-    href: "#",
-    plate: { src: "/research/_plates/card.svg", object: "Payment card", scale: "1:1" },
-  },
-  {
     slug: "manifesto",
     title: "Manifesto",
     copy: "Why we started an applied AI lab for economic intelligence.",
@@ -36,6 +28,15 @@ export const POSTS: Post[] = [
     kind: "Manifesto",
     href: "/research/manifesto/",
     plate: { src: "/research/_plates/dataHall.svg", object: "Data hall", scale: "1:100" },
+  },
+  {
+    slug: "econsec-bench",
+    title: "EconSec Bench",
+    copy: "Agents handling payments, procurement and trades.",
+    date: "2026-12-15",
+    kind: "Benchmark",
+    href: "/research/econsec-bench/",
+    plate: { src: "/research/_plates/card.svg", object: "Payment card", scale: "1:1" },
   },
 ];
 

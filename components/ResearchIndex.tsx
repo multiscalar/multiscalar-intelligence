@@ -7,7 +7,7 @@ import site from "./site.module.css";
 import styles from "./research.module.css";
 
 // The research page: plates. A header (the page's name, and filters by
-// kind); the newest post as a large plate with its words beside it; then the
+// kind); the first post in lib/posts.ts as a large plate with its words beside it; then the
 // rest three to a row, each under its plate. Filtered, only the grid.
 
 const KINDS = ["All", ...new Set(POSTS.map((p) => p.kind))];
@@ -93,7 +93,7 @@ const named = (name: string) => ({ viewTransitionName: name }) as React.CSSPrope
 export default function ResearchIndex() {
   const [kind, setKindNow] = useState("All");
   const setKind = (k: string) => k !== kind && choose(setKindNow, k);
-  // All posts: the newest leads, large. Filtered: just the grid.
+  // All posts: the first leads, large. Filtered: just the grid.
   const all = kind === "All";
   const posts = all ? POSTS : POSTS.filter((p) => p.kind === kind);
   const lead = all ? posts[0] : undefined;
