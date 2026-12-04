@@ -63,7 +63,12 @@ export const LOGOS: Logo[] = [
     src: "/logos/together-ai.png",
     height: 22,
     group: "partner",
-    quote: placeholder("Together AI"),
+    // PLACEHOLDER text and role: the portrait and name are real.
+    quote: {
+      ...placeholder("Together AI"),
+      name: "Federico Bianchi",
+      photo: "/people/federico-bianchi.webp",
+    },
   },
   { name: "Fulcrum", src: "/logos/fulcrum.svg", height: 15 },
 ];
