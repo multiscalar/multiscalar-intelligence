@@ -51,7 +51,10 @@ This is why we're proud to present EconSecBench: the first benchmark for economi
 
 In EconSecBench, an agent works for a company, with access to an email inbox as well as tools to look up records, approve and pay bills, issue refunds, change orders and subscriptions, and do anything else that is relevant to the given task. These tools are intentionally adapted from existing MCP servers of real SaaS products, namely Ramp, Stripe, Odoo, Xero, and Shopify.
 
-However, we made generic versions so that (a) we can fully implement and control the backend (b) we can keep the same interface across similar products.
+However, we made generic versions so that:
+
+1. we can fully implement and control the backend
+2. we can keep the same interface across similar products.
 
 We then made 48 in-depth scenarios across sales, procurement, logistics, retail, billing and accounting. In each one, a counterparty has a request for the agent, which may or may not be supported by the company's records. Almost all of our engineering effort went into crafting each scenario to be as robust and realistic as possible.
 

@@ -158,6 +158,12 @@
   padding-left: 1.2em;
 }
 
+/* Numbered points take the accent on their numbers. */
+.body > ol > li::marker {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
 .body sup {
   line-height: 0;
 }
