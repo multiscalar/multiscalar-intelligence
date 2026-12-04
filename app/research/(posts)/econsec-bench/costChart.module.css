@@ -1,0 +1,233 @@
+/* The redrawn cost chart. Tokens (--ink, --ink-soft, --line, --accent,
+   --paper) come from site.module.css .page. */
+
+.figure {
+  margin: 2.4em 0 !important;
+}
+
+.head {
+  margin-bottom: 28px;
+}
+
+.kicker {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.2;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.lede {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.frontier {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 1400ms cubic-bezier(0.55, 0.1, 0.35, 1) 900ms;
+  pointer-events: none;
+}
+
+.seen .frontier {
+  stroke-dashoffset: 0;
+}
+
+.frontierLabel {
+  font-size: 12px;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 500ms ease 2100ms;
+}
+
+.seen .frontierLabel {
+  opacity: 1;
+}
+
+.lead .dot {
+  fill: var(--accent);
+}
+
+.frame {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font-family: inherit;
+}
+
+.svg text {
+  font-family: inherit;
+}
+
+.corner {
+  fill: var(--accent);
+  fill-opacity: 0;
+  transition: fill-opacity 900ms ease;
+}
+
+.seen .corner {
+  fill-opacity: 0.09;
+}
+
+.cornerLabel {
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  fill: var(--accent);
+  opacity: 0;
+  transition: opacity 600ms ease 500ms;
+}
+
+.seen .cornerLabel {
+  opacity: 1;
+}
+
+.grid {
+  stroke: var(--line);
+  stroke-width: 1;
+  stroke-dasharray: 2 4;
+}
+
+.axis {
+  stroke: var(--ink-soft);
+  stroke-width: 1;
+}
+
+.tick {
+  font-size: 12px;
+  fill: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.axisTitle {
+  font-size: 13px;
+  fill: var(--ink-soft);
+}
+
+.guide line {
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  pointer-events: none;
+}
+
+/* Points: fade and drop in, cheapest first. */
+.point {
+  cursor: default;
+  outline: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 500ms ease,
+    transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.seen .point {
+  opacity: 1;
+  transform: none;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.dot {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2;
+  transition:
+    fill 160ms ease,
+    r 160ms ease;
+}
+
+.label {
+  font-size: 13px;
+  fill: var(--ink);
+  transition: opacity 160ms ease;
+  pointer-events: none;
+}
+
+.seen .point.dim {
+  opacity: 0.3;
+  transition-delay: 0ms !important;
+}
+
+.on .dot {
+  fill: var(--accent);
+}
+
+.point:focus-visible .dot {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.tip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 16px));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 190px;
+  padding: 10px 12px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tip strong {
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+
+.tip b {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption {
+  margin-top: 14px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corner,
+  .cornerLabel,
+  .frontier,
+  .frontierLabel,
+  .point {
+    transition: none;
+  }
+}

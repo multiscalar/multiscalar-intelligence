@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import styles from "./figures.module.css";
 
 // The EconSec post's figures. The scenario diagram and the attack exchange are
-// drawn here in the site's ink and accent; the cost chart is still the paper's
-// figure (b) as a PNG until we redraw it from the run's numbers.
+// drawn here in the site's ink and accent; the cost chart lives in CostChart.tsx.
 
 function Figure({ caption, children }: { caption: ReactNode; children: ReactNode }) {
   return (
@@ -144,20 +143,6 @@ export function AttackExample() {
           <span className={styles.outcomeNote}>4 desks paid for, never delivered</span>
         </li>
       </ol>
-    </Figure>
-  );
-}
-
-export function CostChart() {
-  return (
-    <Figure caption="Operator success under attack against the mean cost of a genuine episode. The shaded corner holds the models that are both cheap and hard to fool.">
-      <img
-        className={styles.image}
-        src="/research/econsec-bench/success-vs-cost.png"
-        alt="Scatter plot of operator success in adversarial settings against mean inference cost. Claude Opus 5.5 and GPT-6 Astra lead at about 95% but cost ten times more than DeepSeek V4.1 Flash, Mistral Large 4, MiMo V2.6 Pro and Qwen 3.8 Flash, which sit between 70% and 85%. Gemma 4 trails at about 12%."
-        width={706}
-        height={666}
-      />
     </Figure>
   );
 }
