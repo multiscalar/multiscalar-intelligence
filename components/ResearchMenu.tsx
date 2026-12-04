@@ -1,34 +1,41 @@
 "use client";
 
+// NOT IN USE: the header links straight to /research/ while there are only a
+// few posts. To bring the dropdown back, render <ResearchMenu /> in place of
+// the Research <NavLink> in SiteHeader.tsx (and restore the folding Research
+// section in MobileMenu.tsx from git history).
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { POSTS, formatDate } from "@/lib/posts";
 import styles from "./research-menu.module.css";
 
-// The newest post is featured; the next three fill the Research column. Posts
-// come from lib/posts.ts (placeholders for now). The repo names are
-// PLACEHOLDERS for real repositories (they all point at the GitHub org), and
-// the gray squares hold the place of cover images.
+// The newest post is featured; the next three fill the Research column, each
+// previewed by its plate, the drawing the research page shows for it. Posts
+// come from lib/posts.ts. The repo names are PLACEHOLDERS for real
+// repositories (they all point at the GitHub org).
 export const [latest, ...older] = POSTS;
-export const FEATURED = { ...latest, date: formatDate(latest.date) };
+export const FEATURED = { ...latest, date: formatDate(latest.date), image: latest.plate?.src };
 
 export type Group = {
   label: string;
-  items: { title: string; copy: string; href: string }[];
+  items: { title: string; copy: string; href: string; image?: string }[];
   more: { label: string; href: string };
   repos?: boolean; // GitHub links: open in a new tab, marked with the GitHub glyph
+  hidden?: boolean; // kept here, left out of both menus
 };
 
 export const GROUPS: Group[] = [
   {
     label: "Research",
-    items: older.slice(0, 3),
+    items: older.slice(0, 3).map((p) => ({ title: p.title, copy: p.copy, href: p.href, image: p.plate?.src })),
     more: { label: "All research", href: "/research/" },
   },
   {
     label: "Open source",
     repos: true,
+    hidden: true, // until the real repositories are public
     items: [
       { title: "econsec-bench", copy: "Run the benchmark against your own agents.", href: "https://github.com/multiscalar" },
       { title: "ledger-env", copy: "Environments where agents spend, invoice and reconcile.", href: "https://github.com/multiscalar" },
@@ -135,13 +142,16 @@ export default function ResearchMenu() {
         onBlur={onBlur}
       >
         <Link className={styles.featured} href={FEATURED.href} tabIndex={open ? 0 : -1}>
-          <span className={styles.cover} aria-hidden />
+          <span className={styles.cover} aria-hidden>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {FEATURED.image && <img src={FEATURED.image} alt="" />}
+          </span>
           <span className={styles.featuredTitle}>{FEATURED.title}</span>
           <span className={styles.copy}>{FEATURED.copy}</span>
           <span className={styles.date}>{FEATURED.date}</span>
         </Link>
 
-        {GROUPS.map((group) => {
+        {GROUPS.filter((g) => !g.hidden).map((group) => {
           const external = group.repos
             ? { target: "_blank", rel: "noopener noreferrer" }
             : {};
@@ -162,7 +172,10 @@ export default function ResearchMenu() {
                           <path d={GITHUB} fill="currentColor" />
                         </svg>
                       ) : (
-                        <span className={styles.thumb} aria-hidden />
+                        <span className={styles.thumb} aria-hidden>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          {item.image && <img src={item.image} alt="" loading="lazy" />}
+                        </span>
                       )}
                       <span>
                         <span className={styles.itemTitle}>{item.title}</span>

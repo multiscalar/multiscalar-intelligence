@@ -4,23 +4,15 @@ import Link from "next/link";
 import Mark from "@/components/Mark";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FEATURED, GITHUB, GROUPS } from "@/components/ResearchMenu";
 import styles from "./mobile-menu.module.css";
 
 // Phones only: the header's links fold into a menu (burger) button that opens a
-// full screen panel: Research and Open source, which start folded and slide
-// open to show what the desktop Research panel holds (the latest
-// posts, the repositories), then Company and Contact. The page
-// behind stops scrolling; Esc, the close button or following a link closes it,
-// and Tab stays inside while it is open.
-
-const [research, openSource] = GROUPS;
+// full screen panel with Research, Company and Contact. The page behind stops
+// scrolling; Esc, the close button or following a link closes it, and Tab
+// stays inside while it is open.
 
 export default function MobileMenu() {
   const [open, setOpen] = useState(false);
-  // Which of the folding sections are open.
-  const [unfolded, setUnfolded] = useState<Record<string, boolean>>({});
-  const fold = (key: string) => setUnfolded((u) => ({ ...u, [key]: !u[key] }));
   const pathname = usePathname() ?? "";
   const button = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -28,11 +20,6 @@ export default function MobileMenu() {
 
   // A new page closes the menu.
   useEffect(() => setOpen(false), [pathname]);
-
-  // The menu opens folded each time.
-  useEffect(() => {
-    if (!open) setUnfolded({});
-  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -122,82 +109,18 @@ export default function MobileMenu() {
 
         <div className={styles.body}>
           <section className={styles.section} style={{ "--i": 0 } as React.CSSProperties}>
-            <button
-              type="button"
-              className={styles.head}
-              aria-expanded={!!unfolded.research}
-              aria-controls="menu-research"
-              data-current={current("/research") ? "" : undefined}
-              onClick={() => fold("research")}
-              tabIndex={tab}
-            >
+            <Link className={styles.head} href="/research/" aria-current={current("/research")} tabIndex={tab} onClick={go}>
               Research
-              <span className={styles.sign} aria-hidden />
-            </button>
-            <div className={styles.fold} data-open={unfolded.research || undefined}>
-              <ul id="menu-research" className={styles.list} inert={!unfolded.research}>
-                <li>
-                  <Link href={FEATURED.href} tabIndex={tab} onClick={go}>
-                    <span className={styles.title}>{FEATURED.title}</span>
-                    <span className={styles.meta}>{FEATURED.date}</span>
-                  </Link>
-                </li>
-                {research.items.map((item) => (
-                  <li key={item.href + item.title}>
-                    <Link href={item.href} tabIndex={tab} onClick={go}>
-                      <span className={styles.title}>{item.title}</span>
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link className={styles.all} href={research.more.href} tabIndex={tab} onClick={go}>
-                    {research.more.label}
-                  </Link>
-                </li>
-              </ul>
-            </div>
+            </Link>
           </section>
 
           <section className={styles.section} style={{ "--i": 1 } as React.CSSProperties}>
-            <button
-              type="button"
-              className={styles.head}
-              aria-expanded={!!unfolded.code}
-              aria-controls="menu-code"
-              onClick={() => fold("code")}
-              tabIndex={tab}
-            >
-              Open source
-              <span className={styles.sign} aria-hidden />
-            </button>
-            <div className={styles.fold} data-open={unfolded.code || undefined}>
-              <ul id="menu-code" className={styles.list} inert={!unfolded.code}>
-                {openSource.items.map((item) => (
-                  <li key={item.title}>
-                    <a className={styles.repo} href={item.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
-                      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden>
-                        <path d={GITHUB} fill="currentColor" />
-                      </svg>
-                      <span className={styles.title}>{item.title}</span>
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a className={styles.all} href={openSource.more.href} target="_blank" rel="noopener noreferrer" tabIndex={tab}>
-                    {openSource.more.label}
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <section className={styles.section} style={{ "--i": 2 } as React.CSSProperties}>
             <Link className={styles.head} href="/company/" aria-current={current("/company")} tabIndex={tab} onClick={go}>
               Company
             </Link>
           </section>
 
-          <section className={styles.section} style={{ "--i": 3 } as React.CSSProperties}>
+          <section className={styles.section} style={{ "--i": 2 } as React.CSSProperties}>
             <Link className={styles.head} href="/contact/" aria-current={current("/contact")} tabIndex={tab} onClick={go}>
               Contact
             </Link>

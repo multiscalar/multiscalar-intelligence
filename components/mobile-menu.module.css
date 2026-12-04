@@ -94,7 +94,7 @@
   border-bottom: 1px solid var(--line);
 }
 
-/* A section's row: a link (Company) or a button that folds its list open. */
+/* A section's row: one link, set large. */
 .head {
   all: unset;
   box-sizing: border-box;
@@ -130,122 +130,10 @@
   outline-offset: -2px;
 }
 
-.head[aria-current="page"],
-.head[data-current] {
+.head[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 5px;
-}
-
-/* Plus when folded, minus when open. */
-.sign {
-  position: relative;
-  width: 14px;
-  height: 14px;
-  flex: none;
-}
-
-.sign::before,
-.sign::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 1.5px;
-  margin-top: -0.75px;
-  background: currentColor;
-  transition: transform 0.15s ease-out;
-}
-
-.sign::after {
-  transform: rotate(90deg);
-}
-
-.head[aria-expanded="true"] .sign::after {
-  transform: rotate(0deg);
-}
-
-/* A section's list slides open: its height eases from nothing to its own,
-   its items fading in a beat behind. */
-.fold {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.fold[data-open] {
-  grid-template-rows: 1fr;
-}
-
-.fold > .list {
-  min-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  translate: 0 -6px;
-  transition:
-    opacity 0.2s ease,
-    translate 0.2s ease;
-}
-
-.fold[data-open] > .list {
-  opacity: 1;
-  translate: 0 0;
-  transition:
-    opacity 0.25s ease 0.06s,
-    translate 0.25s ease 0.06s;
-}
-
-.list {
-  list-style: none;
-  margin: 0;
-  padding: 0 var(--inset);
-  display: grid;
-  gap: 14px;
-}
-
-/* The space under an open list rides inside the fold, so it closes too. */
-.list::after {
-  content: "";
-  height: 10px;
-}
-
-.all {
-  display: inline-block !important;
-  margin-top: 4px;
-  font-size: 15px;
-  border-bottom: 1px solid currentColor;
-  padding-bottom: 1px;
-}
-
-.list a {
-  display: block;
-}
-
-.title {
-  display: block;
-  font-size: 16px;
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-
-.meta {
-  display: block;
-  margin-top: 3px;
-  font-size: 13px;
-  color: var(--ink-soft);
-}
-
-.repo {
-  display: grid !important;
-  grid-template-columns: 15px minmax(0, 1fr);
-  gap: 10px;
-  align-items: start;
-}
-
-.repo svg {
-  display: block;
-  margin-top: 3px;
 }
 
 /* Opening the menu, its rows arrive in turn: a short fade and rise. */
@@ -262,12 +150,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sign::after,
   .panel,
-  .panel[data-open],
-  .fold,
-  .fold > .list,
-  .fold[data-open] > .list {
+  .panel[data-open] {
     transition: none;
   }
 
