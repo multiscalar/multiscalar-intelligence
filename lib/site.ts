@@ -5,7 +5,7 @@ export const CAREERS_EMAIL = EMAIL;
 
 // "partner": a current research partner or affiliation (confirmed by the
 // founders). "background": where the founding team worked before Multiscalar.
-// Fulcrum has no group yet: its relationship isn't recorded, so the company
+// Lametus has no group yet: its relationship isn't recorded, so the company
 // page leaves it out until it's confirmed.
 // photo: a square portrait in public/ (shown in black and white), or
 // "placeholder" for a gray square until there is one. Leave it out for none.
@@ -70,5 +70,6 @@ export const LOGOS: Logo[] = [
       photo: "/people/federico-bianchi.webp",
     },
   },
-  { name: "Fulcrum", src: "/logos/fulcrum.svg", height: 15 },
+  // From lametus.it, the only size the site serves (191 x 144).
+  { name: "Lametus", src: "/logos/lametus.png", height: 36 },
 ];
