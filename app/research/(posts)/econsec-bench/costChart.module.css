@@ -1,5 +1,5 @@
-/* The cost chart, drawn like the lead drawings: ink hairlines, soft ink for
-   dimensions, the accent for the frontier and the region. Tokens (--ink,
+/* The cost chart, drawn like the lead drawings: ink hairlines, the accent
+   for the frontier and the region. Tokens (--ink,
    --ink-soft, --line, --accent, --paper) come from site.module.css .page. */
 
 .figure {
@@ -98,7 +98,7 @@
   opacity: 1;
 }
 
-/* ---------- Frontier and dimensions ---------- */
+/* ---------- Frontier ---------- */
 
 .frontier {
   fill: none;
@@ -112,37 +112,6 @@
 
 .seen .frontier {
   stroke-dashoffset: 0;
-}
-
-.dims {
-  opacity: 0;
-  transition: opacity 600ms ease 2000ms;
-  pointer-events: none;
-}
-
-.seen .dims {
-  opacity: 1;
-}
-
-.ext {
-  stroke: var(--ink-soft);
-  stroke-width: 0.6;
-}
-
-.dim {
-  stroke: var(--ink-soft);
-  stroke-width: 0.8;
-}
-
-.tickMark {
-  stroke: var(--ink);
-  stroke-width: 1.2;
-}
-
-.dimText {
-  font-size: 13px;
-  fill: var(--ink);
-  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Points ---------- */
@@ -271,7 +240,6 @@
 @media (prefers-reduced-motion: reduce) {
   .region,
   .frontier,
-  .dims,
   .point {
     transition: none;
   }

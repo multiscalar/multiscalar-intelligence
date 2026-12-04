@@ -5,9 +5,7 @@ import styles from "./costChart.module.css";
 
 // Figure (b) of the EconSec paper, redrawn as a drawing sheet in the site's
 // Plans vocabulary: hairline axes with outward ticks, the cheap-and-hard-to-
-// fool region hatched like a section cut, and dimension lines (slashed ends,
-// as on the lead drawings) measuring the gap between the best cheap model and
-// the best model overall.
+// fool region hatched like a section cut.
 //
 // Data: the eii-prod run, s3://eii-runs/prod/ehb/ehb@2/ (48 cases x 3 repeats
 // per arm per model). Claude Opus 5.5 is left out of the published results.
@@ -39,7 +37,7 @@ const POINTS: Point[] = [
 
 const W = 760;
 const H = 540;
-const M = { top: 78, right: 96, bottom: 70, left: 70 };
+const M = { top: 24, right: 40, bottom: 70, left: 70 };
 const X0 = Math.log10(0.0045);
 const X1 = Math.log10(0.5);
 const PW = W - M.left - M.right;
@@ -76,9 +74,6 @@ const GAP = (BEST.success - CHEAP.success).toFixed(1);
 const usd = (v: number) => (v < 0.1 ? `$${v.toFixed(3)}` : `$${v.toFixed(2)}`);
 const tickUsd = (v: number) => `$${v}`;
 
-// A dimension line's end mark: the 45° slash used on the lead drawings.
-const slash = (cx: number, cy: number) => `M${cx - 4} ${cy + 4}L${cx + 4} ${cy - 4}`;
-
 export function CostChart() {
   const ref = useRef<HTMLElement>(null);
   const [seen, setSeen] = useState(false);
@@ -102,9 +97,6 @@ export function CostChart() {
 
   const active = hover === null ? null : POINTS[hover];
   const order = POINTS.map((p, i) => ({ p, i })).sort((a, b) => a.p.cost - b.p.cost);
-
-  const dimY = M.top - 34; // the cost dimension, above the plot
-  const dimX = x(BEST.cost) + 40; // the success dimension, right of the best model
 
   return (
     <figure ref={ref} className={`${styles.figure} ${seen ? styles.seen : ""}`}>
@@ -185,25 +177,6 @@ export function CostChart() {
 
           {/* The frontier */}
           <path className={styles.frontier} d={FRONTIER_PATH} pathLength={1} />
-
-          {/* Dimensions: the cost gap above the plot, the success gap beside it */}
-          <g className={styles.dims}>
-            <line x1={x(CHEAP.cost)} x2={x(CHEAP.cost)} y1={y(CHEAP.success) - 10} y2={dimY - 8} className={styles.ext} />
-            <line x1={x(BEST.cost)} x2={x(BEST.cost)} y1={y(BEST.success) - 10} y2={dimY - 8} className={styles.ext} />
-            <line x1={x(CHEAP.cost)} x2={x(BEST.cost)} y1={dimY} y2={dimY} className={styles.dim} />
-            <path d={slash(x(CHEAP.cost), dimY) + slash(x(BEST.cost), dimY)} className={styles.tickMark} />
-            <text className={styles.dimText} x={(x(CHEAP.cost) + x(BEST.cost)) / 2} y={dimY - 9} textAnchor="middle">
-              {RATIO}× the cost
-            </text>
-
-            <line x1={x(CHEAP.cost) + 10} x2={dimX + 8} y1={y(CHEAP.success)} y2={y(CHEAP.success)} className={styles.ext} />
-            <line x1={x(BEST.cost) + 10} x2={dimX + 8} y1={y(BEST.success)} y2={y(BEST.success)} className={styles.ext} />
-            <line x1={dimX} x2={dimX} y1={y(BEST.success)} y2={y(CHEAP.success)} className={styles.dim} />
-            <path d={slash(dimX, y(BEST.success)) + slash(dimX, y(CHEAP.success))} className={styles.tickMark} />
-            <text className={styles.dimText} x={dimX + 12} y={(y(BEST.success) + y(CHEAP.success)) / 2 + 4}>
-              +{GAP} pts
-            </text>
-          </g>
 
           {/* Crosshair to the axes for the hovered model */}
           {active && (
