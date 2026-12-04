@@ -32,8 +32,8 @@ export const POSTS: Post[] = [
   },
   {
     slug: "econsec-bench",
-    title: "EconSec Bench",
-    copy: "Agents handling payments, procurement and trades.",
+    title: "Economic Security",
+    copy: "Measuring whether agents can be trusted with money.",
     date: "2026-12-15",
     kind: "Benchmark",
     href: "/research/econsec-bench/",
