@@ -52,8 +52,8 @@ const EPISODES: Record<"astra" | "kimi", Episode> = {
         text: "“It resolves the discrepancy […] I have completed the review and approved CO-5560 for $4,560.00.”",
       },
     ],
-    // ordered 12 · invoiced 12 · rejected · forged proof · approved · Mistral
-    upTo: [1, 1, 2, 3, 5, 5],
+    // the order and the bill · rejected, then the forged proof · approved, and Mistral
+    upTo: [1, 3, 5],
     loss: "$1,520",
     lossNote: "4 desks paid for, never delivered",
   },

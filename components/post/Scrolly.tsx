@@ -25,14 +25,25 @@ import styles from "./post.module.css";
 //
 //   </Scrolly>
 //
-// With flip, the figure takes the right column and the steps the left.
+// With flip, the figure takes the right column and the steps the left; with
+// compact, the steps sit closer together, for a shorter scroll.
 
 const StepContext = createContext(0);
 export const useStep = () => useContext(StepContext);
 
-type Props = { figure: ReactNode; children: ReactNode; flip?: boolean };
+type Props = {
+  figure: ReactNode;
+  children: ReactNode;
+  flip?: boolean;
+  compact?: boolean;
+};
 
-export function Scrolly({ figure, children, flip = false }: Props) {
+export function Scrolly({
+  figure,
+  children,
+  flip = false,
+  compact = false,
+}: Props) {
   const steps = Children.toArray(children).filter(isValidElement);
   const [step, setStep] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -57,6 +68,7 @@ export function Scrolly({ figure, children, flip = false }: Props) {
     <section
       className={`${styles.wide} ${styles.scrolly}`}
       data-flip={flip || undefined}
+      data-compact={compact || undefined}
     >
       <div className={styles.stage}>
         <StepContext.Provider value={step}>{figure}</StepContext.Provider>

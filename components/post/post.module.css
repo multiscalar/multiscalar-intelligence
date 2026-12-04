@@ -295,6 +295,16 @@
   margin: 0;
 }
 
+/* Compact: shorter steps, so the figure plays out in less scroll. */
+.scrolly[data-compact] .step {
+  min-height: 50vh;
+}
+
+.scrolly[data-compact] .steps {
+  padding-top: 25vh;
+  padding-bottom: 25vh;
+}
+
 /* Flipped: the figure on the right, the steps on the left. */
 .scrolly[data-flip] .stage {
   order: 2;
