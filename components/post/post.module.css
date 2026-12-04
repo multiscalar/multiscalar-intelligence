@@ -295,6 +295,17 @@
   margin: 0;
 }
 
+/* Two scrollies in a row read as one: no rules or gap between them. */
+.body > .scrolly:has(+ .scrolly) {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.body > .scrolly + .scrolly {
+  margin-top: 0;
+  border-top: 0;
+}
+
 /* Compact: shorter steps, so the figure plays out in less scroll. */
 .scrolly[data-compact] .step {
   min-height: 50vh;
@@ -310,6 +321,7 @@
   order: 2;
   border-right: 0;
   border-left: 1px solid var(--line);
+  margin-left: -1px; /* on the same line as an unflipped stage's rule */
 }
 
 .scrolly[data-flip] .steps {

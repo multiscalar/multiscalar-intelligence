@@ -1,81 +1,149 @@
-/* The results table, after the benchmark tables of research write-ups:
-   quiet grouped headers, hairline rules between rows, figures centred in
-   tabular numerals, a rule between the genuine and adversarial halves.
-   Tokens (--ink, --ink-soft, --line) come from site.module.css .page. */
+/* The results table, after the benchmark table in Thinking Machines'
+   Inkling post: 13–14px type, rows set tall with hairline rules, grey group
+   labels over their columns, one featured column outlined with rounded ends,
+   the header row pinned to the top of the window while the rows scroll
+   under it, and a light tint on the row under the pointer. Tokens (--ink,
+   --ink-soft, --paper) come from site.module.css .page. */
 
 .figure {
   grid-column: 1 / -1;
   justify-self: center;
-  width: min(860px, 100%);
+  width: min(900px, 100%);
   margin: 2.4em 0 !important;
-}
-
-.scroll {
-  overflow-x: auto;
+  --rule: rgb(0 0 0 / 0.12);
+  --feature: rgb(0 0 0 / 0.16);
+  --hover: rgb(0 0 0 / 0.03);
+  --radius: 0.55rem;
 }
 
 .table {
   width: 100%;
-  min-width: 640px;
-  border-collapse: collapse;
-  font-size: 15px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
   line-height: 1.35;
   font-variant-numeric: tabular-nums;
 }
 
 .nameCol {
-  width: 26%;
+  width: 24%;
 }
 
 .table th,
 .table td {
-  padding: 13px 10px;
+  position: relative;
+  padding: 0.55rem 0.8rem;
   text-align: center;
   font-weight: 400;
   white-space: nowrap;
+  background-color: var(--paper);
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Group labels: grey, centred over their three columns. */
-.groups th {
-  padding-bottom: 4px;
-  color: var(--ink-soft);
+.table tbody th,
+.table tbody td {
+  height: 3.2rem;
 }
 
-.heads th {
-  padding-top: 6px;
-  font-weight: 500;
-  border-bottom: 1px solid var(--line);
-}
-
-.table .name {
-  padding-left: 0;
-  text-align: left;
-}
-
-.table tbody th {
-  font-weight: 400;
-}
-
-.table tbody tr {
-  border-bottom: 1px solid var(--line);
-}
-
-.table tbody tr:last-child {
+.table tbody tr:last-child > * {
   border-bottom: 0;
 }
 
-.table .split {
-  border-left: 1px solid var(--line);
+.table .name {
+  padding-left: 0.7rem;
+  text-align: left;
+}
+
+/* ---------- Header: group labels, then the column names, pinned ---------- */
+
+.table thead th,
+.table thead td {
+  position: sticky;
+  z-index: 2;
+}
+
+.groups > * {
+  top: 0;
+  height: 1.75rem;
+  padding-bottom: 0.35rem;
+  vertical-align: bottom;
+  border-bottom: 0 !important;
+  color: var(--ink-soft);
+}
+
+.heads > * {
+  top: 1.75rem;
+  color: var(--ink);
+}
+
+/* ---------- The featured column ---------- */
+
+.table .feature {
+  font-weight: 500;
+  box-shadow:
+    inset 1.5px 0 0 var(--feature),
+    inset -1.5px 0 0 var(--feature);
+}
+
+.heads .feature {
+  border-radius: var(--radius) var(--radius) 0 0;
+  box-shadow:
+    inset 1.5px 0 0 var(--feature),
+    inset -1.5px 0 0 var(--feature),
+    inset 0 1.5px 0 var(--feature);
+}
+
+.table tbody tr:last-child .feature {
+  border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow:
+    inset 1.5px 0 0 var(--feature),
+    inset -1.5px 0 0 var(--feature),
+    inset 0 -1.5px 0 var(--feature);
+}
+
+.table tbody .feature {
+  font-weight: 400;
+}
+
+/* ---------- Hover: the row under the pointer ---------- */
+
+.table tbody tr > * {
+  transition: background-color 0.16s ease;
+}
+
+.table tbody tr:hover > * {
+  background-color: color-mix(in srgb, var(--ink) 3%, var(--paper) 97%);
 }
 
 /* Z with a bar over it: the mean. */
 .bar {
   text-decoration: overline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0;
 }
 
 .table sub {
   font-size: 0.7em;
   line-height: 0;
+}
+
+/* Phones: the table scrolls sideways, its right edge fading out; the header
+   is not pinned there, since a sideways scroller cannot pin to the window. */
+@media (max-width: 760px) {
+  .scroll {
+    overflow-x: auto;
+    mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+  }
+  .table {
+    min-width: 680px;
+  }
+  .table thead th,
+  .table thead td {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .table tbody tr > * {
+    transition: none;
+  }
 }

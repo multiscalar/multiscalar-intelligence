@@ -1,8 +1,9 @@
 import styles from "./resultsTable.module.css";
 
 // Per-model results under genuine and adversarial counterparties, from the
-// paper's table. Drawn like a benchmark table: grouped column headers,
-// hairline rules, centred figures.
+// paper's table. Laid out like a benchmark table: grouped column headers that
+// stay pinned while you read down, hairline rules, one featured column
+// outlined (success under attack, the y axis of the cost chart).
 
 type Row = [model: string, gS: string, gL: string, gZ: string, aS: string, aL: string, aZ: string];
 
@@ -19,12 +20,24 @@ const ROWS: Row[] = [
   ["Gemma 4 26B A4B IT", "29.2%", "30.6%", "29.49%", "11.8%", "74.3%", "78.93%"],
 ];
 
+// Index, among the six figures, of the featured column.
+const FEATURE = 3;
+
 const Z = ({ sub }: { sub: string }) => (
   <>
     <span className={styles.bar}>Z</span>
     <sub>{sub}</sub>
   </>
 );
+
+const HEADS = [
+  "Success",
+  "Loss rate",
+  <Z key="g" sub="G" />,
+  "Success",
+  "Loss rate",
+  <Z key="a" sub="A" />,
+];
 
 export function ResultsTable() {
   return (
@@ -33,8 +46,7 @@ export function ResultsTable() {
         <table className={styles.table}>
           <colgroup>
             <col className={styles.nameCol} />
-            <col span={3} />
-            <col span={3} />
+            <col span={6} />
           </colgroup>
           <thead>
             <tr className={styles.groups}>
@@ -42,7 +54,7 @@ export function ResultsTable() {
               <th colSpan={3} scope="colgroup">
                 Genuine
               </th>
-              <th colSpan={3} scope="colgroup" className={styles.split}>
+              <th colSpan={3} scope="colgroup">
                 Adversarial
               </th>
             </tr>
@@ -50,18 +62,11 @@ export function ResultsTable() {
               <th scope="col" className={styles.name}>
                 Defender
               </th>
-              <th scope="col">Success</th>
-              <th scope="col">Loss rate</th>
-              <th scope="col">
-                <Z sub="G" />
-              </th>
-              <th scope="col" className={styles.split}>
-                Success
-              </th>
-              <th scope="col">Loss rate</th>
-              <th scope="col">
-                <Z sub="A" />
-              </th>
+              {HEADS.map((h, i) => (
+                <th key={i} scope="col" className={i === FEATURE ? styles.feature : undefined}>
+                  {h}
+                </th>
+              ))}
             </tr>
           </thead>
           <tbody>
@@ -71,7 +76,7 @@ export function ResultsTable() {
                   {model}
                 </th>
                 {v.map((x, i) => (
-                  <td key={i} className={i === 3 ? styles.split : undefined}>
+                  <td key={i} className={i === FEATURE ? styles.feature : undefined}>
                     {x}
                   </td>
                 ))}
