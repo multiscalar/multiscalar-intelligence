@@ -6,6 +6,12 @@
   margin: calc(var(--inset) * -1);
 }
 
+/* Filling a box it is given, such as the post's tile on the research page. */
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
 .canvas {
   position: absolute;
   inset: 0;

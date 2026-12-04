@@ -108,6 +108,13 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* A live plate: the post's animation on the page's own paper, edge to edge. */
+.live {
+  background: var(--paper);
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+}
+
 a:hover .plate {
   background: #e4e4df;
 }

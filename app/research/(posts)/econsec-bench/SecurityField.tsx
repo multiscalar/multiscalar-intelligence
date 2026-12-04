@@ -85,7 +85,7 @@ const CHECK = 0.8;
 const PAY_STEP = 0.3;
 const PAY_TRAVEL = 1.1;
 
-export function SecurityField() {
+export function SecurityField({ fill = false }: { fill?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -358,7 +358,7 @@ export function SecurityField() {
   }, []);
 
   return (
-    <div className={styles.field}>
+    <div className={fill ? styles.fill : styles.field}>
       <canvas ref={canvasRef} className={styles.canvas} />
     </div>
   );

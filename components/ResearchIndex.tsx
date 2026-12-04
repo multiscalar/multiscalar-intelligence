@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { POSTS, formatDate, type Post } from "@/lib/posts";
+import { SecurityField } from "@/app/research/(posts)/econsec-bench/SecurityField";
 import site from "./site.module.css";
 import styles from "./research.module.css";
 
@@ -15,8 +16,19 @@ const plural = (k: string) => (k === "All" || k === "Manifesto" ? k : `${k}s`);
 
 // A post's plate: its drawing on a tile, captioned like a drawing sheet with
 // the object and its scale. Gray, uncaptioned, until the post has one.
+// A post with a live figure shows that instead: its lead animation, playing.
+const LIVE = { econsec: SecurityField };
+
 function Plate({ post }: { post: Post }) {
   const p = post.plate;
+  if (post.live) {
+    const Live = LIVE[post.live];
+    return (
+      <span className={`${styles.plate} ${styles.live}`}>
+        <Live fill />
+      </span>
+    );
+  }
   return (
     <span className={styles.plate}>
       {p && (
