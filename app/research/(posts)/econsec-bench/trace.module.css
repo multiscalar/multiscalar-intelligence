@@ -1,0 +1,172 @@
+/* The Results examples: text in one column, the episode replaying in the
+   other, sides swapping from one example to the next. Tokens (--ink,
+   --ink-soft, --line, --accent, --paper) come from site.module.css .page. */
+
+.example {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(1120px, 100%);
+  margin: 2.4em 0 !important;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+}
+
+.example[data-flip] .text {
+  order: 2;
+}
+
+.text > * {
+  margin: 0 0 1.1em;
+}
+
+.text > :last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- The thread ---------- */
+
+.trace {
+  padding: 22px 24px;
+  border-radius: 10px;
+  background: #ecebe6;
+}
+
+/* A fixed window onto the thread; the list slides up as it grows, and the
+   top edge fades once older messages have scrolled past it. */
+.window {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+.window[data-scrolled] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+}
+
+.window[data-still] {
+  height: auto;
+}
+
+.thread {
+  position: relative;
+  transition: transform 600ms cubic-bezier(0.3, 0.1, 0.2, 1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.beat {
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 450ms ease,
+    transform 450ms ease;
+}
+
+.beat[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+.records {
+  background: transparent;
+  border: 1px dashed #c9c6bb;
+}
+
+.who {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.counterparty .who {
+  color: var(--accent);
+}
+
+.agent .who {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.said {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.records .said {
+  color: var(--ink-soft);
+}
+
+.attachment {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.file {
+  display: block;
+  color: var(--accent);
+}
+
+.outcome {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 2px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.outcome[data-shown] {
+  opacity: 1;
+}
+
+.outcome strong {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.outcomeNote {
+  margin-left: auto;
+  text-align: right;
+}
+
+/* ---------- Narrow screens: text first, then the thread ---------- */
+
+@media (max-width: 900px) {
+  .example {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .example[data-flip] .text {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .outcome,
+  .thread {
+    transition: none;
+  }
+}
