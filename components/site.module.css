@@ -424,7 +424,8 @@
   border-right: 0;
 }
 
-.logos img {
+/* The logo only (> img): a quote's portrait sits in the same cell. */
+.logos li > img {
   display: block;
   width: auto;
   max-width: 100%;
@@ -435,7 +436,7 @@
   transition: opacity 0.2s ease;
 }
 
-.logos li:hover img {
+.logos li:hover > img {
   opacity: 0.8;
 }
 
@@ -739,7 +740,7 @@
     display: none;
   }
 
-  .logos img {
+  .logos li > img {
     height: calc(var(--h) * 0.8);
   }
 
@@ -780,7 +781,7 @@
   .field,
   .button::before,
   .button::after,
-  .logos img {
+  .logos li > img {
     transition: none;
   }
 
