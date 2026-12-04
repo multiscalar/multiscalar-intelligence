@@ -60,6 +60,14 @@
   stroke-dasharray: 4 3;
 }
 
+.regionLabel {
+  font-size: 12px;
+  fill: var(--accent);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+}
+
 .region {
   opacity: 0;
   transition: opacity 700ms ease;

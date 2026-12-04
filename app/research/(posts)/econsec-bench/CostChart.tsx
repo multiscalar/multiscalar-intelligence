@@ -128,6 +128,9 @@ export function CostChart() {
               width={x(REGION.cost) - M.left}
               height={y(REGION.success) - y(100)}
             />
+            <text className={styles.regionLabel} x={M.left + 12} y={y(REGION.success) - 12}>
+              Cheap and hard to fool
+            </text>
           </g>
 
           {/* Axes, ticks outward */}
