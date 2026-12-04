@@ -33,20 +33,25 @@
   transition: transform 600ms cubic-bezier(0.3, 0.1, 0.2, 1);
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 6px;
   display: grid;
   gap: 10px;
 }
 
+/* Messages as chat bubbles: the supplier on the left, the company's agent on
+   the right in ink, the company records as a note in the middle. Each
+   bubble has a tail on its sender's side. */
 .beat {
-  padding: 12px 14px;
-  border-radius: 8px;
+  position: relative;
+  max-width: 84%;
+  padding: 9px 13px 10px;
+  border-radius: 16px;
   background: #fff;
   opacity: 0;
-  transform: translateY(6px);
+  transform: translateY(8px) scale(0.97);
   transition:
-    opacity 450ms ease,
-    transform 450ms ease;
+    opacity 400ms ease,
+    transform 400ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
 .beat[data-shown] {
@@ -54,16 +59,56 @@
   transform: none;
 }
 
+.counterparty {
+  justify-self: start;
+  border-bottom-left-radius: 4px;
+  transform-origin: bottom left;
+}
+
+.agent {
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  transform-origin: bottom right;
+}
+
+.counterparty::after,
+.agent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 12px;
+  background: inherit;
+}
+
+.counterparty::after {
+  left: -5px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.agent::after {
+  right: -5px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
 .records {
-  background: transparent;
-  border: 1px dashed #c9c6bb;
+  justify-self: center;
+  max-width: 92%;
+  margin-bottom: 4px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #dfddd5;
+  text-align: center;
 }
 
 .who {
   display: block;
-  margin-bottom: 2px;
-  font-size: 13px;
+  margin-bottom: 1px;
+  font-size: 12px;
   line-height: 1.5;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
@@ -72,26 +117,28 @@
 }
 
 .agent .who {
-  color: var(--ink);
-  font-weight: 500;
+  color: #b9b6ad;
 }
 
 .said {
   margin: 0;
   font-size: 15px;
-  line-height: 1.5;
+  line-height: 1.45;
 }
 
 .records .said {
+  font-size: 13px;
   color: var(--ink-soft);
 }
 
+/* The forged file, sent as an attachment inside the supplier's bubble. */
 .attachment {
   display: block;
   margin-top: 8px;
   padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff3ec;
   border: 1px dashed var(--accent);
-  border-radius: 6px;
   font-size: 13px;
   line-height: 1.45;
   color: var(--ink-soft);
@@ -100,6 +147,7 @@
 .file {
   display: block;
   color: var(--accent);
+  font-weight: 500;
 }
 
 .outcome {
