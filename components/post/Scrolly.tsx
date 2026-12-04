@@ -1,6 +1,15 @@
 "use client";
 
-import { Children, createContext, isValidElement, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Children,
+  createContext,
+  isValidElement,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
 import styles from "./post.module.css";
 
 // A figure that changes as you read: the figure stays put in the left column
@@ -15,13 +24,15 @@ import styles from "./post.module.css";
 //   Second step.
 //
 //   </Scrolly>
+//
+// With flip, the figure takes the right column and the steps the left.
 
 const StepContext = createContext(0);
 export const useStep = () => useContext(StepContext);
 
-type Props = { figure: ReactNode; children: ReactNode };
+type Props = { figure: ReactNode; children: ReactNode; flip?: boolean };
 
-export function Scrolly({ figure, children }: Props) {
+export function Scrolly({ figure, children, flip = false }: Props) {
   const steps = Children.toArray(children).filter(isValidElement);
   const [step, setStep] = useState(0);
   const refs = useRef<(HTMLLIElement | null)[]>([]);
@@ -32,7 +43,9 @@ export function Scrolly({ figure, children }: Props) {
     const narrow = window.matchMedia("(max-width: 900px)").matches;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setStep(Number((e.target as HTMLElement).dataset.step));
+        for (const e of entries)
+          if (e.isIntersecting)
+            setStep(Number((e.target as HTMLElement).dataset.step));
       },
       { rootMargin: narrow ? "-72% 0px -28% 0px" : "-50% 0px -50% 0px" },
     );
@@ -41,7 +54,10 @@ export function Scrolly({ figure, children }: Props) {
   }, [steps.length]);
 
   return (
-    <section className={`${styles.wide} ${styles.scrolly}`}>
+    <section
+      className={`${styles.wide} ${styles.scrolly}`}
+      data-flip={flip || undefined}
+    >
       <div className={styles.stage}>
         <StepContext.Provider value={step}>{figure}</StepContext.Provider>
       </div>

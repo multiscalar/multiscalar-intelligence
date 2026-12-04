@@ -295,6 +295,17 @@
   margin: 0;
 }
 
+/* Flipped: the figure on the right, the steps on the left. */
+.scrolly[data-flip] .stage {
+  order: 2;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+}
+
+.scrolly[data-flip] .steps {
+  justify-self: end;
+}
+
 /* ---------- Next post ---------- */
 
 .next {
@@ -342,6 +353,11 @@
 
   .stage svg {
     max-height: 40vh;
+  }
+
+  .scrolly[data-flip] .stage {
+    order: 0;
+    border-left: 0;
   }
 
   .step {
