@@ -1,0 +1,243 @@
+/* Careers: the index (roles, then how hiring goes) and each role's page
+   (the role in the post's reading column, then the application). Tokens
+   (--ink, --line, --inset…) come from site.module.css .page. */
+
+/* ---------- How we hire: four steps, in order, in ruled cells ---------- */
+
+.steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  counter-reset: step;
+}
+
+.steps li {
+  padding: 22px var(--inset) calc(var(--inset) * 1.5);
+  counter-increment: step;
+}
+
+.steps li + li {
+  border-left: 1px solid var(--line);
+}
+
+/* The steps are a sequence, so they are numbered. */
+.steps h3 {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.steps h3::before {
+  content: counter(step);
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.steps p {
+  margin: 0;
+  max-width: 24em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- A role's page ---------- */
+
+/* Smaller than a post's title: role names are long. The specialism after
+   the comma takes its own line. */
+h1.roleHeading {
+  font-size: clamp(32px, 3vw, 44px);
+  line-height: 1.08;
+}
+
+.titleTail {
+  display: block;
+}
+
+.facts {
+  margin: 28px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+
+.facts a {
+  margin-left: auto;
+  color: var(--ink);
+}
+
+/* The role's sections in the post's text column, closer to the header and
+   to the application than a post's text is. */
+main .roleBody {
+  padding-block: calc(var(--inset) * 0.5) calc(var(--inset) * 1.5);
+}
+
+.roleBody > :first-child {
+  margin-top: 0;
+}
+
+/* What a role's markdown can hold beyond a post's paragraphs, lists and
+   links: a smaller heading, bold, and a quote set off by a rule like a
+   post's notes. */
+.roleBody > h3 {
+  margin: 1.6em 0 0.4em;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+
+.roleBody strong {
+  font-weight: 600;
+}
+
+.roleBody > blockquote {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--ink);
+  color: var(--ink-soft);
+}
+
+.roleBody > blockquote p {
+  margin: 0;
+}
+
+/* The application: a ruled section, the form in the reading column. */
+.apply {
+  display: grid;
+  grid-template-columns: 1fr min(700px, 100%) 1fr;
+  padding: calc(var(--inset) * 1.5) var(--inset) calc(var(--inset) * 3);
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.apply > * {
+  grid-column: 2;
+}
+
+.apply h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.05;
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
+}
+
+.apply > p {
+  margin: 0 0 32px;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- The CV field ---------- */
+
+/* A box like the other fields; the file input lies over it, invisible, so a
+   click or a dropped file lands on it. */
+.file {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.4;
+  color: #9a978e;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.file > input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file:hover {
+  border-color: #b9b6ab;
+}
+
+.file:focus-within {
+  border-color: var(--ink);
+  background: #fbfbf9;
+}
+
+.file:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.file[data-filled] {
+  color: var(--ink);
+}
+
+.file[data-invalid] {
+  border-color: #c2410c;
+}
+
+.fileName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fileAction {
+  flex: none;
+  font-size: 14px;
+  color: var(--ink);
+  border-bottom: 1px solid currentColor;
+}
+
+/* ---------- Narrower screens ---------- */
+
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .steps li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .steps li:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .steps li + li {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .facts a {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .file {
+    transition: none;
+  }
+}

@@ -44,7 +44,7 @@ export default function Contact() {
               <div>
                 <dt>Careers</dt>
                 <dd>
-                  <Link className={site.plain} href="/company/#roles">
+                  <Link className={site.plain} href="/careers/">
                     See the open roles
                   </Link>
                 </dd>

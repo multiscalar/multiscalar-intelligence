@@ -1,21 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
+import RoleList from "@/components/RoleList";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { EMAIL, LOGOS } from "@/lib/site";
+import { contactHref } from "@/lib/contact";
+import { LOGOS } from "@/lib/site";
 import site from "./site.module.css";
 import styles from "./company.module.css";
-
-// PLACEHOLDER open roles: titles, teams and locations stand in for the real
-// openings. Replace them (or link each to its application page) before launch.
-const ROLES = [
-  { title: "Research Scientist, Multi-Agent RL", team: "Research", location: "London" },
-  { title: "Research Engineer, Environments", team: "Research", location: "London" },
-  { title: "Member of Technical Staff, Evaluations", team: "Evals", location: "London or remote" },
-  { title: "Forward Deployed Engineer", team: "Deployment", location: "London" },
-];
-
-const apply = (title: string) =>
-  `mailto:${EMAIL}?subject=${encodeURIComponent(`Application: ${title}`)}`;
 
 const PARTNERS = LOGOS.filter((l) => l.group === "partner");
 
@@ -68,25 +59,14 @@ export default function Company() {
             <div className={styles.head}>
               <h2 id="roles">Open roles</h2>
               <p>
-                If the role you want isn&rsquo;t listed, write to us at{" "}
-                <a className={site.plain} href={`mailto:${EMAIL}`}>
-                  {EMAIL}
-                </a>
+                If the role you want isn&rsquo;t listed,{" "}
+                <Link className={site.plain} href={contactHref("careers")}>
+                  write to us
+                </Link>
                 .
               </p>
             </div>
-            <ul className={styles.roles}>
-              {ROLES.map((role) => (
-                <li key={role.title}>
-                  <a href={apply(role.title)}>
-                    <span className={styles.roleTitle}>{role.title}</span>
-                    <span className={styles.roleMeta}>{role.team}</span>
-                    <span className={styles.roleMeta}>{role.location}</span>
-                    <span className={styles.apply}>Apply</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <RoleList />
           </section>
         </main>
         <SiteFooter />
