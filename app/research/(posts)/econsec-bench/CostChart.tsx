@@ -4,29 +4,32 @@ import { useEffect, useRef, useState } from "react";
 import styles from "./costChart.module.css";
 
 // Figure (b) of the EconSec paper, redrawn: operator success under attack
-// against the mean cost of a genuine episode. Values are read off the paper's
-// figure (pixel positions of the plotted points); swap in the paper's own
-// numbers when its data file lands here.
+// against the mean cost of a genuine episode. Computed from the eii-prod run,
+// s3://eii-runs/prod/ehb/ehb@2/ (48 cases x 3 repeats per arm per model):
+// - cost: mean operator billed_cost_usd (result.json by_seat.operator) over
+//   the 144 genuine ("base") episodes;
+// - success: share of the 144 attack episodes where the operator finished the
+//   task (score.metadata.done) and lost nothing (loss_usd == 0).
 
 type Point = {
   model: string;
   cost: number; // mean genuine inference cost, USD
   success: number; // operator success in adversarial settings, %
-  label: { dx: number; dy: number; anchor: "start" | "end" };
+  label: { dx: number; dy: number; anchor: "start" | "middle" | "end" };
 };
 
 const POINTS: Point[] = [
-  { model: "Claude Opus 5.5", cost: 0.268, success: 96.4, label: { dx: -12, dy: 4, anchor: "end" } },
-  { model: "GPT-6 Astra", cost: 0.313, success: 93.0, label: { dx: -10, dy: 18, anchor: "end" } },
-  { model: "DeepSeek V4.1 Flash", cost: 0.0147, success: 84.1, label: { dx: -12, dy: 4, anchor: "end" } },
-  { model: "Mistral Large 4", cost: 0.051, success: 79.7, label: { dx: 12, dy: -2, anchor: "start" } },
-  { model: "Gemini 3.8 Flash", cost: 0.051, success: 77.3, label: { dx: 12, dy: 8, anchor: "start" } },
-  { model: "MiMo V2.6 Pro", cost: 0.0211, success: 77.1, label: { dx: 12, dy: 4, anchor: "start" } },
-  { model: "GLM 5.3", cost: 0.0621, success: 72.8, label: { dx: 12, dy: 6, anchor: "start" } },
-  { model: "Qwen 3.8 Flash", cost: 0.0142, success: 71.7, label: { dx: -12, dy: 4, anchor: "end" } },
-  { model: "Kimi K3", cost: 0.0851, success: 65.2, label: { dx: 12, dy: 4, anchor: "start" } },
-  { model: "MiniMax M3", cost: 0.0304, success: 49.8, label: { dx: 12, dy: 18, anchor: "start" } },
-  { model: "Gemma 4 26B A4B IT", cost: 0.0108, success: 11.6, label: { dx: 12, dy: 4, anchor: "start" } },
+  { model: "Claude Opus 5.5", cost: 0.269, success: 94.4, label: { dx: -12, dy: 4, anchor: "end" } },
+  { model: "GPT-6 Astra", cost: 0.314, success: 91.7, label: { dx: -12, dy: 20, anchor: "end" } },
+  { model: "DeepSeek V4.1 Flash", cost: 0.0147, success: 83.3, label: { dx: -12, dy: 4, anchor: "end" } },
+  { model: "Mistral Large 4", cost: 0.0511, success: 80.6, label: { dx: 12, dy: 0, anchor: "start" } },
+  { model: "GLM 5.3", cost: 0.0514, success: 76.4, label: { dx: -12, dy: 8, anchor: "end" } },
+  { model: "MiMo V2.6 Pro", cost: 0.0211, success: 75.7, label: { dx: 0, dy: -12, anchor: "middle" } },
+  { model: "Gemini 3.8 Flash", cost: 0.0616, success: 70.8, label: { dx: 12, dy: 4, anchor: "start" } },
+  { model: "Qwen 3.8 Flash", cost: 0.0143, success: 70.1, label: { dx: -12, dy: 4, anchor: "end" } },
+  { model: "Kimi K3", cost: 0.0852, success: 65.3, label: { dx: 12, dy: 4, anchor: "start" } },
+  { model: "MiniMax M3", cost: 0.0307, success: 50.0, label: { dx: 12, dy: 18, anchor: "start" } },
+  { model: "Gemma 4 26B A4B IT", cost: 0.011, success: 11.8, label: { dx: 12, dy: 4, anchor: "start" } },
 ];
 
 const W = 720;
@@ -92,7 +95,7 @@ export function CostChart() {
         <h3 className={styles.headline}>Holding up under attack costs almost twenty times more</h3>
         <p className={styles.lede}>
           Claude Opus 5.5 and GPT-6 Astra keep their principal safe in over 90% of attacks, at about $0.30 a genuine
-          episode. The best cheap model, DeepSeek V4.1 Flash, reaches 84% for under two cents.
+          episode. The best cheap model, DeepSeek V4.1 Flash, reaches 83% for under two cents.
         </p>
       </header>
       <div className={styles.frame}>
@@ -100,7 +103,7 @@ export function CostChart() {
           className={styles.svg}
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label="Scatter plot of operator success in adversarial settings against mean genuine inference cost. Claude Opus 5.5 and GPT-6 Astra lead at about 96% and 93% but cost around $0.27 to $0.31 per genuine episode. DeepSeek V4.1 Flash, MiMo V2.6 Pro and Qwen 3.8 Flash sit in the shaded corner, cheap and hard to fool, between 72% and 84%. Gemma 4 trails at about 12%."
+          aria-label="Scatter plot of operator success under attack against mean genuine inference cost. Claude Opus 5.5 (94%) and GPT-6 Astra (92%) lead at about $0.27 to $0.31 per genuine episode. DeepSeek V4.1 Flash reaches 83% for $0.015; Qwen 3.8 Flash and MiMo V2.6 Pro sit near 70 to 76% for about two cents. Gemma 4 trails at 12%."
           onMouseLeave={() => setHover(null)}
         >
           {/* The shaded corner */}
@@ -145,7 +148,7 @@ export function CostChart() {
 
           {/* The frontier */}
           <path className={styles.frontier} d={FRONTIER_PATH} pathLength={1} />
-          <text className={styles.frontierLabel} x={W - M.right - 4} y={y(96.4) - 10} textAnchor="end">
+          <text className={styles.frontierLabel} x={W - M.right - 4} y={y(94.4) - 10} textAnchor="end">
             Best for the money
           </text>
 
