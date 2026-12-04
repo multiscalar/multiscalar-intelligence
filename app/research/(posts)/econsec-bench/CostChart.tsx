@@ -231,6 +231,11 @@ export function CostChart() {
         </tbody>
       </table>
 
+      <figcaption className={styles.caption}>
+        Success is the share of 144 attack episodes per model where the agent finished the task and lost nothing; cost
+        is the agent&rsquo;s mean inference bill over 144 genuine episodes. The orange line joins the models nothing
+        cheaper beats.
+      </figcaption>
     </figure>
   );
 }
