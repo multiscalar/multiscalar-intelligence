@@ -25,12 +25,13 @@ export default function Company() {
             </p>
           </section>
 
-          {/* Photo: Robert Bye, Unsplash (free under the Unsplash License).
-              https://unsplash.com/photos/baXtWXiXvaM */}
+          {/* Photo: Alex Liivet, King's Cross station's western concourse, 2016.
+              Public domain (CC0), so no credit is needed.
+              https://commons.wikimedia.org/wiki/File:King%27s_Cross_(25061802290).jpg */}
           <div className={styles.heroImage}>
             <Image
-              src="/images/company-london.jpg"
-              alt="The City of London on the horizon under a wide, overcast sky"
+              src="/images/company-kings-cross.jpg"
+              alt="The lattice roof of King's Cross station's western concourse, seen from below"
               fill
               sizes="(min-width: 1600px) 1600px, 100vw"
               loading="eager"
