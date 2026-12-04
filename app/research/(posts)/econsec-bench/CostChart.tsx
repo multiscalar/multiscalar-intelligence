@@ -5,7 +5,7 @@ import styles from "./costChart.module.css";
 
 // Figure (b) of the EconSec paper, redrawn in the site's Plans vocabulary:
 // hairline axes with outward ticks, the paper's shaded region hatched like a
-// section cut. Nothing is added to the paper's figure.
+// section cut, and an orange line joining the models nothing cheaper beats.
 //
 // Data: the eii-prod run, s3://eii-runs/prod/ehb/ehb@2/ (48 cases x 3 repeats
 // per arm per model). Claude Opus 5.5 is left out of the published results.
@@ -52,6 +52,17 @@ const Y_TICKS = [0, 20, 40, 60, 80, 100];
 
 // The region the paper shades: under $0.05 and at least 50%.
 const REGION = { cost: 0.05, success: 50 };
+
+// The frontier: the best success money can buy at each price, cheapest
+// first, starting inside the shaded region. A model is on it when nothing
+// cheaper scores higher.
+const FRONTIER = [...POINTS]
+  .filter((p) => p.success >= REGION.success)
+  .sort((a, b) => a.cost - b.cost)
+  .reduce<Point[]>((acc, p) => (acc.length && p.success <= acc[acc.length - 1].success ? acc : [...acc, p]), []);
+const FRONTIER_PATH = FRONTIER.map((p, i) =>
+  i === 0 ? `M${x(p.cost)} ${y(p.success)}` : `H${x(p.cost)} V${y(p.success)}`,
+).join(" ");
 
 const usd = (v: number) => (v < 0.1 ? `$${v.toFixed(3)}` : `$${v.toFixed(2)}`);
 const tickUsd = (v: number) => `$${v}`;
@@ -146,6 +157,9 @@ export function CostChart() {
           </text>
 
 
+          {/* The frontier */}
+          <path className={styles.frontier} d={FRONTIER_PATH} pathLength={1} />
+
           {/* Crosshair to the axes for the hovered model */}
           {active && (
             <g className={styles.guide}>
@@ -160,10 +174,11 @@ export function CostChart() {
             const cy = y(p.success);
             const on = hover === i;
             const dim = hover !== null && !on;
+            const lead = FRONTIER.includes(p);
             return (
               <g
                 key={p.model}
-                className={`${styles.point} ${on ? styles.on : ""} ${dim ? styles.dim : ""}`}
+                className={`${styles.point} ${lead ? styles.lead : ""} ${on ? styles.on : ""} ${dim ? styles.dim : ""}`}
                 style={{ transitionDelay: seen ? `${100 + k * 60}ms` : "0ms" }}
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
