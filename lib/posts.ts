@@ -1,7 +1,8 @@
 // The research posts, in reading order: the manifesto, the first post ever,
-// then EconSec Bench. The first one leads the research page, and each post's
-// "Next" is the one after it. The research page and the post pages both read
-// from here, so they always match. A post's `href` is "#" until its page exists.
+// then EconSec Bench. Each post's "Next" is the one after it; the research
+// page shows them the other way round, the latest large. The research page
+// and the post pages both read from here, so they always match. A post's
+// `href` is "#" until its page exists.
 export type Post = {
   slug: string;
   title: string;
