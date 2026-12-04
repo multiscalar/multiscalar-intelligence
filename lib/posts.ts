@@ -18,6 +18,9 @@ export type Post = {
   // The post's drawing as a plate: a Plans drawing, the object it shows and
   // its scale, captioned like a drawing sheet.
   plate?: { src: string; object: string; scale: string };
+  // A live figure in place of the plate: the post's own lead animation, by
+  // name (components/ResearchIndex.tsx maps names to components).
+  live?: "econsec";
 };
 
 export const POSTS: Post[] = [
@@ -32,12 +35,12 @@ export const POSTS: Post[] = [
   },
   {
     slug: "econsec-bench",
-    title: "EconSec Bench",
-    copy: "Agents handling payments, procurement and trades.",
+    title: "Economic Security",
+    copy: "Measuring whether agents can be trusted with money.",
     date: "2026-12-15",
     kind: "Benchmark",
     href: "/research/econsec-bench/",
-    plate: { src: "/research/_plates/card.svg", object: "Payment card", scale: "1:1" },
+    live: "econsec",
   },
 ];
 

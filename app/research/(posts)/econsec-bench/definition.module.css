@@ -1,0 +1,45 @@
+/* The definition of economic security: a grey block, the mark straight on
+   the grey, the term in the accent and the definition below it. Tokens
+   (--ink, --accent) come from site.module.css .page. */
+
+.callout {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  margin: 2.4em 0 !important;
+  padding: 20px 22px;
+  border-radius: 10px;
+  background: #ecebe6;
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 8px;
+  color: var(--ink);
+}
+
+.body,
+.term,
+.text {
+  margin: 0;
+}
+
+.body {
+  padding-top: 1px;
+}
+
+.term {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.text {
+  margin-top: 4px;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}

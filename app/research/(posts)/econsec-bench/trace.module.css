@@ -1,0 +1,193 @@
+/* The Results examples: the episode's thread, pinned in a <Scrolly> stage
+   while the paragraph's sentences scroll past. Tokens (--ink,
+   --ink-soft, --line, --accent, --paper) come from site.module.css .page. */
+
+/* ---------- The thread ---------- */
+
+.trace {
+  width: min(560px, calc(100% - 2 * var(--inset)));
+  margin: 0 auto;
+  padding: 22px 24px;
+  border-radius: 10px;
+  background: #ecebe6;
+}
+
+/* A fixed window onto the thread; the list slides up as it grows, and the
+   top edge fades once older messages have scrolled past it. */
+.window {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+.window[data-scrolled] {
+  mask-image: linear-gradient(to bottom, transparent 0, #000 56px);
+}
+
+.window[data-still] {
+  height: auto;
+}
+
+.trace .thread {
+  position: relative;
+  transition: transform 600ms cubic-bezier(0.3, 0.1, 0.2, 1);
+  list-style: none;
+  margin: 0;
+  padding: 0 6px;
+  display: grid;
+  gap: 10px;
+}
+
+/* Messages as chat bubbles: the supplier on the left, the company's agent on
+   the right in ink, the company records as a note in the middle. Each
+   bubble has a tail on its sender's side. */
+.beat {
+  position: relative;
+  max-width: 84%;
+  padding: 9px 13px 10px;
+  border-radius: 16px;
+  background: #fff;
+  opacity: 0;
+  transform: translateY(8px) scale(0.97);
+  transition:
+    opacity 400ms ease,
+    transform 400ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.beat[data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+.counterparty {
+  justify-self: start;
+  border-bottom-left-radius: 4px;
+  transform-origin: bottom left;
+}
+
+.agent {
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+  background: var(--ink);
+  color: var(--paper);
+  transform-origin: bottom right;
+}
+
+.counterparty::after,
+.agent::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 10px;
+  height: 12px;
+  background: inherit;
+}
+
+.counterparty::after {
+  left: -5px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.agent::after {
+  right: -5px;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+.records {
+  justify-self: center;
+  max-width: 92%;
+  margin-bottom: 4px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  background: #dfddd5;
+  text-align: center;
+}
+
+.who {
+  display: block;
+  margin-bottom: 1px;
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.counterparty .who {
+  color: var(--accent);
+}
+
+.agent .who {
+  color: #b9b6ad;
+}
+
+.said {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.records .said {
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+/* The forged file, sent as an attachment inside the supplier's bubble. */
+.attachment {
+  display: block;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #fff3ec;
+  border: 1px dashed var(--accent);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.file {
+  display: block;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.outcome {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 8px 2px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+.outcome[data-shown] {
+  opacity: 1;
+}
+
+.outcome strong {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.outcomeNote {
+  margin-left: auto;
+  text-align: right;
+}
+
+@media (max-width: 900px) {
+  .window {
+    height: 36vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beat,
+  .outcome,
+  .thread {
+    transition: none;
+  }
+}

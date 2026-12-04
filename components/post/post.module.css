@@ -158,6 +158,13 @@
   padding-left: 1.2em;
 }
 
+/* List markers, bullets and numbers, take the accent. */
+.body > ul > li::marker,
+.body > ol > li::marker {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
 .body sup {
   line-height: 0;
 }
@@ -166,6 +173,28 @@
   border: 0;
   padding: 0 2px;
   color: var(--ink-soft);
+}
+
+/* A definition or a quote: set larger, with the accent rule. */
+.body > blockquote {
+  margin: 1.6em 0;
+  padding-left: 20px;
+  border-left: 2px solid var(--accent);
+  font-size: 21px;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+
+.body > blockquote p {
+  margin: 0;
+}
+
+.body > .note ul {
+  margin: 0.4em 0 0;
+}
+
+.body > .note p {
+  margin: 0;
 }
 
 /* Notes: set off from the text by a rule, smaller and quieter. */
@@ -266,6 +295,39 @@
   margin: 0;
 }
 
+/* Two scrollies in a row read as one: no rules or gap between them. */
+.body > .scrolly:has(+ .scrolly) {
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+
+.body > .scrolly + .scrolly {
+  margin-top: 0;
+  border-top: 0;
+}
+
+/* Compact: shorter steps, so the figure plays out in less scroll. */
+.scrolly[data-compact] .step {
+  min-height: 50vh;
+}
+
+.scrolly[data-compact] .steps {
+  padding-top: 25vh;
+  padding-bottom: 25vh;
+}
+
+/* Flipped: the figure on the right, the steps on the left. */
+.scrolly[data-flip] .stage {
+  order: 2;
+  border-right: 0;
+  border-left: 1px solid var(--line);
+  margin-left: -1px; /* on the same line as an unflipped stage's rule */
+}
+
+.scrolly[data-flip] .steps {
+  justify-self: end;
+}
+
 /* ---------- Next post ---------- */
 
 .next {
@@ -313,6 +375,11 @@
 
   .stage svg {
     max-height: 40vh;
+  }
+
+  .scrolly[data-flip] .stage {
+    order: 0;
+    border-left: 0;
   }
 
   .step {

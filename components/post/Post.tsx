@@ -48,12 +48,14 @@ export function postMetadata(slug: string): Metadata {
 type Props = {
   slug: string;
   // The lead drawing's SVG markup (a Plans drawing, exported), and what it shows.
-  drawing: string;
+  drawing?: string;
+  // Or a live lead figure (an animated drawing) in its place.
+  figure?: ReactNode;
   alt: string;
   children: ReactNode;
 };
 
-export function Post({ slug, drawing, alt, children }: Props) {
+export function Post({ slug, drawing, figure, alt, children }: Props) {
   const { post, next } = find(slug);
   return (
     <div className={site.page}>
@@ -74,12 +76,18 @@ export function Post({ slug, drawing, alt, children }: Props) {
               <time dateTime={post.date}>{formatDate(post.date)}</time>
             </p>
           </header>
-          <div
-            className={`${styles.leadFigure} ${styles.drawing}`}
-            role="img"
-            aria-label={alt}
-            dangerouslySetInnerHTML={{ __html: drawing }}
-          />
+          {figure ? (
+            <div className={`${styles.leadFigure} ${styles.drawing}`} role="img" aria-label={alt}>
+              {figure}
+            </div>
+          ) : (
+            <div
+              className={`${styles.leadFigure} ${styles.drawing}`}
+              role="img"
+              aria-label={alt}
+              dangerouslySetInnerHTML={{ __html: drawing ?? "" }}
+            />
+          )}
           <div className={styles.body}>{children}</div>
         </article>
         {next && (

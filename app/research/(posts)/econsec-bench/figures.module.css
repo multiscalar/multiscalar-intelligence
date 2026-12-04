@@ -1,0 +1,21 @@
+/* EconSec post figures. Tokens (--ink, --ink-soft, --line, --accent) come
+   from site.module.css .page. */
+
+.figure {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(860px, 100%);
+  margin: 2.2em 0 !important;
+}
+
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.svg text {
+  font-family: inherit;
+}
