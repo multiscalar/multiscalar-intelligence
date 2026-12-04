@@ -74,6 +74,7 @@
 .heads > * {
   top: 1.75rem;
   color: var(--ink);
+  font-weight: 600 !important;
 }
 
 /* ---------- The featured column ---------- */
