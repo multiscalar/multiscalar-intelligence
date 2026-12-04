@@ -2,6 +2,9 @@
    from site.module.css .page. */
 
 .figure {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(860px, 100%);
   margin: 2.2em 0 !important;
 }
 
