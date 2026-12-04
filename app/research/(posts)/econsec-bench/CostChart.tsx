@@ -169,10 +169,10 @@ export function CostChart() {
             </g>
           ))}
           <text className={styles.axisTitle} x={M.left + PW / 2} y={H - 14} textAnchor="middle">
-            Mean cost of a genuine episode, log scale
+            Mean genuine inference cost (USD)
           </text>
           <text className={styles.axisTitle} transform={`translate(20 ${M.top + PH / 2}) rotate(-90)`} textAnchor="middle">
-            Success under attack
+            Operator success in adversarial settings (%)
           </text>
 
           {/* The frontier */}
