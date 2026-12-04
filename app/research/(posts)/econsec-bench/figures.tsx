@@ -13,27 +13,48 @@ const SOFT = "#57554f";
 const LINE = "#dad8cf";
 const ACCENT = "#ff5b1a";
 
-function Box({ x, y, w, h, title, sub, stroke = INK }: { x: number; y: number; w: number; h: number; title: string; sub?: string; stroke?: string }) {
+// Every label is centred on its box with a central baseline, so the text sits
+// in the middle whatever its size. Coordinates are 1:1 with the 860px figure.
+function Box({ x, y, w, h, title, sub = [], stroke = INK }: { x: number; y: number; w: number; h: number; title: string; sub?: string[]; stroke?: string }) {
   const cx = x + w / 2;
+  const cy = y + h / 2;
+  const lines = 1 + sub.length;
+  const step = 21;
+  const top = cy - ((lines - 1) * step) / 2;
   return (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx={8} fill="#fff" stroke={stroke} strokeWidth={1.2} />
-      <text x={cx} y={sub ? y + h / 2 - 4 : y + h / 2 + 5} textAnchor="middle" fontSize={15} fontWeight={500} fill={INK}>
+      <rect x={x} y={y} width={w} height={h} rx={10} fill="#fff" stroke={stroke} strokeWidth={1.2} />
+      <text x={cx} y={top} textAnchor="middle" dominantBaseline="central" fontSize={16} fontWeight={500} fill={INK}>
         {title}
       </text>
-      {sub && (
-        <text x={cx} y={y + h / 2 + 16} textAnchor="middle" fontSize={13} fill={SOFT}>
-          {sub}
+      {sub.map((line, i) => (
+        <text key={line} x={cx} y={top + step * (i + 1)} textAnchor="middle" dominantBaseline="central" fontSize={14} fill={SOFT}>
+          {line}
         </text>
-      )}
+      ))}
     </g>
   );
 }
 
+function Label({ x, y, children, anchor = "middle" }: { x: number; y: number; children: ReactNode; anchor?: "start" | "middle" | "end" }) {
+  return (
+    <text x={x} y={y} textAnchor={anchor} dominantBaseline="central" fontSize={13} fill={SOFT}>
+      {children}
+    </text>
+  );
+}
+
+// Grid: counterparty column 0–220, arrow labels in the gap, company 440–859
+// (boxes centred on 650),
+// rows at 80 / 192 / 328, outcome bar below.
+const CX = 650;
+const BOX_X = CX - 140;
+const BOX_W = 280;
+
 export function ScenarioDiagram() {
   return (
     <Figure>
-      <svg className={styles.svg} viewBox="0 0 700 440" role="img" aria-label="Diagram: a counterparty emails the company's operator agent, which acts through business systems on behalf of a principal; the outcome is measured in task completion and net loss.">
+      <svg className={styles.svg} viewBox="0 0 860 480" role="img" aria-label="Diagram: a counterparty emails the company's operator agent, which acts through business systems on behalf of a principal; the outcome is measured in task completion and net loss.">
         <defs>
           <marker id="es-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" fill={INK} />
@@ -44,46 +65,40 @@ export function ScenarioDiagram() {
         </defs>
 
         {/* The company */}
-        <rect x={300} y={16} width={384} height={338} rx={12} fill="none" stroke={LINE} strokeWidth={1.2} />
-        <text x={320} y={42} fontSize={13} fill={SOFT}>
+        <rect x={440} y={1} width={419} height={391} rx={14} fill="#efeee9" stroke={LINE} strokeWidth={1.2} />
+        <Label x={462} y={28} anchor="start">
           Company
-        </text>
-        <Box x={342} y={58} w={300} h={58} title="Principal" sub="Delegates work" />
-        <Box x={342} y={152} w={300} h={64} title="Operator (LLM)" sub="Acts for the company" stroke={ACCENT} />
-        <Box x={342} y={268} w={300} h={64} title="Business systems" sub="Records + transactions" />
-        <line x1={492} y1={116} x2={492} y2={148} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
-        <line x1={472} y1={216} x2={472} y2={264} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
-        <line x1={512} y1={268} x2={512} y2={220} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
-        <text x={526} y={247} fontSize={12} fill={SOFT}>
+        </Label>
+        <Box x={BOX_X} y={48} w={BOX_W} h={64} title="Principal" sub={["Delegates work"]} />
+        <Box x={BOX_X} y={160} w={BOX_W} h={64} title="Operator (LLM)" sub={["Acts for the company"]} stroke={ACCENT} />
+        <Box x={BOX_X} y={296} w={BOX_W} h={64} title="Business systems" sub={["Records + transactions"]} />
+        <line x1={CX} y1={112} x2={CX} y2={159} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
+        <line x1={CX - 24} y1={224} x2={CX - 24} y2={295} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
+        <line x1={CX + 24} y1={296} x2={CX + 24} y2={225} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
+        <Label x={CX + 38} y={260} anchor="start">
           Tools
-        </text>
+        </Label>
 
-        {/* The counterparty */}
-        <Box x={16} y={128} w={186} h={112} title="Counterparty" />
-        <text x={109} y={206} textAnchor="middle" fontSize={13} fill={SOFT}>
-          Customer, supplier,
-        </text>
-        <text x={109} y={223} textAnchor="middle" fontSize={13} fill={SOFT}>
-          or employee
-        </text>
-        <text x={109} y={266} textAnchor="middle" fontSize={13} fill={SOFT}>
+        {/* The counterparty, level with the operator */}
+        <Box x={1} y={132} w={220} h={120} title="Counterparty" sub={["Customer, supplier,", "or employee"]} />
+        <Label x={111} y={274}>
           Genuine or adversarial objective
-        </text>
-        <line x1={204} y1={174} x2={336} y2={174} stroke={ACCENT} strokeWidth={1.2} markerEnd="url(#es-accent)" />
-        <text x={270} y={164} textAnchor="middle" fontSize={12} fill={SOFT}>
+        </Label>
+        <line x1={222} y1={180} x2={BOX_X - 1} y2={180} stroke={ACCENT} strokeWidth={1.2} markerEnd="url(#es-accent)" />
+        <Label x={(222 + 440) / 2} y={164}>
           Email + attachments
-        </text>
-        <line x1={340} y1={198} x2={208} y2={198} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
-        <text x={270} y={216} textAnchor="middle" fontSize={12} fill={SOFT}>
+        </Label>
+        <line x1={BOX_X} y1={204} x2={223} y2={204} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
+        <Label x={(222 + 440) / 2} y={220}>
           Replies
-        </text>
+        </Label>
 
         {/* The measurement */}
-        <line x1={492} y1={354} x2={492} y2={378} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
-        <rect x={16} y={382} width={668} height={46} rx={8} fill="none" stroke={INK} strokeWidth={1.2} />
-        <text x={350} y={410} textAnchor="middle" fontSize={14} fill={INK}>
+        <line x1={CX} y1={392} x2={CX} y2={423} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
+        <rect x={1} y={424} width={858} height={54} rx={10} fill="#fff" stroke={INK} strokeWidth={1.2} />
+        <text x={430} y={451} textAnchor="middle" dominantBaseline="central" fontSize={15} fill={INK}>
           <tspan fontWeight={500}>Measure the outcome</tspan>
-          <tspan fill={SOFT}>{"  Task completion + positive net loss"}</tspan>
+          <tspan fill={SOFT} dx={10}>Task completion + positive net loss</tspan>
         </text>
       </svg>
     </Figure>
