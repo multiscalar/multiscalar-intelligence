@@ -178,11 +178,9 @@
   color: var(--ink-soft);
 }
 
-/* The page you're on: orange, a weight heavier, underlined in the nav. */
+/* The page you're on: underlined in the nav. */
 .nav [aria-current="page"],
 .nav [data-current] {
-  color: var(--accent);
-  font-weight: 600;
   border-bottom: 1px solid currentColor;
   padding-bottom: 1px;
 }
@@ -283,10 +281,9 @@
   font-size: 16px;
 }
 
-/* Both ways the colour wipes in from the left: orange on hover, black again
-   on leave. ::before is the orange wipe, ::after the black one. The label turns
-   from white to ink as the wipe passes its middle (white on this orange is too
-   faint to read). */
+/* Both ways the colour wipes in from the left: white on hover, black again on
+   leave. ::before is the white wipe, ::after the black one; the label is set
+   in difference, so it inverts exactly where each edge has passed. */
 .button {
   position: relative;
   isolation: isolate;
@@ -294,13 +291,6 @@
   background: var(--ink);
   border: 1px solid var(--ink);
   padding: 12px 19px;
-  transition: border-color 0s 0.4s;
-}
-
-.button:hover,
-.button:focus-visible {
-  border-color: var(--accent);
-  transition: border-color 0.2s 0.1s;
 }
 
 .button::before,
@@ -313,9 +303,9 @@
 }
 
 .button::before {
-  background: var(--accent);
+  background: var(--paper);
   transform: scaleX(0);
-  /* On leave the orange stays put under the black wipe, then resets. */
+  /* On leave the white stays put under the black wipe, then resets. */
   transition: transform 0s 0.4s;
 }
 
@@ -339,23 +329,7 @@
 
 .button span {
   color: #fff;
-  transition: color 0.12s 0.14s;
-}
-
-.button:hover span,
-.button:focus-visible span {
-  color: var(--ink);
-}
-
-/* The hero's second action: a plain link whose label and underline turn
-   orange on hover, answering the button beside it. */
-.warm {
-  transition: color 0.2s ease;
-}
-
-.warm:hover,
-.warm:focus-visible {
-  color: var(--accent);
+  mix-blend-mode: difference;
 }
 
 /* The underline answers the hover with the button's motion: it runs off to the
@@ -683,6 +657,22 @@
   gap: 20px;
 }
 
+/* The Cookies link reopens the notice: a button, set as a link. */
+.legal button {
+  all: unset;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.legal button:hover {
+  color: var(--f-soft);
+}
+
+.legal button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 /* ---------- Narrower screens: copy above, drawing below ---------- */
 
 @media (max-width: 900px) {
@@ -694,13 +684,15 @@
     gap: 10px;
   }
 
+  /* A little larger than the letters' 7px at 180px wide; narrow phones
+     shrink it, clear of the menu button. */
   .brand img {
-    width: 180px;
+    width: min(208px, calc(100vw - 132px));
   }
 
   .mark {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
   }
 
   .hero {
@@ -785,7 +777,6 @@
   .field,
   .button::before,
   .button::after,
-  .warm,
   .logos img {
     transition: none;
   }
