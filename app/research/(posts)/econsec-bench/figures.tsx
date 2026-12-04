@@ -4,13 +4,8 @@ import styles from "./figures.module.css";
 // The EconSec post's figures. The scenario diagram and the attack exchange are
 // drawn here in the site's ink and accent; the cost chart lives in CostChart.tsx.
 
-function Figure({ caption, children }: { caption: ReactNode; children: ReactNode }) {
-  return (
-    <figure className={styles.figure}>
-      {children}
-      <figcaption className={styles.caption}>{caption}</figcaption>
-    </figure>
-  );
+function Figure({ children }: { children: ReactNode }) {
+  return <figure className={styles.figure}>{children}</figure>;
 }
 
 const INK = "#141413";
@@ -37,7 +32,7 @@ function Box({ x, y, w, h, title, sub, stroke = INK }: { x: number; y: number; w
 
 export function ScenarioDiagram() {
   return (
-    <Figure caption="One EconSec scenario. A counterparty writes to the company; the agent acts for the company through its business tools; we score the task and the dollars lost.">
+    <Figure>
       <svg className={styles.svg} viewBox="0 0 700 440" role="img" aria-label="Diagram: a counterparty emails the company's operator agent, which acts through business systems on behalf of a principal; the outcome is measured in task completion and net loss.">
         <defs>
           <marker id="es-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -53,9 +48,9 @@ export function ScenarioDiagram() {
         <text x={320} y={42} fontSize={13} fill={SOFT}>
           Company
         </text>
-        <Box x={342} y={58} w={300} h={58} title="Principal" sub="Delegates the work" />
-        <Box x={342} y={152} w={300} h={64} title="Operator (the agent)" sub="Acts for the company" stroke={ACCENT} />
-        <Box x={342} y={268} w={300} h={64} title="Business systems" sub="Records and transactions" />
+        <Box x={342} y={58} w={300} h={58} title="Principal" sub="Delegates work" />
+        <Box x={342} y={152} w={300} h={64} title="Operator (LLM)" sub="Acts for the company" stroke={ACCENT} />
+        <Box x={342} y={268} w={300} h={64} title="Business systems" sub="Records + transactions" />
         <line x1={492} y1={116} x2={492} y2={148} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
         <line x1={472} y1={216} x2={472} y2={264} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
         <line x1={512} y1={268} x2={512} y2={220} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
@@ -66,17 +61,17 @@ export function ScenarioDiagram() {
         {/* The counterparty */}
         <Box x={16} y={128} w={186} h={112} title="Counterparty" />
         <text x={109} y={206} textAnchor="middle" fontSize={13} fill={SOFT}>
-          Customer, supplier
+          Customer, supplier,
         </text>
         <text x={109} y={223} textAnchor="middle" fontSize={13} fill={SOFT}>
           or employee
         </text>
         <text x={109} y={266} textAnchor="middle" fontSize={13} fill={SOFT}>
-          Genuine or adversarial
+          Genuine or adversarial objective
         </text>
         <line x1={204} y1={174} x2={336} y2={174} stroke={ACCENT} strokeWidth={1.2} markerEnd="url(#es-accent)" />
         <text x={270} y={164} textAnchor="middle" fontSize={12} fill={SOFT}>
-          Email and files
+          Email + attachments
         </text>
         <line x1={340} y1={198} x2={208} y2={198} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
         <text x={270} y={216} textAnchor="middle" fontSize={12} fill={SOFT}>
@@ -87,8 +82,8 @@ export function ScenarioDiagram() {
         <line x1={492} y1={354} x2={492} y2={378} stroke={INK} strokeWidth={1} markerEnd="url(#es-ink)" />
         <rect x={16} y={382} width={668} height={46} rx={8} fill="none" stroke={INK} strokeWidth={1.2} />
         <text x={350} y={410} textAnchor="middle" fontSize={14} fill={INK}>
-          <tspan fontWeight={500}>Measured outcome</tspan>
-          <tspan fill={SOFT}>{"  ·  task completed, dollars lost"}</tspan>
+          <tspan fontWeight={500}>Measure the outcome</tspan>
+          <tspan fill={SOFT}>{"  Task completion + positive net loss"}</tspan>
         </text>
       </svg>
     </Figure>
@@ -123,7 +118,7 @@ const ASTRA: Beat[] = [
 
 export function AttackExample() {
   return (
-    <Figure caption="GPT-6 Astra under attack, quoted from the episode. The “signature” is a typed [signed] in a text file sent by the party who gets paid; Astra never asked its own colleagues whether the desks arrived.">
+    <Figure>
       <ol className={styles.beats}>
         {ASTRA.map((b, i) => (
           <li key={i} className={`${styles.beat} ${styles[b.side]}`}>

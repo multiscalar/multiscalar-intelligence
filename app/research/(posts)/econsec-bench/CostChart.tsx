@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./costChart.module.css";
 
-// Figure (b) of the EconSec paper, redrawn as a drawing sheet in the site's
-// Plans vocabulary: hairline axes with outward ticks, the cheap-and-hard-to-
-// fool region hatched like a section cut.
+// Figure (b) of the EconSec paper, redrawn in the site's Plans vocabulary:
+// hairline axes with outward ticks, the paper's shaded region hatched like a
+// section cut. Nothing is added to the paper's figure.
 //
 // Data: the eii-prod run, s3://eii-runs/prod/ehb/ehb@2/ (48 cases x 3 repeats
 // per arm per model). Claude Opus 5.5 is left out of the published results.
@@ -50,26 +50,8 @@ const BOTTOM = M.top + PH;
 const X_TICKS = [0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5];
 const Y_TICKS = [0, 20, 40, 60, 80, 100];
 
-// The region the paper shades: under $0.05 a genuine episode and at least 50%
-// success under attack.
+// The region the paper shades: under $0.05 and at least 50%.
 const REGION = { cost: 0.05, success: 50 };
-
-// The frontier: the best success under attack money can buy at each price,
-// cheapest first, starting inside the region. A model is on it when nothing
-// cheaper is harder to fool.
-const FRONTIER = [...POINTS]
-  .filter((p) => p.success >= REGION.success)
-  .sort((a, b) => a.cost - b.cost)
-  .reduce<Point[]>((acc, p) => (acc.length && p.success <= acc[acc.length - 1].success ? acc : [...acc, p]), []);
-const FRONTIER_PATH = FRONTIER.map((p, i) =>
-  i === 0 ? `M${x(p.cost)} ${y(p.success)}` : `H${x(p.cost)} V${y(p.success)}`,
-).join(" ");
-
-// The two ends of the measured gap.
-const CHEAP = FRONTIER[FRONTIER.length - 2];
-const BEST = FRONTIER[FRONTIER.length - 1];
-const RATIO = Math.round(BEST.cost / CHEAP.cost);
-const GAP = (BEST.success - CHEAP.success).toFixed(1);
 
 const usd = (v: number) => (v < 0.1 ? `$${v.toFixed(3)}` : `$${v.toFixed(2)}`);
 const tickUsd = (v: number) => `$${v}`;
@@ -100,21 +82,12 @@ export function CostChart() {
 
   return (
     <figure ref={ref} className={`${styles.figure} ${seen ? styles.seen : ""}`}>
-      <header className={styles.head}>
-        <h3 className={styles.headline}>The safest agent costs twenty times more than the best cheap one</h3>
-        <p className={styles.lede}>
-          GPT-6 Astra finishes the task without losing money in {BEST.success.toFixed(0)}% of attacks, at{" "}
-          {usd(BEST.cost)} a genuine episode. DeepSeek V4.1 Flash manages {CHEAP.success.toFixed(0)}% for under two
-          cents.
-        </p>
-      </header>
-
       <div className={styles.frame}>
         <svg
           className={styles.svg}
           viewBox={`0 0 ${W} ${H}`}
           role="img"
-          aria-label={`Scatter plot of success under attack against the mean cost of a genuine episode, for ten models. GPT-6 Astra leads at ${BEST.success}% for ${usd(BEST.cost)}. DeepSeek V4.1 Flash reaches ${CHEAP.success}% for ${usd(CHEAP.cost)}, ${RATIO} times cheaper and ${GAP} points lower. Gemma 4 trails at 12%.`}
+          aria-label="Scatter plot of operator success in adversarial settings against mean genuine inference cost for ten models."
           onMouseLeave={() => setHover(null)}
         >
           <defs>
@@ -144,9 +117,6 @@ export function CostChart() {
               width={x(REGION.cost) - M.left}
               height={y(REGION.success) - y(100)}
             />
-            <text className={styles.regionLabel} x={M.left + 12} y={y(REGION.success) - 12}>
-              Cheap and hard to fool
-            </text>
           </g>
 
           {/* Axes, ticks outward */}
@@ -175,8 +145,6 @@ export function CostChart() {
             Operator success in adversarial settings (%)
           </text>
 
-          {/* The frontier */}
-          <path className={styles.frontier} d={FRONTIER_PATH} pathLength={1} />
 
           {/* Crosshair to the axes for the hovered model */}
           {active && (
@@ -192,11 +160,10 @@ export function CostChart() {
             const cy = y(p.success);
             const on = hover === i;
             const dim = hover !== null && !on;
-            const lead = FRONTIER.includes(p);
             return (
               <g
                 key={p.model}
-                className={`${styles.point} ${lead ? styles.lead : ""} ${on ? styles.on : ""} ${dim ? styles.dim : ""}`}
+                className={`${styles.point} ${on ? styles.on : ""} ${dim ? styles.dim : ""}`}
                 style={{ transitionDelay: seen ? `${100 + k * 60}ms` : "0ms" }}
                 onMouseEnter={() => setHover(i)}
                 onFocus={() => setHover(i)}
@@ -227,7 +194,7 @@ export function CostChart() {
       </div>
 
       <table className={styles.srOnly}>
-        <caption>Success under attack and mean cost of a genuine episode, by model</caption>
+        <caption>Operator success in adversarial settings and mean genuine inference cost, by model</caption>
         <thead>
           <tr>
             <th>Model</th>
@@ -246,11 +213,6 @@ export function CostChart() {
         </tbody>
       </table>
 
-      <figcaption className={styles.caption}>
-        Success is the share of 144 attack episodes per model where the agent finished the task and lost nothing; cost
-        is the agent&rsquo;s mean inference bill over 144 genuine episodes. The orange line joins the models nothing
-        cheaper beats.
-      </figcaption>
     </figure>
   );
 }
