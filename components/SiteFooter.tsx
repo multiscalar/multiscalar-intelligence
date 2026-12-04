@@ -1,4 +1,5 @@
 import Link from "next/link";
+import CookieSettingsLink from "@/components/CookieSettingsLink";
 import Mark from "@/components/Mark";
 import { EMAIL } from "@/lib/site";
 import styles from "./site.module.css";
@@ -83,6 +84,7 @@ export default function SiteFooter() {
           <span className={styles.legal}>
             <Link href="#">Privacy</Link>
             <Link href="#">Terms</Link>
+            <CookieSettingsLink />
           </span>
         </div>
       </footer>
