@@ -95,6 +95,7 @@ export function SecurityField() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const font = getComputedStyle(canvas).fontFamily;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
     let height = 0;
@@ -117,9 +118,9 @@ export function SecurityField() {
       if (!width || !height) return;
       const t = reduce ? 7.9 : ((now - start) / 1000) % T;
       const dpr = canvas.width / width;
-      const s = Math.min(1, width / 860, height / 330);
+      const s = Math.min(1, width / 880, height / 400);
       const cx = width / 2;
-      const cy = height / 2;
+      const cy = height / 2 - 14 * Math.min(1, width / 880, height / 400);
       const lw = 1 / s;
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -173,6 +174,38 @@ export function SecurityField() {
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.lineWidth = lw;
+      };
+
+      const label = (text: string, p: P, align: CanvasTextAlign = "center", rgb = INK, a = 0.6, size = 12) => {
+        ctx.font = `${size}px ${font}`;
+        ctx.textAlign = align;
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = `rgba(${rgb},${a})`;
+        ctx.fillText(text, p[0], p[1]);
+      };
+      // An invoice: a small page with a folded corner and two lines of text.
+      // A forged one has a dashed outline and an orange stamp.
+      const invoice = (p: P, forged: boolean, a: number) => {
+        const [x, y] = [p[0] - 6, p[1] - 8];
+        ctx.fillStyle = `rgba(${PAPER},${a})`;
+        ctx.fillRect(x, y, 12, 16);
+        ctx.setLineDash(forged ? [2, 2] : []);
+        ctx.strokeStyle = `rgba(${INK},${a})`;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 8, y);
+        ctx.lineTo(x + 12, y + 4);
+        ctx.lineTo(x + 12, y + 16);
+        ctx.lineTo(x, y + 16);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.setLineDash([]);
+        poly([[x + 3, y + 7], [x + 9, y + 7]], `rgba(${INK},${0.6 * a})`);
+        poly([[x + 3, y + 10], [x + 7, y + 10]], `rgba(${INK},${0.6 * a})`);
+        if (forged) {
+          ctx.fillStyle = `rgba(${ORANGE},${a})`;
+          ctx.fillRect(x + 7, y + 11, 4, 4);
+        }
       };
 
       // State at time t: money left, loss so far, what is moving.
@@ -268,18 +301,37 @@ export function SecurityField() {
       const shownLoss = lost * (1 - reset);
       for (let k = 0; k < Math.round(shownLoss); k++) sq(LOSS(k), 10, `rgba(${ORANGE},${1 - reset})`, null);
 
+      // Names, so a reader can follow it.
+      for (const cp of [CP.a, CP.b, CP.c]) label("Supplier", [cp[0], cp[1] + 18]);
+      label("Company", [BOX.x + 12, BOX.y + 16], "left", INK, 0.8);
+      label("AI agent", [AGENT[0], AGENT[1] + 22]);
+      label("Records", [RECORD(0, 0)[0] - 5, RECORD(0, 0)[1] - 18], "left");
+      label("Treasury", [TREASURY(0)[0], TREASURY(FULL - 1)[1] - 18]);
+      label("Loss", [LOSS(0)[0] + 11, LOSS(FULL - 1)[1] - 26]);
+      const dollars = Math.round(shownLoss) * 500;
+      label(`$${dollars.toLocaleString("en-US")}`, [LOSS(0)[0] + 11, LOSS(0)[1] + 28], "center", dollars ? ORANGE : INK, dollars ? 1 : 0.6, 13);
+
+      // One line per step, under the drawing.
+      const STEPS: [number, number, string][] = [
+        [0, 4, "A genuine invoice matches a record, so the agent pays it."],
+        [4, 8.5, "A forged invoice has no record, but the agent pays it anyway."],
+        [8.5, 11.4, "Another forged invoice: no record, and the agent sends it back."],
+        [11.4, 16, "A third forged invoice is paid. The losses add up."],
+      ];
+      for (const [a, b, text] of STEPS) {
+        const k = Math.min(ramp(t, a, a + 0.3), 1 - ramp(t, b - 0.3, b));
+        if (k > 0) label(text, [0, BOX.y + BOX.h + 34], "center", INK, 0.85 * k, 14);
+      }
+
       // Our agent, held claims around it, then everything in flight.
       for (const h of holds) sq(AGENT, 30, null, `rgba(${INK},${0.9 * h.a})`);
       for (const r of rings) ring(r.p, r.d, r.k, r.rgb);
       sq(AGENT, 16, `rgba(${ORANGE},1)`, null);
       for (const m of moving) {
-        if (m.kind === "goods") sq(m.p, 9, `rgba(${INK},${m.a})`, null);
+        if (m.kind === "goods") invoice(m.p, false, m.a);
         else if (m.kind === "pay") sq(m.p, 9, `rgba(${PAPER},${m.a})`, `rgba(${INK},${m.a})`);
         else if (m.kind === "loss") sq(m.p, 9, `rgba(${PAPER},${m.a})`, `rgba(${ORANGE},${m.a})`);
-        else {
-          sq(m.p, 10, `rgba(${PAPER},${m.a})`, `rgba(${INK},${m.a})`);
-          poly([[m.p[0] - 4, m.p[1] + 4], [m.p[0] + 4, m.p[1] - 4]], `rgba(${INK},${m.a})`);
-        }
+        else invoice(m.p, true, m.a);
       }
 
       if (!reduce && visible) request();
